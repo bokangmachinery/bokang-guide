@@ -16,6 +16,17 @@ def asset(path):
     return f"{path}?v={digest}"
 
 
+def name_the_page(markup, path, lang):
+    """Let WhatsApp and email links say which page the inquiry comes from; the reader can still change the text."""
+    page = f"guide.bokangmachine.com{'/zh' if lang == 'zh' else ''}{path}"
+    if lang == "zh":
+        message, subject = f"您好，我在看 BKT 技术指南（{page}），想咨询：", f"来自技术指南的咨询（{page}）"
+    else:
+        message, subject = f"Hello BKT, I am reading your technical guide ({page}). My question: ", f"Inquiry from the technical guide ({page})"
+    markup = re.sub(r'href="(https://wa\.me/\d+)"', lambda m: f'href="{m[1]}?text={quote(message, safe="")}"', markup)
+    return re.sub(r'href="(mailto:[^"?]+)"', lambda m: f'href="{m[1]}?subject={quote(subject, safe="")}"', markup)
+
+
 def tidy_headings(body):
     """Glue figures to their unit inside headings, so a line never ends on "600" with "mm" on the next."""
     return re.sub(

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate pure static HTML pages + llms.txt + llms-full.txt + README.md for guide.bokangmachine.com."""
+"""Generate the English pages, 404.html, llms.txt and llms-full.txt for guide.bokangmachine.com."""
 
 import html
 import json
@@ -278,7 +278,7 @@ def write_page(rel_path, title, description, body_html, json_lds, dark_header=Fa
 '''
     out_file = OUT / error_file if error_file else OUT / ("index.html" if rel_path == "/" else rel_path.strip("/") + "/index.html")
     out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.write_text(page, encoding="utf-8")
+    out_file.write_text(page_parts.name_the_page(page, "/" if error_file else rel_path, "en"), encoding="utf-8")
 
 
 # =====================================================================

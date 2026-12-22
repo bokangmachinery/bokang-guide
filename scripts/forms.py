@@ -1,4 +1,4 @@
-"""The four forms at github.com/<repo>/issues/new/choose: their fields, the template files, and reading a filled one.
+"""The five forms at github.com/<repo>/issues/new/choose: their fields, the template files, and reading a filled one.
 
 The template files under .github/ISSUE_TEMPLATE/ are written by the build, so a new machine or FAQ group shows up
 in the drop-down lists by itself. Never edit them by hand.
@@ -15,6 +15,22 @@ UNKNOWN = "不清楚或不适用"
 BY_AI = "（只写中文，英文由 AI 写）"
 NOTICE = "> **填写的内容所有人都能看到。** 不要写报价、客户资料或其他内部信息。只有公司账号提交的表单会被处理。"
 SITE_NOTE = "提交后等{}，预览会出现在同一个页面，GitHub 也会发邮件提醒。**回复“发布”才会上线。**"
+
+
+class DraftError(Exception):
+    """What was asked for cannot be used as it is; the message is a Chinese list of reasons."""
+
+    def __init__(self, problems, draft=""):
+        super().__init__("\n".join(f"- {p}" for p in problems))
+        self.problems, self.draft = problems, draft
+
+
+def editable():
+    """(kind, line in the drop-down list, entry) of everything “修改现有内容” can change."""
+    return [
+        *(("faq", f"问答：{item['zh'][0]}", item) for _, items in content.FAQ for item in items),
+        *(("article", f"文章：{article['zh']['title'].rstrip('。')}", article) for article in articles.ARTICLES),
+    ]
 
 
 def spec_choices():
@@ -52,9 +68,13 @@ def definitions():
         ]),
         ("article", "4-article.yml", "写新文章", "给出要点，由 AI 写成中英文选型文章", "[文章] ", "要点越具体，文章越有用。写你们自己的经验和数据，不要粘贴官网或别人的文章。", [
             ("input", "topic", "文章主题", "一个客户会搜索的问题最好。", "连续油炸机怎样清洗", True),
-            ("textarea", "points", "内容要点", "步骤、数据、常见错误，想到什么写什么。AI 只会用这里的数字和参数表里的参数。", "1. 停机后先排油，油温降到 60 度以下\n2. 用碱水循环 30 分钟\n3. 常见错误：没有拆网带就冲洗", True),
+            ("textarea", "points", "内容要点", "步骤、数据、常见错误，想到什么写什么。AI 只会用这里的数字和参数表里的参数。照片可以直接拖进来，旁边写一句拍的是什么。", "1. 停机后先排油，油温降到 60 度以下\n2. 用碱水循环 30 分钟\n3. 常见错误：没有拆网带就冲洗", True),
             ("textarea", "reader", "写给谁看", "", "工厂的设备主管", False),
             ("pages", "related", "相关页面", "可以多选，也可以不选。", list(articles.PAGE_NAMES), False),
+        ]),
+        ("edit", "5-edit.yml", "修改现有内容", "改一条已有的问答或一篇已有的文章", "[修改] ", "只写要改的地方，中英文会一起改，其他内容保持原样。机型的数字请用“改机型参数”。", [
+            ("dropdown", "target", "要改哪一条", "", [label for _, label, _ in editable()], True),
+            ("textarea", "change", "怎么改", "说清楚哪里改成什么。改文章时，照片可以直接拖进来，旁边写一句拍的是什么。", "把 45 天改成 60 天，最后加一句：节假日顺延。", True),
         ]),
     ]
 
@@ -75,7 +95,7 @@ def yaml(value, indent=0):
 
 
 def template(kind, name, summary, title, intro, fields):
-    note = SITE_NOTE.format("五分钟左右" if kind == "article" else "两三分钟")
+    note = SITE_NOTE.format({"article": "五分钟左右", "edit": "几分钟"}.get(kind, "两三分钟"))
     body = [{"type": "markdown", "attributes": {"value": f"{intro}\n\n{note}\n\n{NOTICE}"}}]
     for style, key, label, note, extra, required in fields:
         attributes = {"label": label}

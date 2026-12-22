@@ -18,7 +18,7 @@ body:
     id: "points"
     attributes:
       label: "内容要点"
-      description: "步骤、数据、常见错误，想到什么写什么。AI 只会用这里的数字和参数表里的参数。"
+      description: "步骤、数据、常见错误，想到什么写什么。AI 只会用这里的数字和参数表里的参数。照片可以直接拖进来，旁边写一句拍的是什么。"
       placeholder: "1. 停机后先排油，油温降到 60 度以下\n2. 用碱水循环 30 分钟\n3. 常见错误：没有拆网带就冲洗"
     validations:
       required: true

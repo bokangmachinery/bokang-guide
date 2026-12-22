@@ -255,7 +255,8 @@ def complete_ld(blocks, canonical, lang, description, dates, site_url, org):
                 "inLanguage": language,
                 "datePublished": dates["published"],
                 "dateModified": dates["modified"],
-                "image": {"@type": "ImageObject", "url": f"{site_url}/assets/og-card.png", "width": 1200, "height": 630},
+                "image": [{**photo, "url": site_url + photo["url"]} for photo in b.get("image") or []]
+                or {"@type": "ImageObject", "url": f"{site_url}/assets/og-card.png", "width": 1200, "height": 630},
                 "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
                 "url": canonical,
             })

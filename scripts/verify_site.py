@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 from page_parts import asset
 
 ROOT = Path(__file__).resolve().parent.parent
+NOT_PAGES = {"scripts", "bokang-content-helper"}  # the second is the browser plugin for the forms, not part of the site
 
 
 def check_seo(rel, txt, errors, titles, descs, canonicals):
@@ -50,7 +51,7 @@ def check_seo(rel, txt, errors, titles, descs, canonicals):
 
 
 def main() -> int:
-    htmls = sorted(p for p in ROOT.rglob("*.html") if "scripts" not in p.parts)
+    htmls = sorted(p for p in ROOT.rglob("*.html") if p.relative_to(ROOT).parts[0] not in NOT_PAGES)
     sm_path = ROOT / "sitemap.xml"
     sm = ET.parse(sm_path)
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -92,6 +93,10 @@ def main() -> int:
                 errors.append(f"{rel}: error page must be noindex without a canonical")
         else:
             check_seo(rel, txt, errors, titles, descs, canonicals)
+
+        for img in re.findall(r"<img\b[^>]*>", txt):
+            if not all(re.search(rf'\b{name}="[^"]+"', img) for name in ("alt", "width", "height")):
+                errors.append(f"{rel}: image without alt, width or height: {img[:90]}")
 
         for attr, val in re.findall(r'(href|src)="([^"]+)"', txt):
             if val.startswith(("http://", "https://", "mailto:", "tel:")):

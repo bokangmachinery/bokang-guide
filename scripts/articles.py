@@ -3,6 +3,7 @@ import html
 import re
 
 import content
+import photos
 from content import LANGS, LANG_NAME, report
 
 FOLDER = "文章"
@@ -44,12 +45,14 @@ class Body:
 
     def __init__(self, name, lang):
         self.name, self.lang = name, lang
-        self.out, self.toc, self.questions = [], [], []
+        self.out, self.toc, self.questions, self.photos = [], [], [], []
 
     def fail(self, line, message):
         report(self.name, line, message)
 
     def inline(self, text, line):
+        if "![" in text:
+            self.fail(line, "照片要单独占一行，前后不要有别的文字")
         text = html.escape(content.try_fill(self.name, line, text, self.lang), quote=False)
 
         def link(m):
@@ -104,6 +107,7 @@ class Body:
         number, line = lines[i]
         run = lambda test: next((j for j in range(i, len(lines)) if not test(lines[j][1])), len(lines))
         question = re.match(r"(?:问[：:]|Q[：:])\s*(.+)", line)
+        photo = re.fullmatch(r"!\[([^\]]*)\]\(([^)\s]*)\)", line)
         if line.startswith("## "):
             m = re.fullmatch(r"## (.+?)(?:\s*\{([a-z][a-z0-9-]*)[：:]\s*(.+?)\})?", line)
             text = self.inline(m[1], number)
@@ -125,6 +129,8 @@ class Body:
             return end
         elif line.startswith("> "):
             self.out.append(f'<p class="small">{self.inline(line[2:], number)}</p>')
+        elif photo:
+            self.photo(content.try_fill(self.name, number, photo[1].strip(), self.lang), photo[2], number)
         elif question:
             answer = re.match(r"(?:答[：:]|A[：:])\s*(.+)", lines[i + 1][1]) if i + 1 < len(lines) else None
             if not answer:
@@ -137,6 +143,21 @@ class Body:
         else:
             self.out.append(f"<p>{self.inline(line, number)}</p>")
         return i + 1
+
+    def photo(self, text, address, number):
+        file = content.ROOT / address.lstrip("/")
+        size = photos.size(file) if photos.STORED.fullmatch(address) and file.exists() else None
+        if not size:
+            self.fail(number, f"找不到照片“{address}”。照片请在表单里上传，会自动缩小并放好")
+        elif not text:
+            self.fail(number, "照片缺少说明，要写成 ![照片里是什么](照片地址)")
+        else:
+            text = html.escape(text)
+            self.photos.append({"@type": "ImageObject", "url": address, "width": size[0], "height": size[1], "caption": html.unescape(text)})
+            self.out.append(
+                f'<figure class="photo"><img src="{address}" alt="{text}" width="{size[0]}" height="{size[1]}" loading="lazy" decoding="async">'
+                f"<figcaption>{text}</figcaption></figure>"
+            )
 
     def table(self, lines, style=""):
         rows = [(n, [c.strip() for c in t.strip().strip("|").split("|")]) for n, t in lines]
@@ -215,7 +236,7 @@ def finish_language(article, lang, fields):
         report(name, lines["搜索描述"], f"{label}搜索描述有 {len(f['搜索描述'])} 个字符，要在 {DESC_MIN} 到 {DESC_MAX} 个之间")
     body = Body(name, lang)
     f.update(
-        page_title=page_title, title=title, body=body.render(fields["正文"]), toc=body.toc, questions=body.questions,
+        page_title=page_title, title=title, body=body.render(fields["正文"]), toc=body.toc, questions=body.questions, photos=body.photos,
         answer=body.inline(f["直接结论"], lines["直接结论"]),
         short=f.get("简称") or title, kicker=f.get("栏目") or words["kicker"].format(article["order"]),
         tag=f.get("卡片标签") or words["tag"], card=(f.get("卡片标题") or title, f.get("卡片简介") or f["搜索描述"]),
@@ -311,7 +332,7 @@ def main_html(article, lang, page_date, split_layout, centered):
 def structured_data(article, lang, organization_id):
     f = article[lang]
     ref = {"@id": organization_id}
-    blocks = [{"@context": "https://schema.org", "@type": "TechArticle", "headline": f["headline"], "author": ref, "publisher": ref}]
+    blocks = [{"@context": "https://schema.org", "@type": "TechArticle", "headline": f["headline"], "author": ref, "publisher": ref, "image": f["photos"]}]
     if f["questions"]:
         blocks.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in f["questions"]

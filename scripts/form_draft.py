@@ -15,19 +15,14 @@ from pathlib import Path
 import ai_service
 import articles
 import content
+import form_edit
 import forms
+import photos
+from forms import DraftError
 
 SITE = "https://guide.bokangmachine.com"
 TRIES = 3  # drafts per request before the person is asked for help
-NEEDS_AI = {"faq", "machine", "article"}
-
-
-class DraftError(Exception):
-    """The draft cannot be used; the message is a Chinese list of reasons."""
-
-    def __init__(self, problems, draft=""):
-        super().__init__("\n".join(f"- {p}" for p in problems))
-        self.problems, self.draft = problems, draft
+NEEDS_AI = {"faq", "machine", "article", "edit"}
 
 
 # ---------------------------------------------------------------- figures and claims the person did not give
@@ -83,7 +78,7 @@ def unsupported(draft, given):
     known = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted(content.FOLDER.rglob("*")) if p.suffix in (".txt", ".md"))
     certificates = [c["认证"] for c in content.COMPANY["认证"]]
     text = re.sub(r"\[\[[^\]]*\]\]|\]\([^)]*\)", " ", draft)  # references and link targets
-    text = re.sub(r"(?m)^(文件名|顺序|阅读分钟|相关页面)[：:].*$", " ", text)
+    text = re.sub(r"(?m)^(文件名|原文版本|原来的问题|顺序|阅读分钟|页脚顺序|相关页面)[：:].*$", " ", text)
     text = re.sub(r"(?m)^(#+ +)?\d+[.、](?!\d)", " ", text)  # list and heading numbers
     problems = []
 
@@ -113,15 +108,23 @@ def unsupported(draft, given):
     return problems
 
 
-def reminders(draft, shown, form_text):
-    """Things worth a second look that do not stop publishing."""
+def one_sided(shown):
+    """Figures that only one language has."""
+    text = (re.sub(r"(?m)^(#+ +)?\d+[.、](?!\d)|\]\([^)]*\)", " ", shown[lang]) for lang in content.LANGS)
+    zh, en = (digits(CODE.sub(" ", t)) for t in text)
+    return zh ^ en
+
+
+def reminders(draft, shown, form_text, before=None):
+    """Things worth a second look that do not stop publishing. `before` is the text that is being changed."""
     notes = []
-    zh, en = (digits(CODE.sub(" ", re.sub(r"(?m)^(#+ +)?\d+[.、](?!\d)", " ", shown[lang]))) for lang in content.LANGS)
-    if zh != en:
-        notes.append(f"这些数字只出现在一种语言里：{'、'.join(sorted(zh ^ en, key=float))}")
+    uneven = one_sided(shown) - (one_sided(before) if before else set())
+    if uneven:
+        notes.append(f"这些数字只出现在一种语言里：{'、'.join(sorted(uneven, key=float))}")
     shown = " ".join(shown.values())
     form_text = re.sub(r"(?m)^\s*\d+[.、](?!\d)", " ", form_text)  # list numbers
-    left_out = sorted(digits(CODE.sub(" ", form_text)) - digits(shown) - given_numbers(shown), key=float)
+    replaced = digits(" ".join(before.values())) if before else set()  # “把 45 天改成 60 天”
+    left_out = sorted(digits(CODE.sub(" ", form_text)) - digits(shown) - given_numbers(shown) - replaced, key=float)
     if left_out:
         notes.append(f"你填的这些数字没有写进去：{'、'.join(left_out)}")
     held = [re.sub(r"\W", "", c["认证"]).lower() for c in content.COMPANY["认证"]]
@@ -235,7 +238,11 @@ def compose_article(form, answer, previous):
     return f"文件名：{slug}\n{block(head)}\n\n{body}"
 
 
-COMPOSE = {"faq": compose_faq, "spec": compose_spec, "machine": compose_machine, "article": compose_article}
+def compose_edit(form, answer, base):
+    return form_edit.compose(form, answer, base, read_fields)
+
+
+COMPOSE = {"faq": compose_faq, "spec": compose_spec, "machine": compose_machine, "article": compose_article, "edit": compose_edit}
 
 
 # ---------------------------------------------------------------- putting a draft into the content files
@@ -248,15 +255,18 @@ def end_of_block(lines, start, stop):
 
 
 def apply(kind, draft, root):
-    """Write the draft into the content folder under `root`; returns the path of the changed file, relative to it."""
+    """Write the draft into the content folder under `root`; returns the changed files, relative to it, the text first."""
     folder = Path(root) / "content"
+    draft, pictures = photos.place(draft, root, slug_of(draft)) if slug_of(draft) else (draft, [])
+    if kind == "edit":
+        return [form_edit.apply(draft, folder).relative_to(root).as_posix(), *pictures]
     if kind == "article":
         slug, text = re.fullmatch(r"(?s)文件名：(\S+)\n(.*)", draft).groups()
         path = folder / articles.FOLDER / f"{slug}.md"
         if path.exists():
             raise DraftError([f"已经有一篇文章叫 {slug}.md 了，请换一个文件名"])
         path.write_text(text.strip() + "\n", encoding="utf-8")
-        return path.relative_to(root).as_posix()
+        return [path.relative_to(root).as_posix(), *pictures]
 
     path = folder / (content.FAQ_FILE if kind == "faq" else content.MACHINES_FILE)
     lines = path.read_text(encoding="utf-8-sig").splitlines()
@@ -292,7 +302,7 @@ def apply(kind, draft, root):
                     raise DraftError([f"{model} 没有“{key}”这一项。它有：{'、'.join(own_figures(model))}"])
                 lines[at] = line
     path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
-    return path.relative_to(root).as_posix()
+    return [path.relative_to(root).as_posix()]
 
 
 def own_figures(model):
@@ -323,13 +333,20 @@ def pages(folder):
     return {p.relative_to(folder).as_posix(): p.read_bytes() for p in Path(folder).rglob("index.html")}
 
 
+def copy_site(copy):
+    """A copy whose files can be changed; pictures, style sheets and scripts are only linked."""
+    shutil.copytree(content.ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", "assets"))
+    (copy / "assets/photos").mkdir(parents=True)
+    for path in [*(p for p in (content.ROOT / "assets").iterdir() if p.name != "photos"), *photos.FOLDER.glob("*")]:
+        (copy / path.relative_to(content.ROOT)).symlink_to(path)
+
+
 def inspect(kind, draft, build=False):
     """Try the draft in a copy of the site. Returns (text as shown, changed page paths) or raises DraftError."""
     with tempfile.TemporaryDirectory() as temporary:
         copy = Path(temporary) / "site"
-        shutil.copytree(content.ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", "assets"))
-        (copy / "assets").symlink_to(content.ROOT / "assets")
-        changed = apply(kind, draft, copy)
+        copy_site(copy)
+        changed = apply(kind, draft, copy)[0]
         original = content.ROOT / changed
         if original.exists() and original.read_bytes() == (copy / changed).read_bytes():
             raise DraftError(["和网站上现在的内容一样，没有需要更新的"])
@@ -345,7 +362,7 @@ def inspect(kind, draft, build=False):
         for where, line, message in [*state["errors"], *(n for n in state["notices"] if n[2] not in before)]:
             message = re.sub(r"；如果本来就该不同，.*$", "", message)  # advice for people editing the file themselves
             place = f"（{where} 第 {line} 行）" if f"content/{where}" != changed else ""
-            quoted = f"：{lines[line - 1].strip()[:60]}" if kind == "article" and not place and 1 < line <= len(lines) else ""
+            quoted = f"：{lines[line - 1].strip()[:60]}" if slug_of(draft) and not place and 1 < line <= len(lines) else ""
             if message not in "".join(problems):
                 problems.append(message + place + quoted)
         if problems:
@@ -361,7 +378,7 @@ def inspect(kind, draft, build=False):
 
 def halves(kind, draft):
     """The Chinese and the English part of a draft."""
-    if kind == "article":
+    if slug_of(draft):
         zh, _, en = draft.partition("【英文】")
         return {"zh": zh.partition("【中文】")[2], "en": en}
     english = ("Q:", "A:", "英文")
@@ -433,6 +450,11 @@ A: （英文回答）""",
 }
 
 
+PHOTOS = """素材里的［图片A］这类记号是公司上传的照片。每张都放进正文里最相关的位置，单独占一行，中文和英文部分都要放：
+![照片说明](图片A)
+你看不到照片，说明只能用素材里紧挨着这个记号的文字，写清楚照片里是什么，英文部分写英文说明。素材没写照片内容的，说明就用所在小标题的主题，并在“提醒：”里请公司确认这张照片拍的是什么。"""
+
+
 def spec_format(form):
     field, _ = spec_field(form)
     return f"""{form['model']} 的“{field}”要改成表单里的“新的内容”。输出两行，每行写完一个字段，不要换行：
@@ -440,19 +462,28 @@ def spec_format(form):
 英文{field}：（对应的英文，风格参照同类机型）"""
 
 
-def request(kind, form):
-    """The two messages that start the conversation."""
+def request(kind, form, base="", pictures=()):
+    """The two messages that start the conversation. `base` is the text to be changed."""
     read = lambda name: (content.FOLDER / name).read_text(encoding="utf-8-sig").strip()
     parts = [RULES, "《机型参数》\n" + read(content.MACHINES_FILE), "《公司信息》\n" + read(content.COMPANY_FILE)]
+    old_guide = kind == "edit" and form_edit.target(form)[0] == "article"
     if kind == "faq":
         parts.append("可选的分类：" + "、".join(names["zh"] for names, _ in content.FAQ))
         parts.append("《常见问题》里已有的问答，风格照此，不要重复：\n" + read(content.FAQ_FILE))
+    if kind == "article" or old_guide:
+        parts.append("可以链接的网址：\n" + "\n".join(f"{path}　{name}" for name, path in articles.PAGE_NAMES.items()))
     if kind == "article":
         sample = min((content.FOLDER / articles.FOLDER).glob("[a-z]*.md"), key=lambda p: p.stat().st_size)
         parts.append("已有的文章，不要重复它们的主题：\n" + "\n".join(f"{a['path']}　{a['zh']['title']}" for a in articles.ARTICLES))
-        parts.append("可以链接的网址：\n" + "\n".join(f"{path}　{name}" for name, path in articles.PAGE_NAMES.items()))
         parts.append("一篇已上线的文章，供参考写法（不要照抄内容）：\n" + sample.read_text(encoding="utf-8-sig"))
-    task = spec_format(form) if kind == "spec" else FORMATS[kind]
+    if kind == "spec":
+        task = spec_format(form)
+    elif kind == "edit":
+        task = form_edit.GUIDE_FORMAT.format(old=form_edit.numbered(base)) if old_guide else form_edit.FAQ_FORMAT.format(old=base)
+    else:
+        task = FORMATS[kind]
+    if pictures:
+        task += "\n\n" + PHOTOS
     return [{"role": "system", "content": "\n\n".join(parts)}, {"role": "user", "content": f"表单：{forms.as_text(kind, form)}\n\n{task}"}]
 
 
@@ -466,10 +497,11 @@ BKT 是公司的品牌简称，写进句子里不算。标题、搜索描述、�
 没有就只写“无”。不要写其他内容。"""
 
 
-def additions(kind, form, shown, said):
+def additions(kind, form, shown, said, base=""):
     """What the AI added on its own. Figures are checked by `unsupported`; this finds the claims without any."""
     source = "\n\n".join((content.FOLDER / name).read_text(encoding="utf-8-sig") for name in (content.MACHINES_FILE, content.COMPANY_FILE))
-    question = f"素材：\n{forms.as_text(kind, form)}\n{said}\n\n参数资料：\n{source}\n\n草稿：\n{shown['zh']}\n\n{shown['en']}"
+    old = f"\n\n网站上原来的内容，都属实：\n{base}" if base else ""
+    question = f"素材：\n{forms.as_text(kind, form)}\n{said}{old}\n\n参数资料：\n{source}\n\n草稿：\n{shown['zh']}\n\n{shown['en']}"
     try:
         answer = ai_service.chat([{"role": "system", "content": AUDIT}, {"role": "user", "content": question}])
     except ai_service.AIError:
@@ -492,9 +524,25 @@ def slug_of(draft):
 
 def finish(kind, form, text, said="", notes=(), blocked=()):
     shown, changed = inspect(kind, text, build=True)
-    by_ai = needs_ai(kind, form)
-    extra = reminders(text, shown, forms.as_text(kind, form)) if by_ai else spec_reminders(text)
-    return Draft(kind, text, shown, changed, [*notes, *extra], list(blocked), additions(kind, form, shown, said) if by_ai else [])
+    if not needs_ai(kind, form):
+        return Draft(kind, text, shown, changed, spec_reminders(text), [], [])
+    old = form_edit.current(form) if kind == "edit" else ""
+    before = {lang: content.fill(part, lang) for lang, part in halves(kind, f"文件名：旧\n{old}" if slug_of(text) else old).items()} if old else None
+    extra = reminders(text, shown, forms.as_text(kind, form), before)
+    return Draft(kind, text, shown, changed, [*notes, *extra], list(blocked), additions(kind, form, shown, said, old))
+
+
+def picture_notes(text, pictures, asked):
+    """Photos that were sent but are not in the draft, and files that cannot be used at all."""
+    notes = []
+    unused = [f"图片{letter}" for letter, address in zip("ABCDEFGHIJ", pictures) if address not in text]
+    if unused and not slug_of(text):
+        notes.append("照片只能放进文章，这里没有使用")
+    elif unused:
+        notes.append(f"这些照片没有放进去：{'、'.join(unused)}（按上传的先后排列）")
+    if "/user-attachments/" in asked:
+        notes.append("视频和其他附件放不进网页，没有使用。视频请传到 YouTube，再把链接写进来")
+    return notes
 
 
 def spec_reminders(text):
@@ -509,24 +557,38 @@ def spec_reminders(text):
     return []
 
 
-def write(kind, form, previous="", said="", wishes="", remarks=""):
+def write(kind, form, previous="", said="", wishes="", remarks="", pictures=()):
     """Make a draft. `said` is everything the person wrote below the form, `wishes` the part not yet dealt with,
-    `remarks` what the last preview listed for them to check."""
+    `remarks` what the last preview listed for them to check, `pictures` the addresses of the photos they sent."""
     if not needs_ai(kind, form):
         if wishes:
             form = {**form, "value": wishes.strip()}
         return finish(kind, form, compose_spec(form, "", ""))
-    messages = request(kind, form)
-    if previous and wishes:
+    asked, base = forms.as_text(kind, form) + "\n" + said, ""
+    if kind == "edit":
+        form_edit.refuse_deletion(form)
+        base = form_edit.current(form)
+    if kind in ("article", "edit"):
+        if len(pictures) > photos.MOST:
+            raise photos.PhotoError(f"一张表单最多放 {photos.MOST} 张照片，这里有 {len(pictures)} 张。请重新填一张，只留最有用的几张")
+        for address in pictures:  # a photo that cannot be used is better reported before the AI starts
+            photos.fetch(address)
+    unfinished = photos.detach(form_edit.guide_text(previous), pictures) if wishes else ""
+    messages = request(kind, form, unfinished or base, pictures)
+    if unfinished:  # a guide: the last draft is the text to work on, with fresh line numbers
+        messages[-1]["content"] += f"\n\n上面的内容已经按表单改过一次。这次只按下面的意见再改，意见里的数字和事实可以使用：\n\n{wishes}"
+    elif previous and wishes:
         messages += [
-            {"role": "assistant", "content": previous},
+            {"role": "assistant", "content": photos.detach(previous, pictures)},
             {"role": "user", "content": f"请按下面的意见修改，其他地方保持不变，然后按原来的格式输出完整内容。意见里的数字和事实可以使用。\n\n{wishes}"
              + (f"\n\n上一份预览里列出的提醒，供你理解意见指的是哪几句：\n{remarks}" if remarks else "")},
         ]
     elif said:
         messages[-1]["content"] += f"\n\n补充说明：{said}"
-    given = forms.as_text(kind, form) + "\n" + said
+    given = f"{asked}\n{base}"
     keep = "" if re.search(r"网址|文件名|slug", wishes, re.I) else slug_of(previous)
+    if kind == "edit":
+        keep = unfinished or base
     text, claims, problems = "", [], []
     for attempt in range(1, TRIES + 1):
         answer = ai_service.chat(messages)
@@ -534,8 +596,11 @@ def write(kind, form, previous="", said="", wishes="", remarks=""):
         notes = [f"AI 提醒：{n}" for n in re.findall(r"(?m)^\**提醒\**[：:]\**\s*(.+)$", answer)]
         answer = re.sub(r"(?m)^\**提醒\**[：:].*$", "", answer)
         try:
-            text = COMPOSE[kind](form, answer, keep)
+            text = photos.attach(COMPOSE[kind](form, answer, keep), pictures)
             claims = unsupported(text, given)
+            uneven = [len(set(re.findall(photos.ADDRESS, part))) for part in halves(kind, text).values()]
+            if uneven[0] != uneven[1]:
+                raise DraftError(["中文和英文部分要放同样的照片"])
             inspect(kind, text)
         except DraftError as error:
             problems = error.problems
@@ -549,7 +614,7 @@ def write(kind, form, previous="", said="", wishes="", remarks=""):
         ]
     if problems:
         raise DraftError([*claims, *problems], text)
-    return finish(kind, form, text, said, notes, claims)
+    return finish(kind, form, text, said, [*notes, *picture_notes(text, pictures, asked)], claims)
 
 
 # ---------------------------------------------------------------- the preview comment
@@ -564,7 +629,7 @@ def article_preview(text, lang):
     f = read_fields(fields, (*articles.REQUIRED, *articles.OPTIONAL))
     body = re.sub(r"(?m)^(#+ .*?)\s*\{[a-z][^}]*\}$", r"\1", body.strip())
     body = re.sub(r"(?m)^(问：|Q: ?)(.*)$", r"**\1\2**", body)
-    body = re.sub(r"\]\(/", f"]({SITE}{'/zh' if lang == 'zh' else ''}/", body)
+    body = re.sub(r"\]\(/(?!assets/)", f"]({SITE}{'/zh' if lang == 'zh' else ''}/", body)
     body, answer = (re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t) for t in (body, f["直接结论"]))  # ** next to Chinese punctuation stays visible on GitHub
     lead = "直接结论" if lang == "zh" else "Direct answer"
     return f"## {articles.plain(f['标题'])}\n\n*{f['导语']}*\n\n> **{lead}**\n>\n> {answer}\n\n{body}\n\n<sub>搜索描述：{f['搜索描述']}</sub>"
@@ -577,6 +642,11 @@ def preview(draft):
         f = read_fields(zh, ("分类", "问", "答"))
         e = read_fields(en, ("Q", "A"))
         out = f"放在“{f['分类']}”。\n\n**问：{f['问']}**\n\n{f['答']}\n\n**Q: {e['Q']}**\n\n{e['A']}"
+    elif draft.kind == "edit":
+        old, new = form_edit.before_and_after(draft.text)
+        where = f"文章页：{SITE}/zh/guides/{first}/" if slug_of(draft.text) else "《常见问题》里的一条问答"
+        changes = re.sub(r"\]\((?=/)", f"]({SITE}", form_edit.differences(old, new))
+        out = f"{where}。只改下面这些地方，其他内容不变。\n\n{changes}"
     elif draft.kind == "article":
         out = (f"网址：`{SITE}/zh/guides/{first}/` 和 `{SITE}/guides/{first}/`，上线后不能再改。\n\n"
                f"{article_preview(zh, 'zh')}\n\n---\n\n{article_preview(en, 'en')}")
@@ -594,5 +664,5 @@ def preview(draft):
 
 def links(kind, draft):
     """Addresses where the result can be seen once it is online."""
-    path = {"faq": "/faq/", "spec": "/equipment/", "machine": "/equipment/", "article": f"/guides/{slug_of(draft)}/"}[kind]
+    path = f"/guides/{slug_of(draft)}/" if slug_of(draft) else "/faq/" if kind in ("faq", "edit") else "/equipment/"
     return [f"{SITE}/zh{path}", f"{SITE}{path}"]

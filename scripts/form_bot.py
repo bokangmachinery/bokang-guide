@@ -19,6 +19,7 @@ import ai_service
 import content
 import form_draft
 import forms
+import photos
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 BOT = "github-actions[bot]"
@@ -49,7 +50,9 @@ class Form:
     def __init__(self, number):
         self.path = f"repos/{REPO}/issues/{number}"
         self.issue = gh(self.path)
-        self.kind, self.form = forms.parse(self.issue["body"])
+        self.pictures = []  # addresses of the photos; the texts say ［图片A］ instead
+        self.kind, form = forms.parse(self.issue["body"])
+        self.form = {key: photos.mark(text, self.pictures) for key, text in form.items()}
         self.trusted = {}
 
     def trusts(self, login):
@@ -62,6 +65,8 @@ class Form:
         comments = gh(f"{self.path}/comments?per_page=100")
         self.drafts = [c for c in comments if c["user"]["login"] == BOT and c["body"].startswith(MARK)]
         self.replies = [c for c in comments if c["user"]["type"] == "User" and self.trusts(c["user"]["login"]) and not command(c["body"])]
+        for reply in self.replies:
+            reply["body"] = photos.mark(reply["body"], self.pictures)
 
     def say(self, text):
         gh(f"{self.path}/comments", "POST", body=text)
@@ -127,8 +132,8 @@ def answer():
             form.say("这张表单已经处理完了。还要改的话，请新填一张。")
         return
     gh(f"{target}/reactions", "POST", content="eyes")  # shows at once that the reply was seen
-    form.read_comments()
     try:
+        form.read_comments()
         if order == "cancel":
             form.say("好的，已取消，网站没有变化。")
             form.close("not_planned")
@@ -138,6 +143,8 @@ def answer():
             write(form, fresh=order == "retry")
     except ai_service.AIError as problem:
         form.say(f"⚠️ {problem}。\n\n处理好以后回复“重试”，不用重新填表。")
+    except photos.PhotoError as problem:
+        form.say(f"⚠️ {problem}。\n\n可以在回复里重新放照片，或者回复“重试”。")
     except form_draft.DraftError as problem:
         ask = "请回复怎么改，或回复“重试”让 AI 重写。" if form_draft.needs_ai(form.kind, form.form) else "请直接回复正确的内容，例如“15.12 kW”。"
         form.say(f"⚠️ 没有通过检查，网站保持原样：\n\n{bullets(problem.problems)}\n\n{ask}")
@@ -157,7 +164,7 @@ def write(form, fresh=False):
         wishes = form.replies[-1]["body"] if form.replies else ""
     elif fresh:
         wishes = ""
-    draft = form_draft.write(form.kind, form.form, draft_text(last) if last else "", said, wishes, remarks_in(last) if last else "")
+    draft = form_draft.write(form.kind, form.form, draft_text(last) if last else "", said, wishes, remarks_in(last) if last else "", form.pictures)
     form.say(draft_comment(draft, form_draft.needs_ai(form.kind, form.form)))
 
 
@@ -179,6 +186,8 @@ def publish(form, comment):
         return
     if form_draft.needs_ai(form.kind, form.form):
         given = forms.as_text(form.kind, form.form) + "\n" + "\n".join(c["body"] for c in form.replies)
+        if form.kind == "edit":
+            given += "\n" + form_draft.form_edit.current(form.form)
         claims = form_draft.unsupported(text, given)
         if claims:
             form.say(f"⚠️ 这份还不能发布：\n\n{bullets(claims)}\n\n如果内容属实，请回复确认并把它写出来，例如“45 天是对的”；不属实就回复“删掉这句”。")
@@ -187,8 +196,7 @@ def publish(form, comment):
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     for _ in range(3):
         form_draft.inspect(form.kind, text, build=True)
-        path = form_draft.apply(form.kind, text, content.ROOT)
-        git("add", "--", path)
+        git("add", "--", *form_draft.apply(form.kind, text, content.ROOT))
         git("commit", "--quiet", "-m", f"Add content from form {form.issue['number']}")
         if git("push", "origin", "HEAD:main", check=False).returncode == 0:
             break
@@ -217,8 +225,8 @@ def test():
     try:
         name, _, model = ai_service.settings()
         reply = ai_service.chat([{"role": "user", "content": "请只回复两个字：正常"}])
-        lines = ["## ✅ AI 已接通", "", f"服务：{name}，模型：{model}，回复：{reply[:20]}"]
-    except ai_service.AIError as problem:
+        lines = ["## ✅ AI 已接通", "", f"服务：{name}，模型：{model}，回复：{reply[:20]}", "", f"照片工具：{photos.check()}"]
+    except (ai_service.AIError, photos.PhotoError) as problem:
         lines = ["## ❌ AI 还没接通", "", f"{problem}。"]
     print("\n".join(lines))
     if os.environ.get("GITHUB_STEP_SUMMARY"):

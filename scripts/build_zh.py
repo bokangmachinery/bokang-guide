@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate all 16 native Chinese (/zh/) pages + /zh/llms.txt + /zh/llms-full.txt + bilingual sitemap.xml."""
+"""Generate the native Chinese (/zh/) pages, /zh/llms.txt, /zh/llms-full.txt and the bilingual sitemap.xml."""
 
 import html
 import json
@@ -249,7 +249,7 @@ def write_zh(en_path, title, description, body_html, json_lds):
 '''
     out_file = OUT / (zh_path.strip("/") + "/index.html")
     out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.write_text(page, encoding="utf-8")
+    out_file.write_text(page_parts.name_the_page(page, en_path, "zh"), encoding="utf-8")
 
 
 SPECS_ZH = content.spec_rows("zh")
