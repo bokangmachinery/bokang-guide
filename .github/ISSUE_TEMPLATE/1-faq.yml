@@ -1,0 +1,37 @@
+# Written by scripts/forms.py on every build; do not edit.
+name: "新增问答"
+description: "加一条常见问题，只写中文要点"
+title: "[问答] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "写要点就行，AI 会写成正式的中文和英文。\n\n提交后等一两分钟，预览会出现在同一个页面，GitHub 也会发邮件提醒。**回复“发布”才会上线。**\n\n> **填写的内容所有人都能看到。** 不要写报价、客户资料或其他内部信息。只有公司账号提交的表单会被处理。"
+  - type: "input"
+    id: "question"
+    attributes:
+      label: "客户会怎么问"
+      placeholder: "设备多久可以交货？"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "answer"
+    attributes:
+      label: "回答要点"
+      description: "数字、条件都写上。AI 只会用你写的内容，不会自己补数字。"
+      placeholder: "定金到账后 45 天。定制机型要另外确认。"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "group"
+    attributes:
+      label: "放在哪一类"
+      options:
+        - "让 AI 判断"
+        - "企业与品牌信息"
+        - "设备选型与能力"
+        - "定制与合规"
+        - "认证与试机"
+        - "质保、出口与联系"
+      default: 0
+    validations:
+      required: true

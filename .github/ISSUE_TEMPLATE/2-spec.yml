@@ -1,0 +1,64 @@
+# Written by scripts/forms.py on every build; do not edit.
+name: "改机型参数"
+description: "改一个机型的一项参数，全站一起更新"
+title: "[参数] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "请以铭牌或图纸为准。一张表单改一项。\n\n提交后等一两分钟，预览会出现在同一个页面，GitHub 也会发邮件提醒。**回复“发布”才会上线。**\n\n> **填写的内容所有人都能看到。** 不要写报价、客户资料或其他内部信息。只有公司账号提交的表单会被处理。"
+  - type: "dropdown"
+    id: "model"
+    attributes:
+      label: "机型"
+      options:
+        - "CXJ100"
+        - "CXJ400"
+        - "CXJ600"
+        - "SFJ200"
+        - "SFJ300"
+        - "SFJ400"
+        - "SFJ600"
+        - "NJJ200"
+        - "NJJ300"
+        - "NJJ400"
+        - "NJJ600"
+        - "SXJ300"
+        - "SXJ400"
+        - "SXJ600-I"
+        - "BKL"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "field"
+    attributes:
+      label: "要改的参数"
+      options:
+        - "网带宽度"
+        - "功率"
+        - "外形尺寸"
+        - "产能"
+        - "网带速度"
+        - "厚度"
+        - "最大直径"
+        - "填充压力"
+        - "气源"
+        - "水压"
+        - "料斗"
+        - "净重"
+        - "克重误差上限"
+        - "冲次"
+        - "每分钟片数"
+        - "每小时片数"
+        - "最短停留秒数"
+        - "最长停留分钟"
+        - "名称（只写中文，英文由 AI 写）"
+        - "说明（只写中文，英文由 AI 写）"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "value"
+    attributes:
+      label: "新的内容"
+      placeholder: "15.12 kW"
+    validations:
+      required: true

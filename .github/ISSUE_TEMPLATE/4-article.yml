@@ -1,0 +1,51 @@
+# Written by scripts/forms.py on every build; do not edit.
+name: "写新文章"
+description: "给出要点，由 AI 写成中英文选型文章"
+title: "[文章] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "要点越具体，文章越有用。写你们自己的经验和数据，不要粘贴官网或别人的文章。\n\n提交后等一两分钟，预览会出现在同一个页面，GitHub 也会发邮件提醒。**回复“发布”才会上线。**\n\n> **填写的内容所有人都能看到。** 不要写报价、客户资料或其他内部信息。只有公司账号提交的表单会被处理。"
+  - type: "input"
+    id: "topic"
+    attributes:
+      label: "文章主题"
+      description: "一个客户会搜索的问题最好。"
+      placeholder: "连续油炸机怎样清洗"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "points"
+    attributes:
+      label: "内容要点"
+      description: "步骤、数据、常见错误，想到什么写什么。AI 只会用这里的数字和参数表里的参数。"
+      placeholder: "1. 停机后先排油，油温降到 60 度以下\n2. 用碱水循环 30 分钟\n3. 常见错误：没有拆网带就冲洗"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "reader"
+    attributes:
+      label: "写给谁看"
+      placeholder: "工厂的设备主管"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "related"
+    attributes:
+      label: "相关页面"
+      description: "可以多选，也可以不选。"
+      options:
+        - "成型机"
+        - "裹涂设备"
+        - "油炸机"
+        - "鸡块线"
+        - "肉饼线"
+        - "海鲜线"
+        - "参数总表"
+        - "产线总览"
+        - "常见问题"
+        - "公司信息"
+        - "联系试机"
+      multiple: true
+    validations:
+      required: false

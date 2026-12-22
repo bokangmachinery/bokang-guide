@@ -53,6 +53,7 @@ def run(script):
 def main():
     import articles  # noqa: F401  loading it checks the articles as well
     import content
+    import forms
 
     if content.errors:
         show(["## ❌ 没有上线，网站保持原样", "", "请改好下面的地方，保存后会自动重新检查：", "", *listing(content.errors, "error")])
@@ -61,6 +62,7 @@ def main():
     if "--check" not in sys.argv:
         for script in ("build_site.py", "build_zh.py", "verify_site.py"):
             print(run(script))
+        forms.write_templates()  # drop-down lists follow the content files
     show(["## ✅ 检查通过", "", f"机型 {len(content.MACHINES)} 个，问答 {content.lookup('数量.问答', 'zh')} 条，文章 {len(articles.ARTICLES)} 篇。"])
     if waiting:
         show(["", "这些内容暂不上线：", "", *waiting])

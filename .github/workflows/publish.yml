@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths: ["content/**"]
   workflow_dispatch:
+  workflow_call:  # from form.yml, after someone replied “发布”
 
 permissions:
   contents: write  # commit the rebuilt pages

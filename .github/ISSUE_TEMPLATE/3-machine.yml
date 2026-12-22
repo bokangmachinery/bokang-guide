@@ -1,0 +1,91 @@
+# Written by scripts/forms.py on every build; do not edit.
+name: "新增机型"
+description: "在参数总表里加一个机型"
+title: "[机型] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "请以铭牌或图纸为准。英文由 AI 写。\n\n提交后等一两分钟，预览会出现在同一个页面，GitHub 也会发邮件提醒。**回复“发布”才会上线。**\n\n> **填写的内容所有人都能看到。** 不要写报价、客户资料或其他内部信息。只有公司账号提交的表单会被处理。"
+  - type: "input"
+    id: "model"
+    attributes:
+      label: "型号"
+      description: "以 CXJ、SFJ、NJJ、SXJ、BKL 开头。全新的系列请找 Claude。"
+      placeholder: "SXJ500"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "category"
+    attributes:
+      label: "类别"
+      options:
+        - "成型"
+        - "预粉"
+        - "上浆"
+        - "上糠"
+        - "油炸"
+    validations:
+      required: true
+  - type: "input"
+    id: "name"
+    attributes:
+      label: "中文名称"
+      placeholder: "隧道式上糠/裹粉机"
+    validations:
+      required: true
+  - type: "input"
+    id: "belt"
+    attributes:
+      label: "网带宽度"
+      placeholder: "500 mm"
+    validations:
+      required: true
+  - type: "input"
+    id: "power"
+    attributes:
+      label: "功率"
+      placeholder: "3.2 kW"
+    validations:
+      required: true
+  - type: "input"
+    id: "size"
+    attributes:
+      label: "外形尺寸"
+      description: "长 × 宽 × 高"
+      placeholder: "2900 × 1060 × 2280 mm"
+    validations:
+      required: true
+  - type: "input"
+    id: "output"
+    attributes:
+      label: "产能或网带速度"
+      placeholder: "500–1,000 kg/h 或 3–15 m/min"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "vfd"
+    attributes:
+      label: "能否变频调速"
+      options:
+        - "不清楚或不适用"
+        - "是"
+        - "否"
+      default: 0
+    validations:
+      required: true
+  - type: "textarea"
+    id: "points"
+    attributes:
+      label: "特点"
+      description: "一两句话，写客户最关心的。"
+      placeholder: "适配细粉与粗糠，内置余糠回收。"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "extra"
+    attributes:
+      label: "其他参数"
+      description: "每行一项，写成“参数：数值”。可以写：厚度、最大直径、填充压力、气源、水压、料斗、净重、克重误差上限、冲次、每分钟片数、每小时片数、最短停留秒数、最长停留分钟。"
+      placeholder: "净重：800 kg"
+    validations:
+      required: false

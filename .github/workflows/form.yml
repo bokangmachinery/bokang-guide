@@ -1,0 +1,66 @@
+# A filled form (Issues → New issue) is answered in the same issue: draft, changes on request, and online after “发布”.
+# form_bot.py reads the text of the issue from the event file; never insert that text into a `run:` line.
+name: 处理表单
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:  # tests the connection to the AI service
+
+permissions: {}
+
+concurrency:
+  group: form-${{ github.event.issue.number || 'test' }}
+
+jobs:
+  answer:
+    if: github.event_name == 'workflow_dispatch' || (github.event.sender.type == 'User' && !github.event.issue.pull_request)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write  # save the approved text under content/
+      issues: write    # reply
+    outputs:
+      publish: ${{ steps.answer.outputs.publish }}
+      links: ${{ steps.answer.outputs.links }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: 起草或发布
+        id: answer
+        run: python3 scripts/form_bot.py "$TASK"
+        env:
+          TASK: ${{ github.event_name == 'workflow_dispatch' && 'test' || 'answer' }}
+          GH_TOKEN: ${{ github.token }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+
+  publish:
+    needs: answer
+    if: needs.answer.outputs.publish == 'yes'
+    permissions:
+      contents: write
+      pages: write
+    uses: ./.github/workflows/publish.yml
+
+  report:
+    needs: [answer, publish]
+    if: always() && needs.answer.outputs.publish == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: 回复结果
+        run: python3 scripts/form_bot.py report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          RESULT: ${{ needs.publish.result }}
+          LINKS: ${{ needs.answer.outputs.links }}
