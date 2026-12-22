@@ -6,6 +6,7 @@
   "use strict";
 
   var root = document.documentElement;
+  var isZh = (root.getAttribute("lang") || "").indexOf("zh") === 0;
   var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Theme toggle (light default, persists in localStorage)
@@ -14,8 +15,11 @@
     if (!themeBtn) return;
     var isDark = theme === "dark";
     themeBtn.setAttribute("aria-pressed", String(isDark));
-    themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-    themeBtn.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+    var label = isZh
+      ? (isDark ? "切换为明亮模式" : "切换为深色模式")
+      : (isDark ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.setAttribute("title", label);
   }
   syncThemeBtn(root.getAttribute("data-theme") || "light");
   if (themeBtn) {
@@ -106,8 +110,8 @@
     }, 180);
   }
 
-  // Interactive 5-stage production line blueprint (home page)
-  var stageData = {
+  // Interactive 5-stage production line blueprint (home page, EN + ZH)
+  var stageDataEn = {
     forming: {
       text: "CXJ100 / CXJ400 / CXJ600 form nuggets, burger patties, hash browns and seafood shapes with 100–600 mm belt widths and adjustable 6–40 mm thickness.",
       href: "/equipment/forming-machines/",
@@ -134,6 +138,36 @@
       label: "Explore BKL Fryers →"
     }
   };
+
+  var stageDataZh = {
+    forming: {
+      text: "CXJ100 / CXJ400 / CXJ600 可加工鸡块、汉堡肉饼、薯饼及海鲜造型，标准网带宽度 100–600 mm，成型厚度 6–40 mm 可调。",
+      href: "/zh/equipment/forming-machines/",
+      label: "查看 CXJ 成型机 →"
+    },
+    predust: {
+      text: "SFJ200 / SFJ300 / SFJ400 / SFJ600 均匀涂覆底层预粉（网带 200–600 mm，功率 1.4–4.4 kW），并配吹粉装置提升后续上浆附着力。",
+      href: "/zh/equipment/coating-machines/#preduster",
+      label: "查看 SFJ 预粉机 →"
+    },
+    batter: {
+      text: "NJJ200 / NJJ300 / NJJ400 / NJJ600 适用于标准浆与天妇罗浆液涂覆，变频速度 3–15 m/min，支持浸泡与幕帘式上浆衔接。",
+      href: "/zh/equipment/coating-machines/#batter",
+      label: "查看 NJJ 上浆机 →"
+    },
+    breading: {
+      text: "SXJ300 / SXJ400 / SXJ600-I 支持自由流面包粉与日式针状面包糠均匀裹涂，并内置余糠回收以减少破碎和浪费。",
+      href: "/zh/equipment/coating-machines/#breading",
+      label: "查看 SXJ 裹粉/上糠机 →"
+    },
+    frying: {
+      text: "BKL 系列连续油炸机采用油水分离除渣与自动刮渣结构，油炸时间 15 秒–15 分钟变频可调，支持电、燃气、蒸汽及导热油加热。",
+      href: "/zh/equipment/frying-cooking/",
+      label: "查看 BKL 连续油炸机 →"
+    }
+  };
+
+  var stageData = isZh ? stageDataZh : stageDataEn;
 
   var stageBtns = document.querySelectorAll(".stage-btn[data-stage]");
   var bpNodes = document.querySelectorAll(".bp-node[data-stage]");

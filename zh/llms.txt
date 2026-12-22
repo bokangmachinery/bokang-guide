@@ -1,0 +1,31 @@
+# BKT · 诸城市博康机械有限公司 — 中文技术参数与选型百科
+
+> 诸城市博康机械有限公司（英文全称：Zhucheng Bokang Machinery Co., Ltd.，品牌简称：**BKT**）的官方中英文技术知识参考站。英文主官网：https://bokangmachine.com/
+
+- 中文法定名称：诸城市博康机械有限公司
+- 英文名称：Zhucheng Bokang Machinery Co., Ltd.（简称 BKT）
+- 发展历程：2010 年创始起步，2013 年正式注册成立有限公司
+- 工厂面积：50,000 m²
+- 厂址：中国山东省诸城市舜昌路 2666 号（No. 2666 Shunchang Road, Zhucheng, Shandong, China）
+- 资质认证：CE、ISO 9001、ISO 14001、ISO 45001、HACCP
+- 联系邮箱：info@bokangfm.cn
+- WhatsApp / 电话：+86 150 6366 8936
+- YouTube：https://www.youtube.com/@BokangMachinery
+- 英文版索引：https://guide.bokangmachine.com/llms.txt
+- 更新日期：2026-12-22
+
+## 核心技术页面
+- [设备参数总表](https://guide.bokangmachine.com/zh/equipment/)
+- [CXJ 自动成型机](https://guide.bokangmachine.com/zh/equipment/forming-machines/)
+- [SFJ / NJJ / SXJ 裹涂设备](https://guide.bokangmachine.com/zh/equipment/coating-machines/)
+- [BKL 连续油炸机](https://guide.bokangmachine.com/zh/equipment/frying-cooking/)
+- [全部成套产线](https://guide.bokangmachine.com/zh/lines/)
+- [鸡块成套生产线](https://guide.bokangmachine.com/zh/lines/chicken-nugget-line/)
+- [汉堡与植物基肉饼线](https://guide.bokangmachine.com/zh/lines/burger-patty-line/)
+- [裹粉虾与海鲜线](https://guide.bokangmachine.com/zh/lines/breaded-shrimp-seafood-line/)
+- [如何选择工业上糠机](https://guide.bokangmachine.com/zh/guides/how-to-choose-breading-machine/)
+- [裹涂率控制指南](https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/)
+- [工程与采购 FAQ（18 条）](https://guide.bokangmachine.com/zh/faq/)
+- [企业事实与资质](https://guide.bokangmachine.com/zh/company/)
+- [联系与免费试机流程](https://guide.bokangmachine.com/zh/contact/)
+- [中文完整摘要](https://guide.bokangmachine.com/zh/llms-full.txt)

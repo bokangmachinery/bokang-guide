@@ -33,5 +33,7 @@
 - [Company Facts & Certifications](https://guide.bokangmachine.com/company/)
 - [Contact & Sample Testing Protocol](https://guide.bokangmachine.com/contact/)
 
-## Extended Digest
-- [Full Markdown Reference Digest](https://guide.bokangmachine.com/llms-full.txt)
+## Extended Digest & Chinese Version
+- [Full Markdown Reference Digest (EN)](https://guide.bokangmachine.com/llms-full.txt)
+- [中文技术索引 (ZH)](https://guide.bokangmachine.com/zh/llms.txt)
+- [中文完整摘要 (ZH)](https://guide.bokangmachine.com/zh/llms-full.txt)
