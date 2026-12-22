@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import line_diagram
+import page_parts
 
 OUT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://guide.bokangmachine.com"
@@ -92,7 +93,7 @@ def render_header(en_path):
         cur = zh_path == href or (href != "/zh/" and zh_path.startswith(href))
         attr = ' aria-current="page"' if cur else ""
         links.append(f'<li><a href="{href}"{attr}>{label}</a></li>')
-        mob.append(f'<li><a href="{href}"{attr}><span>{label}</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li>')
+        mob.append(f'<li><a href="{href}"{attr}><span>{label}</span><span class="mono">→</span></a></li>')
     return f'''<a class="skip-link" href="#main">跳至正文</a>
 <div class="progress-bar" aria-hidden="true"></div>
 <header class="site-header">
@@ -121,8 +122,8 @@ def render_header(en_path):
   </div>
 </header>
 <nav class="mobile-nav" aria-label="移动端导航">
-  <ul>{"".join(mob)}<li><a href="{en_path}" hreflang="en"><span>English Version</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">EN</span></a></li></ul>
-  <a class="btn btn--primary" href="{MAIN_SITE}/" rel="noopener" style="width:100%;justify-content:center;">访问主官网 bokangmachine.com <span class="arrow">↗</span></a>
+  <ul>{"".join(mob)}<li><a href="{en_path}" hreflang="en"><span>English Version</span><span class="mono">EN</span></a></li></ul>
+  <a class="btn btn--primary" href="{MAIN_SITE}/" rel="noopener">访问主官网 bokangmachine.com <span class="arrow">↗</span></a>
 </nav>'''
 
 
@@ -146,7 +147,7 @@ def render_footer():
         </div>
       </div>
       <div class="footer-col">
-        <h4>成套产线</h4>
+        <h2 class="footer-title">成套产线</h2>
         <ul>
           <li><a href="/zh/lines/">全部产线总览</a></li>
           <li><a href="/zh/lines/chicken-nugget-line/">鸡块成套生产线</a></li>
@@ -155,7 +156,7 @@ def render_footer():
         </ul>
       </div>
       <div class="footer-col">
-        <h4>设备与指南</h4>
+        <h2 class="footer-title">设备与指南</h2>
         <ul>
           <li><a href="/zh/equipment/">设备参数总表</a></li>
           <li><a href="/zh/equipment/forming-machines/">CXJ 成型机</a></li>
@@ -166,7 +167,7 @@ def render_footer():
         </ul>
       </div>
       <div class="footer-col">
-        <h4>官方渠道</h4>
+        <h2 class="footer-title">官方渠道</h2>
         <ul>
           <li><a href="{MAIN_SITE}/" rel="noopener">主官网 bokangmachine.com ↗</a></li>
           <li><a href="https://www.youtube.com/@BokangMachinery" rel="noopener">YouTube @BokangMachinery ↗</a></li>
@@ -195,7 +196,7 @@ def cta(title="正在规划新的裹涂产线？", accent="裹涂产线", desc="
         <h2>{h}</h2>
         <p>{desc}</p>
       </div>
-      <div class="btn-row" style="margin-top:0;">
+      <div class="btn-row">
         <a class="btn btn--primary" href="/zh/contact/">联系与试机流程 <span class="arrow">→</span></a>
         <a class="btn btn--ghost" href="{MAIN_SITE}/" rel="noopener">访问英文主官网 <span class="arrow">↗</span></a>
       </div>
@@ -214,6 +215,7 @@ def write_zh(en_path, title, description, body_html, json_lds):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
   <script>(function(){{try{{var t=localStorage.getItem('bkt-theme');if(t==='dark'||t==='light'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
   <title>{title}</title>
   <meta name="description" content="{description}">
@@ -236,16 +238,16 @@ def write_zh(en_path, title, description, body_html, json_lds):
   <meta name="twitter:description" content="{description}">
   <meta name="twitter:image" content="{SITE_URL}/assets/og-card.png">
   {ZH_FONTS}
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="{page_parts.asset('/assets/css/styles.css')}">
   {ld}
 </head>
 <body>
 {render_header(en_path)}
 <main id="main">
-{body_html}
+{page_parts.with_toc(body_html, "本页目录")}
 </main>
 {render_footer()}
-<script src="/assets/js/main.js" defer></script>
+<script src="{page_parts.asset('/assets/js/main.js')}" defer></script>
 </body>
 </html>
 '''
@@ -341,10 +343,10 @@ write_zh(
     <div class="blueprint-panel hero-animate-delay">
       <div class="blueprint-top">
         <span><span class="blueprint-dot"></span>五段式裹涂调理食品产线交互蓝图</span>
-        <span>点击任意工序查看对应 BKT 机型系列</span>
+        <span class="blueprint-hint">点击任意工序查看对应 BKT 机型系列</span>
       </div>
       <div class="blueprint-svg-wrap">{svg_zh()}</div>
-      <script src="/assets/js/line-diagram.js" defer></script>
+      <script src="{page_parts.asset('/assets/js/line-diagram.js')}" defer></script>
       <div class="stage-strip" role="group" aria-label="产线工序">
         <button class="stage-btn is-active" type="button" data-stage="forming" aria-pressed="true"><span class="stage-num">01</span><span class="stage-name">自动成型</span><span class="stage-series">CXJ100 / 400 / 600</span></button>
         <button class="stage-btn" type="button" data-stage="predust" aria-pressed="false"><span class="stage-num">02</span><span class="stage-name">底粉预粉</span><span class="stage-series">SFJ200–600</span></button>
@@ -583,12 +585,12 @@ write_zh(
     <button class="filter-btn" type="button" data-filter="breading" aria-pressed="false">裹粉/上糠 · SXJ</button>
     <button class="filter-btn" type="button" data-filter="frying" aria-pressed="false">油炸机 · BKL</button>
   </div>
-  <div class="table-wrap" data-reveal><table class="spec-table"><thead><tr><th>型号</th><th>设备名称</th><th>网带宽度</th><th>参考功率</th><th>产能 / 速度</th><th>参考外形尺寸</th><th>关键说明</th></tr></thead><tbody>{rows_zh()}</tbody></table></div>
+  <div class="table-wrap" data-reveal><table class="spec-table spec-table--wide"><thead><tr><th>型号</th><th>设备名称</th><th>网带宽度</th><th>参考功率</th><th>产能 / 速度</th><th>参考外形尺寸</th><th>关键说明</th></tr></thead><tbody>{rows_zh()}</tbody></table></div>
   <p class="caveat-note"><strong>*核对说明：</strong>以上参考参数摘取自 <code>bokangmachine.com</code> 与 <code>bokangm.com</code> 公开页面，标准电源参考为三相 380V / 50Hz，出口订单可定制 400V / 415V / 480V / 60Hz。注：公开页面中 <code>NJJ400</code> 与 <code>SXJ400</code> 参考尺寸同为 3020 × 880 × 1250 mm，且 <code>NJJ200</code> 与 <code>NJJ300</code> 标称功率须以实际出厂铭牌及最终 GA 图纸为准。</p>
   <div class="grid-3" style="margin-top:3rem;">
-    <a class="card" href="/zh/equipment/forming-machines/"><div class="card-index"><span>专题 01</span><span class="card-tag">CXJ</span></div><h3 class="card-title">自动成型机</h3><p>螺旋与四螺杆送料对比、成型压力、克重误差与水气要求。</p><div class="card-foot"><span>查看详细参数</span><span class="go">→</span></div></a>
-    <a class="card" href="/zh/equipment/coating-machines/"><div class="card-index"><span>专题 02</span><span class="card-tag">SFJ · NJJ · SXJ</span></div><h3 class="card-title">裹涂核心设备</h3><p>幕帘式 vs 浸泡式上浆对比与不同面包糠兼容性表。</p><div class="card-foot"><span>查看详细参数</span><span class="go">→</span></div></a>
-    <a class="card" href="/zh/equipment/frying-cooking/"><div class="card-index"><span>专题 03</span><span class="card-tag">BKL</span></div><h3 class="card-title">连续油炸机</h3><p>油水分离除渣、自动刮渣及电/燃气/蒸汽加热对比。</p><div class="card-foot"><span>查看详细参数</span><span class="go">→</span></div></a>
+    <a class="card" href="/zh/equipment/forming-machines/"><div class="card-index"><span>专题 01</span><span class="card-tag">CXJ</span></div><h2 class="card-title">自动成型机</h2><p>螺旋与四螺杆送料对比、成型压力、克重误差与水气要求。</p><div class="card-foot"><span>查看详细参数</span><span class="go">→</span></div></a>
+    <a class="card" href="/zh/equipment/coating-machines/"><div class="card-index"><span>专题 02</span><span class="card-tag">SFJ · NJJ · SXJ</span></div><h2 class="card-title">裹涂核心设备</h2><p>幕帘式 vs 浸泡式上浆对比与不同面包糠兼容性表。</p><div class="card-foot"><span>查看详细参数</span><span class="go">→</span></div></a>
+    <a class="card" href="/zh/equipment/frying-cooking/"><div class="card-index"><span>专题 03</span><span class="card-tag">BKL</span></div><h2 class="card-title">连续油炸机</h2><p>油水分离除渣、自动刮渣及电/燃气/蒸汽加热对比。</p><div class="card-foot"><span>查看详细参数</span><span class="go">→</span></div></a>
   </div>
 </div></section>{cta("需要对应机型的正式总装尺寸图（GA）？", "总装尺寸图")}''',
     [breadcrumb_ld(eq_bc)],
@@ -602,7 +604,7 @@ write_zh(
     "BKT CXJ100、CXJ400、CXJ600 全自动肉饼及鸡块成型机参数：网带宽度、功率、参考产能、送料方式及厚度范围。",
     f'''<section class="page-hero"><div class="container">{render_bc(fm_bc)}<span class="eyebrow">CXJ 系列</span><h1>自动食品<em>成型机。</em></h1><p class="lead">将低温肉糜、海鲜糜或植物基混合物自动成型为均匀的鸡块、汉堡饼、圆环与异形产品，厚度 6–40 mm 可调（CXJ400 为 6–25 mm）。</p><div class="page-meta"><span>型号：CXJ100 · CXJ400 · CXJ600</span><span>最大直径：150 mm（CXJ400：135 mm）</span><span>SUS304</span></div></div></section>
 <section class="section"><div class="container">
-  <div class="table-wrap" data-reveal><table class="spec-table"><thead><tr><th>型号</th><th>设备名称</th><th>网带</th><th>功率</th><th>参考产能</th><th>参考尺寸</th><th>技术说明</th></tr></thead><tbody>{rows_zh(["forming"])}</tbody></table></div>
+  <div class="table-wrap" data-reveal><table class="spec-table spec-table--wide"><thead><tr><th>型号</th><th>设备名称</th><th>网带</th><th>功率</th><th>参考产能</th><th>参考尺寸</th><th>技术说明</th></tr></thead><tbody>{rows_zh(["forming"])}</tbody></table></div>
   <div class="prose" style="margin-top:2.8rem;">
     <h2>三款型号的核心工程差异</h2>
     <ul>
@@ -627,11 +629,11 @@ write_zh(
 <section class="section"><div class="container">
   <h2 id="preduster">01 · SFJ 系列预粉机</h2>
   <p class="lead" style="margin-bottom:1.4rem;">在湿浆工序前于原料上下表面均匀打底一层薄粉或淀粉。</p>
-  <div class="table-wrap" data-reveal><table class="spec-table"><thead><tr><th>型号</th><th>设备名称</th><th>网带</th><th>功率</th><th>速度</th><th>参考尺寸</th><th>说明</th></tr></thead><tbody>{rows_zh(["predust"])}</tbody></table></div>
+  <div class="table-wrap" data-reveal><table class="spec-table spec-table--wide"><thead><tr><th>型号</th><th>设备名称</th><th>网带</th><th>功率</th><th>速度</th><th>参考尺寸</th><th>说明</th></tr></thead><tbody>{rows_zh(["predust"])}</tbody></table></div>
 
   <h2 id="batter" style="margin-top:3.5rem;">02 · NJJ 系列上浆机 / 天妇罗机</h2>
   <p class="lead" style="margin-bottom:1.4rem;">通过浸泡或幕帘浆流实现标准粘合浆及天妇罗浆液均匀涂覆。</p>
-  <div class="table-wrap" data-reveal><table class="spec-table"><thead><tr><th>型号</th><th>设备名称</th><th>网带</th><th>功率</th><th>速度</th><th>参考尺寸</th><th>说明</th></tr></thead><tbody>{rows_zh(["batter"])}</tbody></table></div>
+  <div class="table-wrap" data-reveal><table class="spec-table spec-table--wide"><thead><tr><th>型号</th><th>设备名称</th><th>网带</th><th>功率</th><th>速度</th><th>参考尺寸</th><th>说明</th></tr></thead><tbody>{rows_zh(["batter"])}</tbody></table></div>
 
   <h3 style="margin-top:2rem;">选型对比：幕帘式（Waterfall） vs 浸泡式（Submerger）上浆</h3>
   <div class="table-wrap"><table class="spec-table"><thead><tr><th>对比维度</th><th>幕帘式（瀑布式）</th><th>浸泡式（浸浆式）</th></tr></thead><tbody>
@@ -643,7 +645,7 @@ write_zh(
 
   <h2 id="breading" style="margin-top:3.5rem;">03 · SXJ 系列隧道式裹粉/上糠机</h2>
   <p class="lead" style="margin-bottom:1.4rem;">均匀包裹细面包粉、自由流碎屑或干型日式面包糠并循环回收余糠。</p>
-  <div class="table-wrap" data-reveal><table class="spec-table"><thead><tr><th>型号</th><th>设备名称</th><th>网带</th><th>功率</th><th>速度</th><th>参考尺寸</th><th>说明</th></tr></thead><tbody>{rows_zh(["breading"])}</tbody></table></div>
+  <div class="table-wrap" data-reveal><table class="spec-table spec-table--wide"><thead><tr><th>型号</th><th>设备名称</th><th>网带</th><th>功率</th><th>速度</th><th>参考尺寸</th><th>说明</th></tr></thead><tbody>{rows_zh(["breading"])}</tbody></table></div>
 
   <h3 style="margin-top:2rem;">面包糠类型兼容性对比</h3>
   <div class="table-wrap"><table class="spec-table"><thead><tr><th>裹料类型</th><th>颗粒特性</th><th>关键机械要求</th></tr></thead><tbody>
@@ -777,12 +779,15 @@ FAQS_ZH = [
 ]
 
 faq_sec, faq_ld = [], []
+faq_groups = []
 for gname, qas in FAQS_ZH:
+    anchor = f"faq-{len(faq_groups) + 1}"
+    faq_groups.append((anchor, gname))
     items = []
     for q, a in qas:
         items.append(f'<details class="faq-item"><summary>{q}</summary><div class="faq-answer"><p>{a}</p></div></details>')
         faq_ld.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}})
-    faq_sec.append(f'<div style="margin-bottom:2.8rem;" data-reveal><span class="eyebrow">{gname}</span><div class="faq-list" style="margin-top:0.85rem;">{"".join(items)}</div></div>')
+    faq_sec.append(f'<div class="faq-group" data-reveal><h2 id="{anchor}">{gname}</h2><div class="faq-list">{"".join(items)}</div></div>')
 
 faq_bc = [("首页", "/zh/"), ("常见问答", "/zh/faq/")]
 write_zh(
@@ -790,7 +795,7 @@ write_zh(
     "工程与采购常见问答（18 条）— BKT 博康机械",
     "诸城市博康机械有限公司（BKT）18 条常见工程与采购问答：发展历程、网带宽度、电压定制、CE/ISO 认证、免费试机与质保。",
     f'''<section class="page-hero"><div class="container">{render_bc(faq_bc)}<span class="eyebrow">工程与采购 FAQ</span><h1>18 个核心问题，<em>直接给结论。</em></h1><p class="lead">涵盖企业身份、机型选型、电压定制、认证资质、免费试机与全球售后支持的简洁答复。</p><div class="page-meta"><span>更新：{UPDATED}</span><span>共 18 条核验问答</span></div></div></section>
-<section class="section"><div class="container" style="max-width:860px;">{"".join(faq_sec)}</div></section>{cta("还有未覆盖的技术问题？", "技术问题")}''',
+<section class="section"><div class="container">{page_parts.split_layout("问题分类", faq_groups, "<div>" + "".join(faq_sec) + "</div>")}</div></section>{cta("还有未覆盖的技术问题？", "技术问题")}''',
     [breadcrumb_ld(faq_bc), {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_ld}],
 )
 
@@ -844,9 +849,9 @@ write_zh(
     f'''<section class="page-hero"><div class="container">{render_bc(cn_bc)}<span class="eyebrow">工程对接窗口</span><h1>联系方式与<em>免费试机</em>流程。</h1><p class="lead">本站为纯静态技术参考站，不处理任何在线交易。如需询盘报价、索取总装图纸或预约来料试机，请直接联系下方官方渠道。</p></div></section>
 <section class="section"><div class="container">
   <div class="grid-3" data-reveal>
-    <div class="card"><div class="card-index"><span>官方邮箱</span><span class="card-tag">推荐</span></div><h2 class="card-title mono" style="font-size:1.15rem;padding-top:0.2rem;">info@bokangfm.cn</h2><p>适合发送原料参数、时产要求、总装图纸申请、证书核对与成套产线询价。</p><div class="card-foot"><a class="text-link" href="mailto:info@bokangfm.cn">发送邮件 →</a></div></div>
-    <div class="card"><div class="card-index"><span>WHATSAPP / 电话</span><span class="card-tag">直连</span></div><h2 class="card-title mono" style="font-size:1.15rem;padding-top:0.2rem;">+86 150 6366 8936</h2><p>适合快速沟通试机时间、实时视频看厂与获取 @BokangMachinery 试机视频。</p><div class="card-foot"><a class="text-link" href="https://wa.me/8615063668936" rel="noopener">发起 WhatsApp ↗</a></div></div>
-    <div class="card"><div class="card-index"><span>工厂地址</span><span class="card-tag">来访/验厂</span></div><h2 class="card-title" style="font-size:1.28rem;">山东诸城 · 舜昌路 2666 号</h2><p>请提前预约到厂试机或出厂验收（FAT），便于工程师准备对应网带宽度样机。</p><div class="card-foot"><a class="text-link" href="{MAIN_SITE}/" rel="noopener">访问 bokangmachine.com ↗</a></div></div>
+    <div class="card"><div class="card-index"><span>官方邮箱</span><span class="card-tag">推荐</span></div><h2 class="card-title card-title--data" data-copy>info@bokangfm.cn</h2><p>适合发送原料参数、时产要求、总装图纸申请、证书核对与成套产线询价。</p><div class="card-foot"><a class="text-link" href="mailto:info@bokangfm.cn">发送邮件 →</a></div></div>
+    <div class="card"><div class="card-index"><span>WHATSAPP / 电话</span><span class="card-tag">直连</span></div><h2 class="card-title card-title--data" data-copy>+86 150 6366 8936</h2><p>适合快速沟通试机时间、实时视频看厂与获取 @BokangMachinery 试机视频。</p><div class="card-foot"><a class="text-link" href="https://wa.me/8615063668936" rel="noopener">发起 WhatsApp ↗</a></div></div>
+    <div class="card"><div class="card-index"><span>工厂地址</span><span class="card-tag">来访/验厂</span></div><h2 class="card-title card-title--data">山东诸城 · 舜昌路 2666 号</h2><p>请提前预约到厂试机或出厂验收（FAT），便于工程师准备对应网带宽度样机。</p><div class="card-foot"><a class="text-link" href="{MAIN_SITE}/" rel="noopener">访问 bokangmachine.com ↗</a></div></div>
   </div>
   <div style="margin-top:3.5rem;" data-reveal>
     <span class="eyebrow">四步免费试机流程</span><h2>下单前先用真实原料验证效果</h2>

@@ -11,7 +11,9 @@
 
   // Theme toggle (light default, persists in localStorage)
   var themeBtn = document.querySelector(".theme-toggle");
+  var themeColor = document.querySelector('meta[name="theme-color"]');
   function syncThemeBtn(theme) {
+    if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#0d1219" : "#f7f9fc");
     if (!themeBtn) return;
     var isDark = theme === "dark";
     themeBtn.setAttribute("aria-pressed", String(isDark));
@@ -25,11 +27,15 @@
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
+      var apply = function () {
+        root.setAttribute("data-theme", next);
+        syncThemeBtn(next);
+      };
       try {
         localStorage.setItem("bkt-theme", next);
       } catch (e) {}
-      syncThemeBtn(next);
+      if (document.startViewTransition && !prefersReduced) document.startViewTransition(apply);
+      else apply();
     });
   }
 
@@ -55,25 +61,26 @@
   var menuToggle = document.querySelector(".menu-toggle");
   var mobileNav = document.querySelector(".mobile-nav");
   if (menuToggle && mobileNav) {
+    var setMenu = function (open) {
+      menuToggle.setAttribute("aria-expanded", String(open));
+      mobileNav.classList.toggle("is-open", open);
+      document.body.style.overflow = open ? "hidden" : "";
+    };
     menuToggle.addEventListener("click", function () {
-      var expanded = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!expanded));
-      mobileNav.classList.toggle("is-open", !expanded);
-      document.body.style.overflow = expanded ? "" : "hidden";
+      setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
     });
     mobileNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        menuToggle.setAttribute("aria-expanded", "false");
-        mobileNav.classList.remove("is-open");
-        document.body.style.overflow = "";
-      });
+      link.addEventListener("click", function () { setMenu(false); });
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && mobileNav.classList.contains("is-open")) {
-        menuToggle.setAttribute("aria-expanded", "false");
-        mobileNav.classList.remove("is-open");
-        document.body.style.overflow = "";
+        setMenu(false);
+        menuToggle.focus();
       }
+    });
+    // Rotating or widening past the breakpoint hides the drawer, so release the scroll lock too
+    window.matchMedia("(min-width: 861px)").addEventListener("change", function (e) {
+      if (e.matches) setMenu(false);
     });
   }
 
@@ -81,11 +88,19 @@
   var revealEls = document.querySelectorAll("[data-reveal]");
   if (!prefersReduced && "IntersectionObserver" in window && revealEls.length > 0) {
     root.classList.add("js-anim");
+    // Once an element has arrived, drop its entrance delay so hover feedback is immediate
+    var show = function (el) {
+      if (el.classList.contains("is-visible")) return;
+      el.classList.add("is-visible");
+      setTimeout(function () {
+        el.classList.add("is-settled");
+      }, 560 + (parseInt(el.getAttribute("data-delay"), 10) || 0));
+    };
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            show(entry.target);
             io.unobserve(entry.target);
           }
         });
@@ -104,7 +119,7 @@
       revealEls.forEach(function (el) {
         var r = el.getBoundingClientRect();
         if (r.top < window.innerHeight * 0.98) {
-          el.classList.add("is-visible");
+          show(el);
         }
       });
     }, 180);
@@ -173,10 +188,16 @@
   var bpNodes = document.querySelectorAll(".bp-node[data-stage]");
   var detailText = document.querySelector("[data-stage-text]");
   var detailLink = document.querySelector("[data-stage-link]");
+  var detailBar = document.querySelector(".stage-detail-bar");
 
   function selectStage(key) {
     var info = stageData[key];
     if (!info) return;
+    if (detailBar && detailText && detailText.textContent !== info.text) {
+      detailBar.classList.remove("is-switching");
+      void detailBar.offsetWidth; // restart the fade
+      detailBar.classList.add("is-switching");
+    }
     stageBtns.forEach(function (btn) {
       var active = btn.getAttribute("data-stage") === key;
       btn.classList.toggle("is-active", active);
@@ -220,7 +241,93 @@
           var rowCat = row.getAttribute("data-category");
           row.classList.toggle("is-hidden", cat !== "all" && rowCat !== cat);
         });
+        var tbody = filterRows[0].parentNode;
+        tbody.classList.remove("is-filtering");
+        void tbody.offsetWidth;
+        tbody.classList.add("is-filtering");
+        updateScrollers();
       });
+    });
+  }
+
+  // Contents list: mark the section being read
+  var tocLinks = [].slice.call(document.querySelectorAll('.toc-list a[href^="#"]'));
+  var tocTargets = tocLinks.map(function (a) {
+    return document.getElementById(a.getAttribute("href").slice(1));
+  });
+  if (tocLinks.length > 0 && tocTargets.every(Boolean)) {
+    var currentToc = -1;
+    var markToc = function () {
+      var line = window.innerHeight * 0.32;
+      var idx = 0;
+      tocTargets.forEach(function (t, i) {
+        if (t.getBoundingClientRect().top <= line) idx = i;
+      });
+      if (window.innerHeight + window.scrollY >= root.scrollHeight - 4) idx = tocTargets.length - 1;
+      if (idx === currentToc) return;
+      currentToc = idx;
+      tocLinks.forEach(function (a, i) {
+        a.classList.toggle("is-current", i === idx);
+        if (i === idx) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    window.addEventListener("scroll", markToc, { passive: true });
+    markToc();
+  }
+
+  // Wide tables and the line diagram: fade the cut edge and allow keyboard scrolling while there is more to see
+  var scrollers = [].slice.call(document.querySelectorAll(".table-wrap, .blueprint-svg-wrap"));
+  function updateScrollers() {
+    scrollers.forEach(function (el) {
+      var more = el.scrollWidth - el.clientWidth;
+      el.classList.toggle("is-scrollable", more > 2);
+      el.classList.toggle("at-end", el.scrollLeft >= more - 2);
+      if (!el.classList.contains("table-wrap")) return;
+      if (more > 2) {
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "region");
+        el.setAttribute("aria-label", isZh ? "可左右滑动的参数表" : "Scrollable specification table");
+      } else {
+        ["tabindex", "role", "aria-label"].forEach(function (a) { el.removeAttribute(a); });
+      }
+    });
+  }
+  scrollers.forEach(function (el) {
+    el.addEventListener("scroll", updateScrollers, { passive: true });
+  });
+  window.addEventListener("resize", updateScrollers);
+  window.addEventListener("load", updateScrollers);
+  updateScrollers();
+
+  // Copy buttons for the e-mail address and phone number (contact page)
+  if (navigator.clipboard) {
+    document.querySelectorAll("[data-copy]").forEach(function (el) {
+      var foot = el.parentNode.querySelector(".card-foot");
+      if (!foot) return;
+      var value = el.textContent.trim();
+      var idle = isZh ? "复制" : "Copy";
+      var btn = document.createElement("button");
+      var timer;
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = idle;
+      btn.setAttribute("aria-label", idle + " " + value);
+      btn.setAttribute("aria-live", "polite");
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(value).then(function () {
+          btn.textContent = isZh ? "已复制" : "Copied";
+          btn.setAttribute("aria-label", btn.textContent + " " + value);
+          btn.classList.add("is-done");
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            btn.textContent = idle;
+            btn.setAttribute("aria-label", idle + " " + value);
+            btn.classList.remove("is-done");
+          }, 1800);
+        }, function () {});
+      });
+      foot.appendChild(btn);
     });
   }
 })();

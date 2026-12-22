@@ -42,6 +42,7 @@ This repository hosts the **bilingual (EN + `/zh/`) static Technical Knowledge &
 ├── scripts/
 │   ├── build_site.py       # Generates 15 EN HTML pages + llms.txt + llms-full.txt
 │   ├── build_zh.py         # Generates 15 ZH HTML pages + zh/llms*.txt + 30-URL sitemap.xml
+│   ├── page_parts.py       # Shared EN/ZH helpers: contents list layout, asset version hash, heading tidy-up
 │   ├── line_diagram.py     # Shared EN/ZH SVG of the 5-stage line: geometry + still frame
 │   └── verify_site.py      # Validates links, anchors, JSON-LD, hreflang, sitemap, meta lengths
 ├── lines/ equipment/ guides/ faq/ company/ contact/ index.html
@@ -72,11 +73,19 @@ This repository hosts the **bilingual (EN + `/zh/`) static Technical Knowledge &
    - ZH (`html[lang="zh-Hans"]`) uses **upright `Noto Serif SC` SemiBold** (`em` must stay `font-style: normal;`) + `Noto Sans SC` with looser `line-height: 1.82` and no `text-transform: uppercase`.
    - Never load CJK Google Fonts on EN pages.
 4. **Home line animation:** Machine geometry, belt path and timing live only in `scripts/line_diagram.py`; `line-diagram.js` just moves elements with `data-*` attributes. Keep the still frame complete without JS, keep the pause button, and do not autoplay under `prefers-reduced-motion`. Colors use the `--bp-*` tokens (graphite structure, cobalt wet/cold media, bronze crumb/oil/heat).
-5. **Progressive enhancement:** Content must remain 100% readable when JS is disabled (`html.js-anim [data-reveal]` only hides elements after JS initializes).
-6. **Meta limits (Bing/Google):**
+5. **Layout and components:**
+   - Long pages use one layout: contents list on the left, article on the right. `page_parts.with_toc()` builds it from the `<h2>`s of a centered `.prose` block.
+   - Link CSS/JS through `page_parts.asset()` so the URL changes with the content; after editing an asset, rebuild both languages.
+   - Tables fed by `SPECS` / `SPECS_ZH` need `spec-table spec-table--wide`; on small screens the first column stays in view.
+   - Grid columns that hold tables or long text must be `minmax(0, 1fr)`, never `1fr`: `html` clips horizontal overflow, so a wide child is cut off silently.
+   - Text is at least 11.5px and 4.5:1 contrast; touch targets are at least 40px high up to 860px.
+   - `html[lang="zh-Hans"]` rules outrank plain class rules: when a component style seems ignored on ZH pages, check specificity first.
+   - Hover movement goes inside `@media (hover: hover)`.
+6. **Progressive enhancement:** Content must remain 100% readable when JS is disabled (`html.js-anim [data-reveal]` only hides elements after JS initializes).
+7. **Meta limits (Bing/Google):**
    - `<title>` ≤ **65** characters
    - `<meta name="description">` **25–158** characters
-7. **JSON-LD:** Must match visible page content 1:1 (`Organization`, `WebSite`, `Product`, `TechArticle`, `FAQPage`, `BreadcrumbList`).
+8. **JSON-LD:** Must match visible page content 1:1 (`Organization`, `WebSite`, `Product`, `TechArticle`, `FAQPage`, `BreadcrumbList`).
 
 ## 5. Standard Edit / Rebuild / Verify Workflow
 

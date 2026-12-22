@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
   <script>(function(){try{var t=localStorage.getItem('bkt-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <title>Coating Pick-Up Rate Control Guide for Industrial Lines — BKT</title>
   <meta name="description" content="Practical troubleshooting table and factory trial protocol to stabilize flour, batter and crumb pick-up rate on continuous food coating lines.">
@@ -26,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=13c82bc9">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://guide.bokangmachine.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://guide.bokangmachine.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Coating Pick-Up Rate Control", "item": "https://guide.bokangmachine.com/guides/coating-pickup-rate-control/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Coating Pick-Up Rate Control & Waste Reduction", "dateModified": "2026-12-22", "author": {"@id": "https://www.bokangmachine.com/#organization"}, "publisher": {"@id": "https://www.bokangmachine.com/#organization"}}</script>
 </head>
@@ -59,8 +60,8 @@
   </div>
 </header>
 <nav class="mobile-nav" aria-label="Mobile navigation">
-  <ul><li><a href="/lines/"><span>Lines</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/equipment/"><span>Equipment</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/guides/" aria-current="page"><span>Guides</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/faq/"><span>FAQ</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/company/"><span>Company</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/contact/"><span>Contact</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/zh/guides/coating-pickup-rate-control/" hreflang="zh-Hans"><span>中文版</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">中</span></a></li></ul>
-  <a class="btn btn--primary" href="https://www.bokangmachine.com/" rel="noopener" style="width:100%;justify-content:center;">Visit bokangmachine.com <span class="arrow">↗</span></a>
+  <ul><li><a href="/lines/"><span>Lines</span><span class="mono">→</span></a></li><li><a href="/equipment/"><span>Equipment</span><span class="mono">→</span></a></li><li><a href="/guides/" aria-current="page"><span>Guides</span><span class="mono">→</span></a></li><li><a href="/faq/"><span>FAQ</span><span class="mono">→</span></a></li><li><a href="/company/"><span>Company</span><span class="mono">→</span></a></li><li><a href="/contact/"><span>Contact</span><span class="mono">→</span></a></li><li><a href="/zh/guides/coating-pickup-rate-control/" hreflang="zh-Hans"><span>中文版</span><span class="mono">中</span></a></li></ul>
+  <a class="btn btn--primary" href="https://www.bokangmachine.com/" rel="noopener">Visit bokangmachine.com <span class="arrow">↗</span></a>
 </nav>
 <main id="main">
 <section class="page-hero">
@@ -75,12 +76,12 @@
 
 <section class="section">
   <div class="container">
-    <div class="prose" style="margin-inline:auto;">
+    <div class="split-layout"><aside class="sticky-col"><div class="toc-box"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#section-1">Diagnostic table: symptom → root cause → adjustment</a></li><li><a href="#section-2">How to run a meaningful factory trial</a></li></ul></div></aside><article class="prose">
       <div class="answer-lead">
         <strong>Direct answer:</strong> Coating pick-up rate is measured as <strong>(coated weight − raw weight) ÷ coated weight × 100%</strong>. On continuous lines, stabilize it by locking in four variables together: <strong>core meat temperature, predust coverage, batter viscosity (temperature-stabilized) and air-knife blow-off intensity</strong> before entering the breader.
       </div>
 
-      <h2>Diagnostic table: symptom → root cause → adjustment</h2>
+      <h2 id="section-1">Diagnostic table: symptom → root cause → adjustment</h2>
       <div class="table-wrap">
         <table class="spec-table">
           <thead><tr><th>Line Symptom</th><th>Likely Root Cause</th><th>First Adjustment</th></tr></thead>
@@ -93,14 +94,14 @@
         </table>
       </div>
 
-      <h2>How to run a meaningful factory trial</h2>
+      <h2 id="section-2">How to run a meaningful factory trial</h2>
       <ol>
         <li>Weigh 20–30 naked pieces at the start of the trial and record exact core temperature.</li>
         <li>Record belt speed (m/min), batter temperature and viscosity reading.</li>
         <li>Weigh the same sample count after predust, after batter, after breading and after par-frying.</li>
         <li>Photograph bottom coverage and cut a cross-section to inspect adhesion and voids before signing off.</li>
       </ol>
-    </div>
+    </article></div>
   </div>
 </section>
 <section class="section section--cta">
@@ -111,7 +112,7 @@
         <h2>Verify pick-up rate in our <em>Zhucheng trial lab</em></h2>
         <p>Send your raw material, target hourly output (kg/h), and plant voltage to request a layout sketch or book a free video sample trial in Zhucheng.</p>
       </div>
-      <div class="btn-row" style="margin-top:0;">
+      <div class="btn-row">
         <a class="btn btn--primary" href="/contact/">Contact &amp; Trial Protocol <span class="arrow">→</span></a>
         <a class="btn btn--ghost" href="https://www.bokangmachine.com/" rel="noopener">Visit bokangmachine.com <span class="arrow">↗</span></a>
       </div>
@@ -138,7 +139,7 @@
         </div>
       </div>
       <div class="footer-col">
-        <h4>Production Lines</h4>
+        <h2 class="footer-title">Production Lines</h2>
         <ul>
           <li><a href="/lines/">All Complete Lines</a></li>
           <li><a href="/lines/chicken-nugget-line/">Chicken Nugget Line</a></li>
@@ -147,7 +148,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Equipment &amp; Guides</h4>
+        <h2 class="footer-title">Equipment &amp; Guides</h2>
         <ul>
           <li><a href="/equipment/">Specification Matrix</a></li>
           <li><a href="/equipment/forming-machines/">CXJ Forming Machines</a></li>
@@ -158,7 +159,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Official Channels</h4>
+        <h2 class="footer-title">Official Channels</h2>
         <ul>
           <li><a href="https://www.bokangmachine.com/" rel="noopener">bokangmachine.com ↗</a></li>
           <li><a href="https://www.youtube.com/@BokangMachinery" rel="noopener">YouTube @BokangMachinery ↗</a></li>
@@ -175,6 +176,6 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=c5459904" defer></script>
 </body>
 </html>

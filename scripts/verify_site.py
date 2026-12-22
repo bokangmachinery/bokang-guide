@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlparse
 
+from page_parts import asset
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -75,6 +77,9 @@ def main() -> int:
     for f in htmls:
         txt = f.read_text(encoding="utf-8")
         rel = str(f.relative_to(ROOT))
+        levels = [int(n) for n in re.findall(r"<h([1-6])\b", txt)]
+        if levels.count(1) != 1 or any(b > a + 1 for a, b in zip(levels, levels[1:])):
+            errors.append(f"{rel}: heading levels must start from one h1 and not skip: {levels}")
         if "machienry" in txt.lower():
             errors.append(f"{rel}: typo 'machienry'")
 
@@ -96,6 +101,8 @@ def main() -> int:
             tf = target / "index.html" if parsed.path.endswith("/") or target.is_dir() else target
             if not tf.exists():
                 errors.append(f"{rel}: broken {attr}={val}")
+            elif parsed.path.endswith((".css", ".js")) and val != asset(parsed.path):
+                errors.append(f"{rel}: stale or missing version on {val} (rebuild both languages after editing assets)")
             elif parsed.fragment and tf.suffix == ".html":
                 if f'id="{parsed.fragment}"' not in tf.read_text(encoding="utf-8"):
                     errors.append(f"{rel}: missing target anchor {val}")

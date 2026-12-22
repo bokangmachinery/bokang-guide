@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import line_diagram
+import page_parts
 
 OUT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://guide.bokangmachine.com"
@@ -109,7 +110,7 @@ def render_header(active_path, dark=False):
         is_current = active_path == href or (href != "/" and active_path.startswith(href))
         attr = ' aria-current="page"' if is_current else ""
         links_html.append(f'<li><a href="{href}"{attr}>{label}</a></li>')
-        mobile_html.append(f'<li><a href="{href}"{attr}><span>{label}</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li>')
+        mobile_html.append(f'<li><a href="{href}"{attr}><span>{label}</span><span class="mono">→</span></a></li>')
     return f'''<a class="skip-link" href="#main">Skip to content</a>
 <div class="progress-bar" aria-hidden="true"></div>
 <header class="site-header">
@@ -138,8 +139,8 @@ def render_header(active_path, dark=False):
   </div>
 </header>
 <nav class="mobile-nav" aria-label="Mobile navigation">
-  <ul>{"".join(mobile_html)}<li><a href="{zh_path}" hreflang="zh-Hans"><span>中文版</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">中</span></a></li></ul>
-  <a class="btn btn--primary" href="{MAIN_SITE}/" rel="noopener" style="width:100%;justify-content:center;">Visit bokangmachine.com <span class="arrow">↗</span></a>
+  <ul>{"".join(mobile_html)}<li><a href="{zh_path}" hreflang="zh-Hans"><span>中文版</span><span class="mono">中</span></a></li></ul>
+  <a class="btn btn--primary" href="{MAIN_SITE}/" rel="noopener">Visit bokangmachine.com <span class="arrow">↗</span></a>
 </nav>'''
 
 
@@ -163,7 +164,7 @@ def render_footer():
         </div>
       </div>
       <div class="footer-col">
-        <h4>Production Lines</h4>
+        <h2 class="footer-title">Production Lines</h2>
         <ul>
           <li><a href="/lines/">All Complete Lines</a></li>
           <li><a href="/lines/chicken-nugget-line/">Chicken Nugget Line</a></li>
@@ -172,7 +173,7 @@ def render_footer():
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Equipment &amp; Guides</h4>
+        <h2 class="footer-title">Equipment &amp; Guides</h2>
         <ul>
           <li><a href="/equipment/">Specification Matrix</a></li>
           <li><a href="/equipment/forming-machines/">CXJ Forming Machines</a></li>
@@ -183,7 +184,7 @@ def render_footer():
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Official Channels</h4>
+        <h2 class="footer-title">Official Channels</h2>
         <ul>
           <li><a href="{MAIN_SITE}/" rel="noopener">bokangmachine.com ↗</a></li>
           <li><a href="https://www.youtube.com/@BokangMachinery" rel="noopener">YouTube @BokangMachinery ↗</a></li>
@@ -212,7 +213,7 @@ def cta_band(title="Planning a new coating line?", accent_word="coating line", d
         <h2>{h_html}</h2>
         <p>{desc}</p>
       </div>
-      <div class="btn-row" style="margin-top:0;">
+      <div class="btn-row">
         <a class="btn btn--primary" href="/contact/">Contact &amp; Trial Protocol <span class="arrow">→</span></a>
         <a class="btn btn--ghost" href="{MAIN_SITE}/" rel="noopener">Visit bokangmachine.com <span class="arrow">↗</span></a>
       </div>
@@ -243,6 +244,7 @@ def write_page(rel_path, title, description, body_html, json_lds, dark_header=Fa
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
   <script>(function(){{try{{var t=localStorage.getItem('bkt-theme');if(t==='dark'||t==='light'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
   <title>{title}</title>
   <meta name="description" content="{description}">
@@ -259,16 +261,16 @@ def write_page(rel_path, title, description, body_html, json_lds, dark_header=Fa
   <meta name="twitter:description" content="{description}">
   <meta name="twitter:image" content="{SITE_URL}/assets/og-card.png">
   {GOOGLE_FONTS}
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="{page_parts.asset('/assets/css/styles.css')}">
   {ld_scripts}
 </head>
 <body>
 {render_header(rel_path, dark=dark_header)}
 <main id="main">
-{body_html}
+{page_parts.with_toc(body_html, "On this page")}
 </main>
 {render_footer()}
-<script src="/assets/js/main.js" defer></script>
+<script src="{page_parts.asset('/assets/js/main.js')}" defer></script>
 </body>
 </html>
 '''
@@ -366,12 +368,12 @@ home_body = f'''<section class="hero">
     <div class="blueprint-panel hero-animate-delay">
       <div class="blueprint-top">
         <span><span class="blueprint-dot"></span>Interactive 5-Stage Coated Line Architecture</span>
-        <span>Select a stage to inspect BKT series</span>
+        <span class="blueprint-hint">Select a stage to inspect BKT series</span>
       </div>
       <div class="blueprint-svg-wrap">
         {svg_line_diagram()}
       </div>
-      <script src="/assets/js/line-diagram.js" defer></script>
+      <script src="{page_parts.asset('/assets/js/line-diagram.js')}" defer></script>
       <div class="stage-strip" role="group" aria-label="Line stages">
         <button class="stage-btn is-active" type="button" data-stage="forming" aria-pressed="true">
           <span class="stage-num">01</span><span class="stage-name">Forming</span><span class="stage-series">CXJ100 / 400 / 600</span>
@@ -993,7 +995,7 @@ eq_body = f'''<section class="page-hero">
     </div>
 
     <div class="table-wrap" data-reveal>
-      <table class="spec-table">
+      <table class="spec-table spec-table--wide">
         <thead>
           <tr>
             <th>Model</th>
@@ -1015,19 +1017,19 @@ eq_body = f'''<section class="page-hero">
     <div class="grid-3" style="margin-top:3rem;">
       <a class="card" href="/equipment/forming-machines/">
         <div class="card-index"><span>DEEP DIVE 01</span><span class="card-tag">CXJ</span></div>
-        <h3 class="card-title">Forming Machines</h3>
+        <h2 class="card-title">Forming Machines</h2>
         <p>Spiral vs 4-screw feeding, mold pressure, weight error and utility connections.</p>
         <div class="card-foot"><span>View technical sheet</span><span class="go">→</span></div>
       </a>
       <a class="card" href="/equipment/coating-machines/">
         <div class="card-index"><span>DEEP DIVE 02</span><span class="card-tag">SFJ · NJJ · SXJ</span></div>
-        <h3 class="card-title">Coating Machines</h3>
+        <h2 class="card-title">Coating Machines</h2>
         <p>Waterfall vs dipping batter comparison and crumb-type compatibility tables.</p>
         <div class="card-foot"><span>View technical sheet</span><span class="go">→</span></div>
       </a>
       <a class="card" href="/equipment/frying-cooking/">
         <div class="card-index"><span>DEEP DIVE 03</span><span class="card-tag">BKL</span></div>
-        <h3 class="card-title">Continuous Fryers</h3>
+        <h2 class="card-title">Continuous Fryers</h2>
         <p>Oil-water filtration structure, slag scraping and plant heating options.</p>
         <div class="card-foot"><span>View technical sheet</span><span class="go">→</span></div>
       </a>
@@ -1062,7 +1064,7 @@ form_body = f'''<section class="page-hero">
 <section class="section">
   <div class="container">
     <div class="table-wrap" data-reveal>
-      <table class="spec-table">
+      <table class="spec-table spec-table--wide">
         <thead>
           <tr><th>Model</th><th>Type</th><th>Belt</th><th>Power</th><th>Output</th><th>Dimensions</th><th>Technical Details</th></tr>
         </thead>
@@ -1133,7 +1135,7 @@ coat_body = f'''<section class="page-hero">
     <h2 id="preduster">01 · SFJ Series flour predusters</h2>
     <p class="lead" style="margin-bottom:1.5rem;">Prepares damp meat, poultry or seafood surfaces with an even base layer of flour or starch before wet battering.</p>
     <div class="table-wrap" data-reveal>
-      <table class="spec-table">
+      <table class="spec-table spec-table--wide">
         <thead><tr><th>Model</th><th>Type</th><th>Belt</th><th>Power</th><th>Speed</th><th>Dimensions</th><th>Notes</th></tr></thead>
         <tbody>{spec_rows_html(["predust"])}</tbody>
       </table>
@@ -1142,7 +1144,7 @@ coat_body = f'''<section class="page-hero">
     <h2 id="batter" style="margin-top:3.5rem;">02 · NJJ Series battering &amp; tempura applicators</h2>
     <p class="lead" style="margin-bottom:1.5rem;">Applies liquid standard or tempura batter cleanly through dipping bath or curtain-flow architectures with variable belt speed.</p>
     <div class="table-wrap" data-reveal>
-      <table class="spec-table">
+      <table class="spec-table spec-table--wide">
         <thead><tr><th>Model</th><th>Type</th><th>Belt</th><th>Power</th><th>Speed</th><th>Dimensions</th><th>Notes</th></tr></thead>
         <tbody>{spec_rows_html(["batter"])}</tbody>
       </table>
@@ -1164,7 +1166,7 @@ coat_body = f'''<section class="page-hero">
     <h2 id="breading" style="margin-top:3.5rem;">03 · SXJ Series tunnel crumb breaders</h2>
     <p class="lead" style="margin-bottom:1.5rem;">Coats battered items with fine crumbs, medium breading or coarse Japanese Panko while recycling excess product.</p>
     <div class="table-wrap" data-reveal>
-      <table class="spec-table">
+      <table class="spec-table spec-table--wide">
         <thead><tr><th>Model</th><th>Type</th><th>Belt</th><th>Power</th><th>Speed</th><th>Dimensions</th><th>Notes</th></tr></thead>
         <tbody>{spec_rows_html(["breading"])}</tbody>
       </table>
@@ -1515,7 +1517,10 @@ FAQS = [
 
 faq_sections_html = []
 faq_json_entities = []
+faq_groups = []
 for group_name, qa_list in FAQS:
+    anchor = f"faq-{len(faq_groups) + 1}"
+    faq_groups.append((anchor, group_name))
     items_html = []
     for q, a in qa_list:
         items_html.append(
@@ -1527,9 +1532,9 @@ for group_name, qa_list in FAQS:
             "acceptedAnswer": {"@type": "Answer", "text": a},
         })
     faq_sections_html.append(
-        f'<div style="margin-bottom:2.8rem;" data-reveal>'
-        f'<span class="eyebrow">{group_name}</span>'
-        f'<div class="faq-list" style="margin-top:0.85rem;">{"".join(items_html)}</div>'
+        f'<div class="faq-group" data-reveal>'
+        f'<h2 id="{anchor}">{group_name}</h2>'
+        f'<div class="faq-list">{"".join(items_html)}</div>'
         f'</div>'
     )
 
@@ -1545,8 +1550,8 @@ faq_body = f'''<section class="page-hero">
 </section>
 
 <section class="section">
-  <div class="container" style="max-width:860px;">
-    {"".join(faq_sections_html)}
+  <div class="container">
+    {page_parts.split_layout("Topics", faq_groups, "<div>" + "".join(faq_sections_html) + "</div>")}
   </div>
 </section>
 {cta_band("Still have a technical question?", "technical question")}'''
@@ -1653,19 +1658,19 @@ cnt_body = f'''<section class="page-hero">
     <div class="grid-3" data-reveal>
       <div class="card card--flat">
         <div class="card-index"><span>EMAIL</span><span class="card-tag">Primary</span></div>
-        <h2 class="card-title" style="font-size:1.45rem;">info@bokangfm.cn</h2>
+        <h2 class="card-title card-title--data" data-copy>info@bokangfm.cn</h2>
         <p>Best for RFQ data sheets, GA drawings, raw-material photos, certificate checks and complete line layout requests.</p>
         <div class="card-foot"><a class="text-link" href="mailto:info@bokangfm.cn">Open email client →</a></div>
       </div>
       <div class="card card--flat">
         <div class="card-index"><span>WHATSAPP / PHONE</span><span class="card-tag">Direct</span></div>
-        <h2 class="card-title mono" style="font-size:1.25rem;padding-top:0.2rem;">+86 150 6366 8936</h2>
+        <h2 class="card-title card-title--data" data-copy>+86 150 6366 8936</h2>
         <p>Best for quick trial scheduling, live factory video walkthroughs and machine demo links from @BokangMachinery.</p>
         <div class="card-foot"><a class="text-link" href="https://wa.me/8615063668936" rel="noopener">Message on WhatsApp ↗</a></div>
       </div>
       <div class="card card--flat">
         <div class="card-index"><span>FACTORY</span><span class="card-tag">Visit / FAT</span></div>
-        <h2 class="card-title" style="font-size:1.35rem;">Zhucheng, Shandong</h2>
+        <h2 class="card-title card-title--data">Zhucheng, Shandong</h2>
         <p>No. 2666 Shunchang Road, Zhucheng, Shandong, China. Schedule sample testing or Factory Acceptance Tests in advance.</p>
         <div class="card-foot"><a class="text-link" href="{MAIN_SITE}/" rel="noopener">Official site bokangmachine.com ↗</a></div>
       </div>
