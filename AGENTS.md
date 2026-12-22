@@ -67,6 +67,7 @@ This repository hosts the **bilingual (EN + `/zh/`) static Technical Knowledge &
 - **Certifications listed:** `CE`, `ISO 9001`, `ISO 14001` only. Confirmed 2026-12-22. Do not list any other certification without a valid certificate on file; `verify_site.py` enforces this
 - **Verified `sameAs`:** `https://www.bokangmachine.com/`, `https://bokangm.com/`, `https://www.youtube.com/@BokangMachinery` *(do not invent unverified URLs such as LinkedIn)*
 - **Forming limits:** `CXJ100` / `CXJ600` 6–40 mm thick, max Ø150 mm; `CXJ400` 6–25 mm, max Ø135 mm. Never quote 6–40 mm for the whole CXJ series without the `CXJ400` exception.
+- **CXJ600 dimensions:** `3700 × 1400 × 2700 mm`, confirmed by the company on 2026-12-22. This replaces the older published `3170 × 1176 × 2636 mm`; do not change it back from other sources.
 - **Reference equipment specs:** Extracted from `bokangmachine.com` and `bokangm.com`; confirm nameplate/GA drawings before removing verification footnotes (especially `NJJ400`/`SXJ400` shared envelope `3020 × 880 × 1250 mm` and `NJJ200` `0.62 kW` vs `NJJ300` `0.45 kW`).
 
 ## 4. Design & SEO Rules When Editing

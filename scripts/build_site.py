@@ -290,7 +290,7 @@ def write_page(rel_path, title, description, body_html, json_lds, dark_header=Fa
 SPECS = [
     ("forming", "CXJ100", "Automatic Forming Machine", "100 mm", "0.55 kW", "3–15 / ~35 pcs/min", "860 × 600 × 1400 mm", "30 L hopper; 6–40 mm thick; max Ø150 mm; 100 kg"),
     ("forming", "CXJ400", "High-Pressure Forming Machine", "400 mm", "11 kW", "200–600 kg/h", "3700 × 1200 × 2700 mm", "Spiral feeding; 6–25 mm thick; max Ø135 mm; 3–15 MPa; weight error ≤ 1%; 15–55 strokes/min; air 6 bar / water 2 bar"),
-    ("forming", "CXJ600", "Industrial Multi-Forming Machine", "600 mm", "15.12 kW", "500–1,000 kg/h", "3170 × 1176 × 2636 mm", "4-screw feeding; 6–40 mm thick; max Ø150 mm; 3–15 MPa; weight error ≤ 1%; 15–60 strokes/min"),
+    ("forming", "CXJ600", "Industrial Multi-Forming Machine", "600 mm", "15.12 kW", "500–1,000 kg/h", "3700 × 1400 × 2700 mm", "4-screw feeding; 6–40 mm thick; max Ø150 mm; 3–15 MPa; weight error ≤ 1%; 15–60 strokes/min"),
     ("predust", "SFJ200", "Flour Preduster", "200 mm", "1.4 kW", "Belt 8 m/min", "1680 × 450 × 1480 mm", "Bottom & top flour coat; excess flour blow-off"),
     ("predust", "SFJ300", "Flour Preduster", "300 mm", "1.4 kW", "Belt 3–15 m/min (VFD)", "1680 × 550 × 1480 mm", "Adjustable upper/lower flour layer thickness"),
     ("predust", "SFJ400", "Flour Preduster", "400 mm", "3.7 kW", "Belt 3–15 m/min (VFD)", "3000 × 900 × 2150 mm", "SUS304 construction; inline dust recovery"),
@@ -1529,7 +1529,7 @@ g3_body = f'''<section class="page-hero">
             <tr><td class="model-cell">Feeding system</td><td>Spiral</td><td>Four-screw, with less shearing of the raw material</td></tr>
             <tr><td class="model-cell">Speed</td><td>15–55 strokes/min</td><td>15–60 strokes/min</td></tr>
             <tr><td class="model-cell">Power</td><td>11 kW</td><td>15.12 kW</td></tr>
-            <tr><td class="model-cell">Dimensions (L × W × H)</td><td>3700 × 1200 × 2700 mm</td><td>3170 × 1176 × 2636 mm</td></tr>
+            <tr><td class="model-cell">Dimensions (L × W × H)</td><td>3700 × 1200 × 2700 mm</td><td>3700 × 1400 × 2700 mm</td></tr>
             <tr class="group-row"><th colspan="3" scope="colgroup">The same on both</th></tr>
             <tr><td class="model-cell">Weight error</td><td>≤1%</td><td>≤1%</td></tr>
             <tr><td class="model-cell">Filling pressure</td><td>3–15 MPa</td><td>3–15 MPa</td></tr>
@@ -1537,7 +1537,7 @@ g3_body = f'''<section class="page-hero">
           </tbody>
         </table>
       </div>
-      <p class="small">Reference values from the official <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj400-forming-machine/" rel="noopener">CXJ400</a> and <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj600-forming-machine/" rel="noopener">CXJ600</a> pages, checked on 22 December 2026. Confirm the nameplate and layout drawing before ordering.</p>
+      <p class="small">Reference values from the official <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj400-forming-machine/" rel="noopener">CXJ400</a> and <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj600-forming-machine/" rel="noopener">CXJ600</a> pages, checked on 22 December 2026; the CXJ600 dimensions are the latest figures from the factory. Confirm the nameplate and layout drawing before ordering.</p>
 
       <h2>Decide in this order</h2>
       <ol>
@@ -1581,7 +1581,7 @@ g3_body = f'''<section class="page-hero">
 
       <h2>The former sets the belt width of the line</h2>
       <p>A CXJ400 feeds SFJ400, NJJ400 and SXJ400 coating machines. A CXJ600 feeds SFJ600, NJJ600 and SXJ600-I. The reference power of those four machines adds up to <strong>18.55 kW</strong> on 400 mm and <strong>25.92 kW</strong> on 600 mm, before the fryer and conveyors.</p>
-      <p>Changing the former later usually means changing the machines behind it, so size it for the output you expect in two or three years. Floor space rarely decides: the CXJ600 is the shorter machine. Both stand about 2.7 m tall, so check your ceiling height.</p>
+      <p>Changing the former later usually means changing the machines behind it, so size it for the output you expect in two or three years. Floor space differs little: both machines are 3.7 m long, and the CXJ600 is 1.4 m wide against 1.2 m. Both stand 2.7 m tall, so check your ceiling height.</p>
 
       <h2>Common questions</h2>
       {g3_faq_html}

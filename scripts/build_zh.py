@@ -258,7 +258,7 @@ def write_zh(en_path, title, description, body_html, json_lds):
 SPECS_ZH = [
     ("forming", "CXJ100", "小型自动成型机", "100 mm", "0.55 kW", "约 35 片/分钟（~2,100 片/小时）", "860 × 600 × 1400 mm", "30 L 料斗；厚度 6–40 mm；最大直径 Ø150 mm；净重 100 kg"),
     ("forming", "CXJ400", "高压自动成型机", "400 mm", "11 kW", "200–600 kg/h", "3700 × 1200 × 2700 mm", "螺旋送料；厚度 6–25 mm；最大直径 Ø135 mm；压力 3–15 MPa；克重误差 ≤1%；15–55 次/分钟；气源 6 bar / 水压 2 bar"),
-    ("forming", "CXJ600", "工业多用成型机", "600 mm", "15.12 kW", "500–1,000 kg/h", "3170 × 1176 × 2636 mm", "四螺杆送料；厚度 6–40 mm；最大直径 Ø150 mm；压力 3–15 MPa；克重误差 ≤1%；15–60 次/分钟"),
+    ("forming", "CXJ600", "工业多用成型机", "600 mm", "15.12 kW", "500–1,000 kg/h", "3700 × 1400 × 2700 mm", "四螺杆送料；厚度 6–40 mm；最大直径 Ø150 mm；压力 3–15 MPa；克重误差 ≤1%；15–60 次/分钟"),
     ("predust", "SFJ200", "预粉机", "200 mm", "1.4 kW", "网带 8 m/min", "1680 × 450 × 1480 mm", "上下双面均匀裹粉；带多余粉吹除装置"),
     ("predust", "SFJ300", "预粉机", "300 mm", "1.4 kW", "网带 3–15 m/min（变频）", "1680 × 550 × 1480 mm", "上下粉层厚度可调"),
     ("predust", "SFJ400", "预粉机", "400 mm", "3.7 kW", "网带 3–15 m/min（变频）", "3000 × 900 × 2150 mm", "SUS304 材质；在线粉尘回收"),
@@ -773,13 +773,13 @@ write_zh(
     <tr><td class="model-cell">送料方式</td><td>螺旋送料</td><td>四螺杆送料，对原料剪切更少</td></tr>
     <tr><td class="model-cell">冲次</td><td>15–55 次/分钟</td><td>15–60 次/分钟</td></tr>
     <tr><td class="model-cell">功率</td><td>11 kW</td><td>15.12 kW</td></tr>
-    <tr><td class="model-cell">外形尺寸（长 × 宽 × 高）</td><td>3700 × 1200 × 2700 mm</td><td>3170 × 1176 × 2636 mm</td></tr>
+    <tr><td class="model-cell">外形尺寸（长 × 宽 × 高）</td><td>3700 × 1200 × 2700 mm</td><td>3700 × 1400 × 2700 mm</td></tr>
     <tr class="group-row"><th colspan="3" scope="colgroup">两款相同</th></tr>
     <tr><td class="model-cell">克重误差</td><td>≤1%</td><td>≤1%</td></tr>
     <tr><td class="model-cell">填充压力</td><td>3–15 MPa</td><td>3–15 MPa</td></tr>
     <tr><td class="model-cell">气源 / 水压</td><td>6 bar / 2 bar</td><td>6 bar / 2 bar</td></tr>
   </tbody></table></div>
-  <p class="small">参考值来自官网 <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj400-forming-machine/" rel="noopener">CXJ400</a> 与 <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj600-forming-machine/" rel="noopener">CXJ600</a> 产品页（英文），核对日期 2026 年 12 月 22 日。下单前请以设备铭牌和布局图为准。</p>
+  <p class="small">参考值来自官网 <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj400-forming-machine/" rel="noopener">CXJ400</a> 与 <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj600-forming-machine/" rel="noopener">CXJ600</a> 产品页（英文），核对日期 2026 年 12 月 22 日；其中 CXJ600 外形尺寸为工厂提供的最新数据。下单前请以设备铭牌和布局图为准。</p>
   <h2>按这个顺序判断</h2>
   <ol>
     <li><strong>先看产品尺寸：</strong>只要有一款产品厚度超过 25 mm 或直径超过 135 mm，无论产量多少，都不能选 CXJ400。</li>
@@ -798,7 +798,7 @@ write_zh(
   <p class="small">以上是计算估值，结果向上取整，未计停机和次品，不是设备标称值。实际模腔数以你的产品模具图为准。</p>
   <h2>成型机决定整条线的网带宽度</h2>
   <p>CXJ400 后面配 SFJ400、NJJ400、SXJ400；CXJ600 后面配 SFJ600、NJJ600、SXJ600-I。四台设备的参考功率合计，400 mm 线为 <strong>18.55 kW</strong>，600 mm 线为 <strong>25.92 kW</strong>，不含油炸机和输送设备。</p>
-  <p>以后换成型机，后面的设备通常也要跟着换，所以建议按两三年后的产量来选。占地通常不是决定因素，CXJ600 的机身反而更短。两款都高约 2.7 m，请提前核对厂房层高。</p>
+  <p>以后换成型机，后面的设备通常也要跟着换，所以建议按两三年后的产量来选。两款占地相差不大：长度都是 3.7 m，CXJ600 宽 1.4 m，CXJ400 宽 1.2 m。两款都高 2.7 m，请提前核对厂房层高。</p>
   <h2>常见问题</h2>
   {g3_faq_html}
 </div></div></section>{cta("不确定哪款适合你的产品？", "你的产品", "发来产品图纸或照片、单片克重、目标时产（kg/h）和工厂电压，我们可以在诸城用你的原料试机，并把视频发给你。")}''',

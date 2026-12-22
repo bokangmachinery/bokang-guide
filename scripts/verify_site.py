@@ -71,6 +71,8 @@ def main() -> int:
         content = f.read_text(encoding="utf-8")
         if "45001" in content or "HACCP" in content:
             errors.append(f"{f.relative_to(ROOT)}: mentions a certification outside the confirmed list (see AGENTS.md)")
+        if "3170 × 1176" in content:
+            errors.append(f"{f.relative_to(ROOT)}: outdated CXJ600 dimensions (see AGENTS.md)")
         if "https://bokangmachine.com" in content:
             errors.append(f"{f.relative_to(ROOT)}: use the canonical host https://www.bokangmachine.com (bare domain redirects)")
 
