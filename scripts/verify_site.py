@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Verify all static HTML pages, hreflang parity, JSON-LD, sitemap.xml, links, and meta lengths."""
+
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def main() -> int:
+    htmls = sorted(p for p in ROOT.rglob("*.html") if "scripts" not in p.parts)
+    sm_path = ROOT / "sitemap.xml"
+    sm = ET.parse(sm_path)
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sm_urls = {loc.text.strip() for loc in sm.findall(".//sm:loc", ns)}
+
+    errors = []
+    titles, descs, canonicals = {}, {}, set()
+
+    for required in (".nojekyll", "CNAME", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "zh/llms.txt", "zh/llms-full.txt"):
+        if not (ROOT / required).exists():
+            errors.append(f"Missing required file: {required}")
+
+    if (ROOT / "CNAME").exists() and (ROOT / "CNAME").read_text(encoding="utf-8").strip() != "guide.bokangmachine.com":
+        errors.append("CNAME does not match guide.bokangmachine.com")
+
+    for f in htmls:
+        txt = f.read_text(encoding="utf-8")
+        rel = str(f.relative_to(ROOT))
+        if "machienry" in txt.lower():
+            errors.append(f"{rel}: typo 'machienry'")
+
+        tm = re.search(r"<title>(.*?)</title>", txt, re.S)
+        dm = re.search(r'<meta name="description" content="(.*?)"', txt, re.S)
+        cm = re.search(r'<link rel="canonical" href="(.*?)"', txt, re.S)
+        if not (tm and dm and cm):
+            errors.append(f"{rel}: missing title, description, or canonical")
+            continue
+
+        t, d, c = tm.group(1), dm.group(1), cm.group(1)
+        if len(t) > 65:
+            errors.append(f"{rel}: title too long ({len(t)} > 65): {t}")
+        if not (25 <= len(d) <= 158):
+            errors.append(f"{rel}: meta description length out of range ({len(d)} not in 25..158)")
+        if t in titles:
+            errors.append(f"{rel}: duplicate title with {titles[t]}")
+        titles[t] = rel
+        if d in descs:
+            errors.append(f"{rel}: duplicate description with {descs[d]}")
+        descs[d] = rel
+        canonicals.add(c)
+
+        for hl in ("en", "zh-Hans", "x-default"):
+            if f'hreflang="{hl}"' not in txt:
+                errors.append(f"{rel}: missing hreflang={hl}")
+
+        ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S)
+        if not ld_blocks:
+            errors.append(f"{rel}: missing JSON-LD")
+        for i, block in enumerate(ld_blocks):
+            try:
+                json.loads(block)
+            except Exception as exc:
+                errors.append(f"{rel}: invalid JSON-LD #{i}: {exc}")
+
+        for attr, val in re.findall(r'(href|src)="([^"]+)"', txt):
+            if val.startswith(("http://", "https://", "mailto:", "tel:")):
+                continue
+            if val.startswith("#"):
+                if f'id="{val[1:]}"' not in txt:
+                    errors.append(f"{rel}: missing anchor {val}")
+                continue
+            parsed = urlparse(val)
+            target = ROOT / parsed.path.lstrip("/")
+            tf = target / "index.html" if parsed.path.endswith("/") or target.is_dir() else target
+            if not tf.exists():
+                errors.append(f"{rel}: broken {attr}={val}")
+            elif parsed.fragment and tf.suffix == ".html":
+                if f'id="{parsed.fragment}"' not in tf.read_text(encoding="utf-8"):
+                    errors.append(f"{rel}: missing target anchor {val}")
+
+    if canonicals != sm_urls:
+        errors.append(f"sitemap.xml mismatch vs canonicals: {canonicals ^ sm_urls}")
+
+    print(f"HTML pages: {len(htmls)} | Sitemap URLs: {len(sm_urls)} | Errors: {len(errors)}")
+    for err in errors:
+        print(f" - {err}")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

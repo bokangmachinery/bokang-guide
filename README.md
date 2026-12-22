@@ -1,18 +1,27 @@
 # BKT · Bokang Machinery Technical Guide Hub
 
-Static technical specification and buyer selection hub for **Zhucheng Bokang Machinery Co., Ltd. (BKT)**, deployed free via GitHub Pages at:
+Bilingual (English + `/zh/`) static technical specification and selection hub for **Zhucheng Bokang Machinery Co., Ltd. (诸城市博康机械有限公司 · BKT)**, hosted on GitHub Pages:
 
-- **Live Knowledge Hub:** https://guide.bokangmachine.com/
+- **English Hub:** https://guide.bokangmachine.com/
+- **中文百科:** https://guide.bokangmachine.com/zh/
 - **Primary Official Website:** https://bokangmachine.com/
 
-## What This Repository Contains
-- Pure static HTML, CSS and progressive-enhancement JS (zero build step, zero external framework dependencies)
-- `.nojekyll` and `CNAME` configured for `guide.bokangmachine.com`
-- `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt`
-- `JSON-LD` structured data (`Organization`, `Product`, `FAQPage`, `TechArticle`, `BreadcrumbList`)
-- Reference machine specs extracted from `bokangm.com` (confirm final drawings before quotation)
+## Highlights
+- **30 static pages** (15 EN + 15 `/zh/` mirror) with reciprocal `hreflang` (`en`, `zh-Hans`, `x-default`)
+- **Light-default + Dark toggle** theme using the official **BKT** emblem (`assets/bkt-mark.png`, `assets/bkt-logo.png`, `assets/og-card.png`)
+- **Native CJK typography** on `/zh/` (`Noto Serif SC` upright + `Noto Sans SC`, dedicated Chinese 5-stage SVG blueprint)
+- **GEO / Search assets:** `robots.txt`, 30-URL bilingual `sitemap.xml`, `llms.txt`, `llms-full.txt`, `zh/llms.txt`, `zh/llms-full.txt`, and `JSON-LD` (`Organization`, `WebSite`, `Product`, `TechArticle`, `FAQPage`, `BreadcrumbList`)
+- **Zero-dependency deployment:** pure static HTML/CSS/JS with `.nojekyll` and `CNAME`
 
-## Notes for Maintainers (维护说明)
-- 此仓库为 **`Public` 公开仓库**，请勿存放内部报价单、客户资料或任何密码凭证。
-- 更新参数或文字后，只需提交并推送到 `main` 分支，GitHub Pages 会在 1–2 分钟内自动更新线上页面。
-- 请务必同步核对 `bokangmachine.com` 与本站的建厂年份、认证范围、联系方式和型号参数，保持全网口径一致。
+## Rebuild & Verify
+
+```bash
+python3 scripts/build_site.py && python3 scripts/build_zh.py && python3 scripts/verify_site.py
+```
+
+For architecture rules, verified corporate facts, SEO/GEO invariants, and editing instructions, see [`AGENTS.md`](AGENTS.md).
+
+## Maintainer Notes (维护提醒)
+- 本仓库为 **`Public` 公开仓库**，请勿提交报价单、客户资料、本地隐私路径或任何密码凭证。
+- 修改文案或参数请优先改 `scripts/build_site.py` / `scripts/build_zh.py`，运行上述三条命令校验 `Errors: 0` 后再推送到 `main`。
+- 推送后 GitHub Pages 通常在 30–60 秒内自动更新。
