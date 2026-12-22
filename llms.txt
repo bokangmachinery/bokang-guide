@@ -27,8 +27,8 @@
 - [Breaded Shrimp & Seafood Line](https://guide.bokangmachine.com/lines/breaded-shrimp-seafood-line/): Fragile handling, tempura and Panko setups.
 
 ## Engineering Guides & FAQ
-- [How to Choose an Industrial Breading Machine](https://guide.bokangmachine.com/guides/how-to-choose-breading-machine/)
-- [Coating Pick-Up Rate Control](https://guide.bokangmachine.com/guides/coating-pickup-rate-control/)
+- [How to Choose an Industrial Breading Machine](https://guide.bokangmachine.com/guides/how-to-choose-breading-machine/): Buyer guide to choosing an industrial breading machine for fine crumbs, Panko or fresh moist crumbs, plus belt sizing and RFQ checklist.
+- [Coating Pick-Up Rate Control](https://guide.bokangmachine.com/guides/coating-pickup-rate-control/): Practical troubleshooting table and factory trial protocol to stabilize flour, batter and crumb pick-up rate on continuous food coating lines.
 - [CXJ400 vs CXJ600: Which Forming Machine to Choose](https://guide.bokangmachine.com/guides/cxj400-vs-cxj600/): CXJ400 for 200–600 kg/h, up to 25 mm thick and Ø135 mm; CXJ600 for 500–1,000 kg/h, up to 40 mm thick and Ø150 mm; both ≤1% weight error.
 - [Engineering & Buyer FAQ (18 Q&As)](https://guide.bokangmachine.com/faq/)
 - [Company Facts & Certifications](https://guide.bokangmachine.com/company/)

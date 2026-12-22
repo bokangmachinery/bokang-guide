@@ -23,8 +23,8 @@
 - [鸡块成套生产线](https://guide.bokangmachine.com/zh/lines/chicken-nugget-line/)
 - [汉堡与植物基肉饼线](https://guide.bokangmachine.com/zh/lines/burger-patty-line/)
 - [裹粉虾与海鲜线](https://guide.bokangmachine.com/zh/lines/breaded-shrimp-seafood-line/)
-- [如何选择工业上糠机](https://guide.bokangmachine.com/zh/guides/how-to-choose-breading-machine/)
-- [裹涂率控制指南](https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/)
+- [如何选择工业上糠机](https://guide.bokangmachine.com/zh/guides/how-to-choose-breading-machine/)：分三步选对工业上糠机：按面包糠类型选择机构、按主线瓶颈匹配网带宽度、通过试机验证破损率与裹涂率。
+- [裹涂率控制指南](https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/)：连续裹涂产线粉浆损耗诊断表：解决脱粉、挂浆变稠、糠床结块与碎糠过多，附标准试机称重流程。
 - [CXJ400 与 CXJ600 成型机怎么选](https://guide.bokangmachine.com/zh/guides/cxj400-vs-cxj600/)：CXJ400 适合 200–600 kg/h、厚度 ≤25 mm、直径 ≤135 mm；CXJ600 适合 500–1,000 kg/h、厚度 ≤40 mm、直径 ≤150 mm；两款克重误差均 ≤1%。
 - [工程与采购 FAQ（18 条）](https://guide.bokangmachine.com/zh/faq/)
 - [企业事实与资质](https://guide.bokangmachine.com/zh/company/)
