@@ -113,7 +113,7 @@
   // Interactive 5-stage production line blueprint (home page, EN + ZH)
   var stageDataEn = {
     forming: {
-      text: "CXJ100 / CXJ400 / CXJ600 form nuggets, burger patties, hash browns and seafood shapes with 100–600 mm belt widths and adjustable 6–40 mm thickness.",
+      text: "CXJ100 / CXJ400 / CXJ600 form nuggets, burger patties, hash browns and seafood shapes with 100–600 mm belt widths and adjustable 6–40 mm thickness (CXJ400: 6–25 mm).",
       href: "/equipment/forming-machines/",
       label: "Explore CXJ Forming →"
     },
@@ -141,7 +141,7 @@
 
   var stageDataZh = {
     forming: {
-      text: "CXJ100 / CXJ400 / CXJ600 可加工鸡块、汉堡肉饼、薯饼及海鲜造型，标准网带宽度 100–600 mm，成型厚度 6–40 mm 可调。",
+      text: "CXJ100 / CXJ400 / CXJ600 可加工鸡块、汉堡肉饼、薯饼及海鲜造型，标准网带宽度 100–600 mm，成型厚度 6–40 mm 可调（CXJ400 为 6–25 mm）。",
       href: "/zh/equipment/forming-machines/",
       label: "查看 CXJ 成型机 →"
     },

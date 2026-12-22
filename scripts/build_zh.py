@@ -6,7 +6,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://guide.bokangmachine.com"
-MAIN_SITE = "https://bokangmachine.com"
+MAIN_SITE = "https://www.bokangmachine.com"  # canonical host; the bare domain 301-redirects here
 UPDATED = "2026-12-22"
 
 ZH_FONTS = (
@@ -44,7 +44,7 @@ ORG_LD = {
         }
     ],
     "sameAs": [
-        "https://bokangmachine.com/",
+        f"{MAIN_SITE}/",
         "https://bokangm.com/",
         "https://www.youtube.com/@BokangMachinery",
     ],
@@ -52,8 +52,6 @@ ORG_LD = {
         {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "CE"},
         {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "ISO 9001"},
         {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "ISO 14001"},
-        {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "ISO 45001"},
-        {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "HACCP"},
     ],
 }
 
@@ -143,8 +141,6 @@ def render_footer():
           <span class="cert-pill">CE</span>
           <span class="cert-pill">ISO 9001</span>
           <span class="cert-pill">ISO 14001</span>
-          <span class="cert-pill">ISO 45001</span>
-          <span class="cert-pill">HACCP</span>
         </div>
       </div>
       <div class="footer-col">
@@ -258,19 +254,19 @@ def write_zh(en_path, title, description, body_html, json_lds):
 
 SPECS_ZH = [
     ("forming", "CXJ100", "小型自动成型机", "100 mm", "0.55 kW", "约 35 片/分钟（~2,100 片/小时）", "860 × 600 × 1400 mm", "30 L 料斗；厚度 6–40 mm；最大直径 Ø150 mm；净重 100 kg"),
-    ("forming", "CXJ400", "高压自动成型机", "400 mm", "11 kW", "200–600 kg/h", "以最终图纸为准", "螺旋送料；15–55 次/分钟；气源 6 bar / 水压 2 bar"),
-    ("forming", "CXJ600", "工业多用成型机", "600 mm", "15.12 kW", "500–1,000 kg/h", "3170 × 1176 × 2636 mm", "四螺杆送料；压力 3–15 MPa；克重误差 ≤1%；15–60 次/分钟"),
-    ("predust", "SFJ200", "预粉机", "200 mm", "1.4 kW", "网带 8 m/min", "以最终图纸为准", "上下双面均匀裹粉；带多余粉吹除装置"),
-    ("predust", "SFJ300", "预粉机", "300 mm", "1.4 kW", "网带 3–15 m/min（变频）", "以最终图纸为准", "上下粉层厚度可调"),
+    ("forming", "CXJ400", "高压自动成型机", "400 mm", "11 kW", "200–600 kg/h", "3700 × 1200 × 2700 mm", "螺旋送料；厚度 6–25 mm；最大直径 Ø135 mm；15–55 次/分钟；气源 6 bar / 水压 2 bar"),
+    ("forming", "CXJ600", "工业多用成型机", "600 mm", "15.12 kW", "500–1,000 kg/h", "3170 × 1176 × 2636 mm", "四螺杆送料；厚度 6–40 mm；最大直径 Ø150 mm；压力 3–15 MPa；克重误差 ≤1%；15–60 次/分钟"),
+    ("predust", "SFJ200", "预粉机", "200 mm", "1.4 kW", "网带 8 m/min", "1680 × 450 × 1480 mm", "上下双面均匀裹粉；带多余粉吹除装置"),
+    ("predust", "SFJ300", "预粉机", "300 mm", "1.4 kW", "网带 3–15 m/min（变频）", "1680 × 550 × 1480 mm", "上下粉层厚度可调"),
     ("predust", "SFJ400", "预粉机", "400 mm", "3.7 kW", "网带 3–15 m/min（变频）", "3000 × 900 × 2150 mm", "SUS304 材质；在线粉尘回收"),
-    ("predust", "SFJ600", "预粉机", "600 mm", "4.4 kW", "网带 3–15 m/min（变频）", "以最终图纸为准", "适配高产能 600 mm 主线"),
-    ("batter", "NJJ200", "上浆机 / 天妇罗机", "200 mm", "0.62 kW", "网带 8 m/min", "以最终图纸为准", "紧凑型实验及小批量浸浆涂覆"),
-    ("batter", "NJJ300", "上浆机 / 天妇罗机", "300 mm", "0.45 kW", "网带 3–15 m/min（变频）", "以最终图纸为准", "上下双层网带浸没槽"),
+    ("predust", "SFJ600", "预粉机", "600 mm", "4.4 kW", "网带 3–15 m/min（变频）", "3000 × 1100 × 2150 mm", "适配高产能 600 mm 主线"),
+    ("batter", "NJJ200", "上浆机 / 天妇罗机", "200 mm", "0.62 kW", "网带 8 m/min", "1390 × 550 × 1320 mm", "紧凑型实验及小批量浸浆涂覆"),
+    ("batter", "NJJ300", "上浆机 / 天妇罗机", "300 mm", "0.45 kW", "网带 3–15 m/min（变频）", "1880 × 650 × 1320 mm", "上下双层网带浸没槽"),
     ("batter", "NJJ400", "上浆机 / 天妇罗机", "400 mm", "1.3 kW", "网带 3–15 m/min（变频）", "3020 × 880 × 1250 mm*", "气刀吹除多余浆液以稳定裹涂率"),
-    ("batter", "NJJ600", "上浆机 / 天妇罗机", "600 mm", "2.2 kW", "网带 3–15 m/min（变频）", "以最终图纸为准", "配套 SFJ600 / SXJ600-I 产线"),
-    ("breading", "SXJ300", "隧道式上糠/裹粉机", "300 mm", "1.0 kW", "网带 3–15 m/min（变频）", "以最终图纸为准", "适配细粉与粗糠；内置余糠回收"),
+    ("batter", "NJJ600", "上浆机 / 天妇罗机", "600 mm", "2.2 kW", "网带 3–15 m/min（变频）", "3020 × 1080 × 1250 mm", "配套 SFJ600 / SXJ600-I 产线"),
+    ("breading", "SXJ300", "隧道式上糠/裹粉机", "300 mm", "1.0 kW", "网带 3–15 m/min（变频）", "1390 × 650 × 1320 mm", "适配细粉与粗糠；内置余糠回收"),
     ("breading", "SXJ400", "隧道式上糠/裹粉机", "400 mm", "2.55 kW", "网带 3–15 m/min（变频）", "3020 × 880 × 1250 mm*", "适配普通面包粉与干型日式面包糠循环"),
-    ("breading", "SXJ600-I", "隧道式上糠/裹粉机", "600 mm", "4.2 kW", "网带 3–15 m/min（变频）", "以最终图纸为准", "大产量鸡块与海鲜主线机型"),
+    ("breading", "SXJ600-I", "隧道式上糠/裹粉机", "600 mm", "4.2 kW", "网带 3–15 m/min（变频）", "2900 × 1160 × 2280 mm", "大产量鸡块与海鲜主线机型"),
     ("frying", "BKL 系列（如 BKL-2000）", "连续工业油炸机", "定制宽度", "定制功率", "停留 15 秒 – 15 分钟", "按项目定制", "油水分离除渣；自动刮渣；支持电/燃气/蒸汽/导热油加热"),
 ]
 
@@ -389,7 +385,7 @@ write_zh(
           <div class="hero-meta-row"><dt>品牌简称</dt><dd class="mono">BKT / Bokang Machinery</dd></div>
           <div class="hero-meta-row"><dt>发展历程</dt><dd>2010 年创始 · 2013 年成立</dd></div>
           <div class="hero-meta-row"><dt>工厂面积</dt><dd class="mono">50,000 m² · 山东诸城</dd></div>
-          <div class="hero-meta-row"><dt>资质体系</dt><dd class="mono">CE · ISO 9001/14001/45001 · HACCP</dd></div>
+          <div class="hero-meta-row"><dt>资质体系</dt><dd class="mono">CE · ISO 9001 · ISO 14001</dd></div>
           <div class="hero-meta-row"><dt>官方主站</dt><dd class="mono"><a href="{MAIN_SITE}/" style="color:var(--accent);">bokangmachine.com ↗</a></dd></div>
         </dl>
       </aside>
@@ -409,7 +405,7 @@ write_zh(
         <button class="stage-btn" type="button" data-stage="frying" aria-pressed="false"><span class="stage-num">05</span><span class="stage-name">连续油炸</span><span class="stage-series">BKL 系列</span></button>
       </div>
       <div class="stage-detail-bar">
-        <p data-stage-text>CXJ100 / CXJ400 / CXJ600 可加工鸡块、汉堡肉饼、薯饼及海鲜造型，标准网带宽度 100–600 mm，成型厚度 6–40 mm 可调。</p>
+        <p data-stage-text>CXJ100 / CXJ400 / CXJ600 可加工鸡块、汉堡肉饼、薯饼及海鲜造型，标准网带宽度 100–600 mm，成型厚度 6–40 mm 可调（CXJ400 为 6–25 mm）。</p>
         <a data-stage-link href="/zh/equipment/forming-machines/">查看 CXJ 成型机 →</a>
       </div>
     </div>
@@ -453,7 +449,7 @@ write_zh(
       </div>
       <ul class="index-list" data-reveal data-delay="80">
         <li><a class="index-row" href="/zh/lines/chicken-nugget-line/"><span class="index-row-code">产线 01</span><span><span class="index-row-title">鸡块成套生产线</span><span class="index-row-desc">成型 → 预粉 → 上浆 → 裹粉/上糠 → 连续油炸，匹配 200 / 400 / 600 mm 产能档位。</span></span><span class="index-row-arrow">→</span></a></li>
-        <li><a class="index-row" href="/zh/lines/burger-patty-line/"><span class="index-row-code">产线 02</span><span><span class="index-row-title">汉堡肉饼与植物基肉饼线</span><span class="index-row-desc">螺旋或四螺杆高压成型，厚度 6–40 mm，适配牛肉、鸡肉及素肉蛋白原料。</span></span><span class="index-row-arrow">→</span></a></li>
+        <li><a class="index-row" href="/zh/lines/burger-patty-line/"><span class="index-row-code">产线 02</span><span><span class="index-row-title">汉堡肉饼与植物基肉饼线</span><span class="index-row-desc">螺旋或四螺杆高压成型，厚度 6–40 mm（CXJ400 为 6–25 mm），适配牛肉、鸡肉及素肉蛋白原料。</span></span><span class="index-row-arrow">→</span></a></li>
         <li><a class="index-row" href="/zh/lines/breaded-shrimp-seafood-line/"><span class="index-row-code">产线 03</span><span><span class="index-row-title">裹粉虾与海鲜调理线</span><span class="index-row-desc">针对蝴蝶虾、鱼排、鱿鱼圈等易碎原料优化过渡落差与日式粗糠防碎循环。</span></span><span class="index-row-arrow">→</span></a></li>
         <li><a class="index-row" href="/zh/guides/how-to-choose-breading-machine/"><span class="index-row-code">指南 01</span><span><span class="index-row-title">如何选择工业上糠/裹粉机</span><span class="index-row-desc">从细粉、干型 Panko 到高水分鲜糠的选型逻辑、常见误区与询价清单。</span></span><span class="index-row-arrow">→</span></a></li>
         <li><a class="index-row" href="/zh/guides/coating-pickup-rate-control/"><span class="index-row-code">指南 02</span><span><span class="index-row-title">裹涂率控制与降本排障指南</span><span class="index-row-desc">梳理掉粉、浆液变稠、结块与碎糠增多的关键排查参数及试机称重流程。</span></span><span class="index-row-arrow">→</span></a></li>
@@ -472,7 +468,7 @@ write_zh(
       <details class="faq-item" open><summary>诸城市博康机械有限公司（BKT）是一家怎样的企业？</summary><div class="faq-answer"><p><strong>诸城市博康机械有限公司（品牌简称 BKT）是一家位于山东诸城的工业食品加工设备制造商，主营调理食品成型、预粉、上浆、裹粉上糠及连续油炸设备与成套产线。</strong>企业业务创始于 2010 年，2013 年正式注册成立有限公司，厂房面积约 50,000 m²，产品出口 30 多个国家与地区。</p></div></details>
       <details class="faq-item"><summary>BKT 设备能否定制北美、欧洲或澳洲等海外电压？</summary><div class="faq-answer"><p><strong>可以，电机、电控柜与控制电源均按目标工厂制式定制。</strong>标准目录参考为三相 380V / 50Hz，出口订单可在排产前按需定制 480V / 60Hz（北美）、400V / 50Hz（欧洲）或 415V / 50Hz（澳洲）。</p></div></details>
       <details class="faq-item"><summary>下单前如何申请免费来料试机？</summary><div class="faq-answer"><p><strong>采购方寄送或指定原料、浆液配方与面包糠类型后，BKT 工程师会在诸城实验室完成实测并录制视频或实时直播。</strong>可用于提前验证裹涂率、成型边缘完整度及油炸上色效果。</p></div></details>
-      <details class="faq-item"><summary>博康机械具备哪些体系与产品认证？</summary><div class="faq-answer"><p><strong>BKT 列明具备 CE、ISO 9001、ISO 14001、ISO 45001 及 HACCP 认证。</strong>正式询价及清关准备阶段，请索取与具体机型及出口国要求相匹配的有效证书副本。</p></div></details>
+      <details class="faq-item"><summary>博康机械具备哪些体系与产品认证？</summary><div class="faq-answer"><p><strong>BKT 列明具备 CE、ISO 9001 及 ISO 14001 认证。</strong>正式询价及清关准备阶段，请索取与具体机型及出口国要求相匹配的有效证书副本。</p></div></details>
     </div>
     <div class="btn-row" style="margin-top:2rem;">
       <a class="btn btn--primary" href="/zh/faq/">查看全部 18 条工程问答 <span class="arrow">→</span></a>
@@ -504,7 +500,7 @@ write_zh(
 <section class="section"><div class="container">
   <div class="grid-3">
     <a class="card" href="/zh/lines/chicken-nugget-line/" data-reveal><div class="card-index"><span>产线 01</span><span class="card-tag">禽肉与速冻</span></div><h2 class="card-title">鸡块成套生产线</h2><p>CXJ 成型联动 SFJ 预粉、NJJ 上浆、SXJ 裹粉上糠与 BKL 连续油炸，适用于商超及餐饮冷冻鸡块。</p><div class="card-foot"><span>200–1,000 kg/h 参考</span><span class="go">→</span></div></a>
-    <a class="card" href="/zh/lines/burger-patty-line/" data-reveal data-delay="80"><div class="card-index"><span>产线 02</span><span class="card-tag">牛肉与植物基</span></div><h2 class="card-title">汉堡/素肉饼生产线</h2><p>螺旋或四螺杆高压成型，CXJ600 参考克重误差 ≤1%，支持圆形、椭圆形与定制异形模盘。</p><div class="card-foot"><span>最大 Ø150 mm · 6–40 mm</span><span class="go">→</span></div></a>
+    <a class="card" href="/zh/lines/burger-patty-line/" data-reveal data-delay="80"><div class="card-index"><span>产线 02</span><span class="card-tag">牛肉与植物基</span></div><h2 class="card-title">汉堡/素肉饼生产线</h2><p>螺旋或四螺杆高压成型，CXJ600 参考克重误差 ≤1%，支持圆形、椭圆形与定制异形模盘。</p><div class="card-foot"><span>最大可达 Ø150 mm · 6–40 mm</span><span class="go">→</span></div></a>
     <a class="card" href="/zh/lines/breaded-shrimp-seafood-line/" data-reveal data-delay="160"><div class="card-index"><span>产线 03</span><span class="card-tag">海鲜与天妇罗</span></div><h2 class="card-title">裹粉虾与海鲜线</h2><p>柔和过渡设计，适配蝴蝶虾、鱼排、鱿鱼圈、天妇罗厚浆及日式粗针面包糠防碎裹涂。</p><div class="card-foot"><span>低破碎输送</span><span class="go">→</span></div></a>
   </div>
   <div style="margin-top:3.5rem;" data-reveal>
@@ -534,7 +530,7 @@ write_zh(
     <div class="answer-lead"><strong>直接结论：</strong>主流出口级冷冻鸡块产线多采用 <strong>400 mm 或 600 mm 网带宽度</strong>，以 CXJ400（参考 200–600 kg/h）或 CXJ600（参考 500–1,000 kg/h）成型机搭配同宽 SFJ/NJJ/SXJ 裹涂机与 BKL 连续油炸机，最终产能由单片克重、模盘孔数及油炸时间决定。</div>
     <h2 id="sequence">五段式工艺顺序</h2>
     <ol>
-      <li><strong>自动成型（CXJ 系列）：</strong>低温鸡肉糜经螺旋（CXJ400）或四螺杆（CXJ600）送入定制模盘，厚度 6–40 mm 可调。</li>
+      <li><strong>自动成型（CXJ 系列）：</strong>低温鸡肉糜经螺旋（CXJ400）或四螺杆（CXJ600）送入定制模盘，CXJ400 厚度 6–25 mm、CXJ600 厚度 6–40 mm 可调。</li>
       <li><strong>底粉预粉（SFJ 系列）：</strong>吸附表层水分并形成打底粉层，防止进入湿浆后局部脱浆露肉。</li>
       <li><strong>液体上浆（NJJ 系列）：</strong>按配方采用浸泡或幕帘上浆，并配合气刀控制多余挂浆以稳定裹涂率。</li>
       <li><strong>裹粉上糠（SXJ 系列）：</strong>均匀涂覆细粉、自由流碎屑或干型 Panko，并自动回收余糠降低损耗。</li>
@@ -571,9 +567,9 @@ write_zh(
     "/lines/burger-patty-line/",
     "汉堡肉饼与植物基肉饼生产线指南 — BKT 博康机械",
     "CXJ100、CXJ400 与 CXJ600 肉饼成型机选型参考：厚度 6–40 mm、最大直径 150 mm 及植物基蛋白成型要点。",
-    f'''<section class="page-hero"><div class="container">{render_bc(pat_bc)}<span class="eyebrow">产线指南 02</span><h1>汉堡与植物基<em>肉饼生产线。</em></h1><p class="lead">肉饼产线的核心指标是保形完整、减少肉纤维剪切与稳定单片克重，适配牛肉、鸡肉、鱼肉及植物基蛋白原料。</p><div class="page-meta"><span>更新：{UPDATED}</span><span>最大直径：150 mm</span><span>厚度：6–40 mm</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(pat_bc)}<span class="eyebrow">产线指南 02</span><h1>汉堡与植物基<em>肉饼生产线。</em></h1><p class="lead">肉饼产线的核心指标是保形完整、减少肉纤维剪切与稳定单片克重，适配牛肉、鸡肉、鱼肉及植物基蛋白原料。</p><div class="page-meta"><span>更新：{UPDATED}</span><span>最大直径：150 mm（CXJ400：135 mm）</span><span>厚度：6–40 mm（CXJ400：6–25 mm）</span></div></div></section>
 <section class="section"><div class="container"><div class="prose" style="margin-inline:auto;">
-  <div class="answer-lead"><strong>直接结论：</strong>BKT CXJ 系列成型机可生产厚度 <strong>6–40 mm</strong>、最大直径 <strong>150 mm</strong> 的汉堡肉饼。针对对纤维口感要求较高的牛肉及素肉配方，<strong>CXJ600 四螺杆送料</strong>可降低物料剪切，标称克重误差 <strong>≤1%</strong>。</div>
+  <div class="answer-lead"><strong>直接结论：</strong>BKT CXJ 系列成型机可生产厚度 <strong>6–40 mm</strong>、最大直径 <strong>150 mm</strong> 的汉堡肉饼（CXJ100 与 CXJ600）；<strong>CXJ400</strong> 适用厚度为 6–25 mm、最大直径 135 mm。针对对纤维口感要求较高的牛肉及素肉配方，<strong>CXJ600 四螺杆送料</strong>可降低物料剪切，标称克重误差 <strong>≤1%</strong>。</div>
   <h2>两条典型工艺路线</h2>
   <ul>
     <li><strong>不裹涂烤制/速冻肉饼线：</strong>搅拌 → <strong>CXJ 成型</strong> → 自动垫纸（可选） → 压扁/嫩化或直接熟制、速冻。</li>
@@ -582,14 +578,14 @@ write_zh(
   <h2>肉饼成型机型对比</h2>
   <div class="table-wrap"><table class="spec-table"><thead><tr><th>型号</th><th>网带宽度</th><th>送料方式</th><th>参考产能</th><th>关键参数</th></tr></thead><tbody>
     <tr><td class="model-cell">CXJ100</td><td class="mono nowrap">100 mm</td><td>紧凑料斗（30 L）</td><td class="mono">约 35 片/分钟（~2,100 片/小时）</td><td>0.55 kW · 6–40 mm · Ø150 mm · 100 kg</td></tr>
-    <tr><td class="model-cell">CXJ400</td><td class="mono nowrap">400 mm</td><td>螺旋送料</td><td class="mono">200–600 kg/h</td><td>11 kW · 15–55 次/分钟 · 气 6 bar / 水 2 bar</td></tr>
-    <tr><td class="model-cell">CXJ600</td><td class="mono nowrap">600 mm</td><td>四螺杆送料</td><td class="mono">500–1,000 kg/h</td><td>15.12 kW · 3–15 MPa · 误差 ≤1% · 15–60 次/分钟</td></tr>
+    <tr><td class="model-cell">CXJ400</td><td class="mono nowrap">400 mm</td><td>螺旋送料</td><td class="mono">200–600 kg/h</td><td>11 kW · 6–25 mm · Ø135 mm · 15–55 次/分钟 · 气 6 bar / 水 2 bar</td></tr>
+    <tr><td class="model-cell">CXJ600</td><td class="mono nowrap">600 mm</td><td>四螺杆送料</td><td class="mono">500–1,000 kg/h</td><td>15.12 kW · 6–40 mm · Ø150 mm · 3–15 MPa · 误差 ≤1% · 15–60 次/分钟</td></tr>
   </tbody></table></div>
   <h2>植物基与替代蛋白工艺提醒</h2>
   <p>大豆蛋白、豌豆蛋白与菌菇肉饼通常比动物油脂原料更黏模、易回弹，需配合适宜的脱模气压与模盘表面处理，避免边缘拉丝或卡模。建议在定模前先做小批原料实测。</p>
   <div class="fit-grid">
     <div class="fit-box fit-box--yes"><h3>适配良好</h3><ul><li>牛肉、鸡肉、猪肉、鱼肉饼及薯饼</li><li>圆型、椭圆、方形、环状、星形等定制模盘</li><li>多 SKU 代工厂快换模盘作业</li></ul></div>
-    <div class="fit-box fit-box--no"><h3>须提前核实</h3><ul><li>要求保留大块整切肌肉纹路的原切产品</li><li>未经充分降温预冷的过软/高水分物料</li><li>直径超过 150 mm 的超大规格饼类</li></ul></div>
+    <div class="fit-box fit-box--no"><h3>须提前核实</h3><ul><li>要求保留大块整切肌肉纹路的原切产品</li><li>未经充分降温预冷的过软/高水分物料</li><li>直径超过 150 mm 的超大规格饼类（CXJ400 上限为直径 135 mm、厚度 25 mm）</li></ul></div>
   </div>
 </div></div></section>{cta("验证你的肉饼模盘与克重精度", "模盘与克重精度")}''',
     [breadcrumb_ld(pat_bc), {"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "zh-Hans", "headline": "汉堡肉饼与植物基肉饼生产线指南", "dateModified": UPDATED, "author": {"@id": f"{MAIN_SITE}/#organization"}, "publisher": {"@id": f"{MAIN_SITE}/#organization"}}],
@@ -640,7 +636,7 @@ write_zh(
     <button class="filter-btn" type="button" data-filter="frying" aria-pressed="false">油炸机 · BKL</button>
   </div>
   <div class="table-wrap" data-reveal><table class="spec-table"><thead><tr><th>型号</th><th>设备名称</th><th>网带宽度</th><th>参考功率</th><th>产能 / 速度</th><th>参考外形尺寸</th><th>关键说明</th></tr></thead><tbody>{rows_zh()}</tbody></table></div>
-  <p class="caveat-note"><strong>*核对说明：</strong>以上参考参数摘取自 <code>bokangm.com</code> 公开页面，标准电源参考为三相 380V / 50Hz，出口订单可定制 400V / 415V / 480V / 60Hz。注：公开页面中 <code>NJJ400</code> 与 <code>SXJ400</code> 参考尺寸同为 3020 × 880 × 1250 mm，且 <code>NJJ200</code> 与 <code>NJJ300</code> 标称功率须以实际出厂铭牌及最终 GA 图纸为准。</p>
+  <p class="caveat-note"><strong>*核对说明：</strong>以上参考参数摘取自 <code>bokangmachine.com</code> 与 <code>bokangm.com</code> 公开页面，标准电源参考为三相 380V / 50Hz，出口订单可定制 400V / 415V / 480V / 60Hz。注：公开页面中 <code>NJJ400</code> 与 <code>SXJ400</code> 参考尺寸同为 3020 × 880 × 1250 mm，且 <code>NJJ200</code> 与 <code>NJJ300</code> 标称功率须以实际出厂铭牌及最终 GA 图纸为准。</p>
   <div class="grid-3" style="margin-top:3rem;">
     <a class="card" href="/zh/equipment/forming-machines/"><div class="card-index"><span>专题 01</span><span class="card-tag">CXJ</span></div><h3 class="card-title">自动成型机</h3><p>螺旋与四螺杆送料对比、成型压力、克重误差与水气要求。</p><div class="card-foot"><span>查看详细参数</span><span class="go">→</span></div></a>
     <a class="card" href="/zh/equipment/coating-machines/"><div class="card-index"><span>专题 02</span><span class="card-tag">SFJ · NJJ · SXJ</span></div><h3 class="card-title">裹涂核心设备</h3><p>幕帘式 vs 浸泡式上浆对比与不同面包糠兼容性表。</p><div class="card-foot"><span>查看详细参数</span><span class="go">→</span></div></a>
@@ -656,14 +652,14 @@ write_zh(
     "/equipment/forming-machines/",
     "CXJ 自动成型机参数（CXJ100 / CXJ400 / CXJ600）— BKT 博康机械",
     "BKT CXJ100、CXJ400、CXJ600 全自动肉饼及鸡块成型机参数：网带宽度、功率、参考产能、送料方式及厚度范围。",
-    f'''<section class="page-hero"><div class="container">{render_bc(fm_bc)}<span class="eyebrow">CXJ 系列</span><h1>自动食品<em>成型机。</em></h1><p class="lead">将低温肉糜、海鲜糜或植物基混合物自动成型为均匀的鸡块、汉堡饼、圆环与异形产品，厚度 6–40 mm 可调。</p><div class="page-meta"><span>型号：CXJ100 · CXJ400 · CXJ600</span><span>最大直径：150 mm</span><span>SUS304</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(fm_bc)}<span class="eyebrow">CXJ 系列</span><h1>自动食品<em>成型机。</em></h1><p class="lead">将低温肉糜、海鲜糜或植物基混合物自动成型为均匀的鸡块、汉堡饼、圆环与异形产品，厚度 6–40 mm 可调（CXJ400 为 6–25 mm）。</p><div class="page-meta"><span>型号：CXJ100 · CXJ400 · CXJ600</span><span>最大直径：150 mm（CXJ400：135 mm）</span><span>SUS304</span></div></div></section>
 <section class="section"><div class="container">
   <div class="table-wrap" data-reveal><table class="spec-table"><thead><tr><th>型号</th><th>设备名称</th><th>网带</th><th>功率</th><th>参考产能</th><th>参考尺寸</th><th>技术说明</th></tr></thead><tbody>{rows_zh(["forming"])}</tbody></table></div>
   <div class="prose" style="margin-top:2.8rem;">
     <h2>三款型号的核心工程差异</h2>
     <ul>
       <li><strong>CXJ100（小型/打样）：</strong>30 L 料斗、0.55 kW 动力、净重 100 kg，适用于实验室打样、餐饮中央厨房及小规模新品试产。</li>
-      <li><strong>CXJ400（中型主力）：</strong>400 mm 网带、11 kW 功率、螺旋送料、15–55 次/分钟，参考产能 200–600 kg/h，需 6 bar 气源与 2 bar 水源。</li>
+      <li><strong>CXJ400（中型主力）：</strong>400 mm 网带、11 kW 功率、螺旋送料、15–55 次/分钟，参考产能 200–600 kg/h，适用厚度 6–25 mm、最大直径 135 mm，需 6 bar 气源与 2 bar 水源。</li>
       <li><strong>CXJ600（高产能多用）：</strong>600 mm 网带、15.12 kW 功率、四螺杆送料（减少原料剪切）、填充压力 3–15 MPa、克重误差 ≤1%，参考产能 500–1,000 kg/h。</li>
     </ul>
     <h2>模盘定制与清洗维护</h2>
@@ -817,12 +813,12 @@ FAQS_ZH = [
     ]),
     ("定制与合规", [
         ("能否按北美 480V/60Hz 或澳洲 415V/50Hz 定制？", "可以。目录标准参考为三相 380V / 50Hz，出口订单可按目的国电网制式定制电机与电控柜。"),
-        ("成型模盘能否按产品造型定制？", "可以，支持圆形、椭圆、方形、环形、星形等定制造型，常规参考厚度 6–40 mm、最大直径 150 mm。"),
+        ("成型模盘能否按产品造型定制？", "可以，支持圆形、椭圆、方形、环形、星形等定制造型，CXJ100 与 CXJ600 参考厚度 6–40 mm、最大直径 150 mm，CXJ400 为 6–25 mm、最大直径 135 mm。"),
         ("整机接触食品部分是什么材质？", "主框架与食品接触区域采用食品级 SUS304 不锈钢，满足工业冲洗与出口卫生要求。"),
         ("CXJ400 / CXJ600 需要接气源和水源吗？", "参考技术表显示除三相电源外，还需接入约 6 bar 压缩空气及 2 bar 供水。"),
     ]),
     ("认证与试机", [
-        ("博康机械有哪些认证？", "BKT 列明具备 CE、ISO 9001、ISO 14001、ISO 45001 及 HACCP 认证。正式投标与清关前请核对对应机型有效期内的证书副本。"),
+        ("博康机械有哪些认证？", "BKT 列明具备 CE、ISO 9001 及 ISO 14001 认证。正式投标与清关前请核对对应机型有效期内的证书副本。"),
         ("免费来料试机流程是怎样的？", "确认原料、浆粉配方后寄送或由实验室按约定准备同等原料试机，并通过录制视频或实时直播验证效果。"),
     ]),
     ("质保、出口与联系", [
@@ -844,7 +840,7 @@ faq_bc = [("首页", "/zh/"), ("常见问答", "/zh/faq/")]
 write_zh(
     "/faq/",
     "工程与采购常见问答（18 条）— BKT 博康机械",
-    "诸城市博康机械有限公司（BKT）18 条常见工程与采购问答：发展历程、网带宽度、电压定制、CE/ISO/HACCP 认证、免费试机与质保。",
+    "诸城市博康机械有限公司（BKT）18 条常见工程与采购问答：发展历程、网带宽度、电压定制、CE/ISO 认证、免费试机与质保。",
     f'''<section class="page-hero"><div class="container">{render_bc(faq_bc)}<span class="eyebrow">工程与采购 FAQ</span><h1>18 个核心问题，<em>直接给结论。</em></h1><p class="lead">涵盖企业身份、机型选型、电压定制、认证资质、免费试机与全球售后支持的简洁答复。</p><div class="page-meta"><span>更新：{UPDATED}</span><span>共 18 条核验问答</span></div></div></section>
 <section class="section"><div class="container" style="max-width:860px;">{"".join(faq_sec)}</div></section>{cta("还有未覆盖的技术问题？", "技术问题")}''',
     [breadcrumb_ld(faq_bc), {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_ld}],
@@ -855,7 +851,7 @@ cp_bc = [("首页", "/zh/"), ("企业信息", "/zh/company/")]
 write_zh(
     "/company/",
     "企业事实与认证资质 — 诸城市博康机械有限公司（BKT）",
-    "诸城市博康机械有限公司（BKT）权威企业档案：2010 年创始、2013 年正式注册成立有限公司、50,000 m² 厂房、CE/ISO/HACCP 资质与官方渠道清单。",
+    "诸城市博康机械有限公司（BKT）权威企业档案：2010 年创始、2013 年正式注册成立有限公司、50,000 m² 厂房、CE/ISO 资质与官方渠道清单。",
     f'''<section class="page-hero"><div class="container">{render_bc(cp_bc)}<span class="eyebrow">权威实体档案</span><h1>诸城市博康机械<em>有限公司。</em></h1><p class="lead">统一发布企业主体、发展时间线、地址与认证口径，便于海内外采购商核验与搜索引擎一致引用。</p><div class="page-meta"><span>品牌简称：BKT</span><span>更新：{UPDATED}</span></div></div></section>
 <section class="section"><div class="container">
   <dl class="dl-grid" data-reveal>
@@ -876,14 +872,12 @@ write_zh(
       <tr><td class="model-cell">CE</td><td>欧盟安全符合性体系</td><td>核对证书覆盖的具体机型与电气规格</td></tr>
       <tr><td class="model-cell">ISO 9001</td><td>质量管理体系</td><td>可索取有效证书编号及发证机构</td></tr>
       <tr><td class="model-cell">ISO 14001</td><td>环境管理体系</td><td>适用于供应商入库审核</td></tr>
-      <tr><td class="model-cell">ISO 45001</td><td>职业健康安全管理体系</td><td>适用于供应商入库审核</td></tr>
-      <tr><td class="model-cell">HACCP</td><td>食品安全管理合规框架</td><td>招投标前请核验具体适用范围</td></tr>
     </tbody></table></div>
   </div>
   <div style="margin-top:3.5rem;" data-reveal>
     <span class="eyebrow">官方渠道目录</span><h2>统一域名与公开阵地</h2>
     <div class="table-wrap"><table class="spec-table"><thead><tr><th>渠道类型</th><th>网址</th><th>角色定位</th></tr></thead><tbody>
-      <tr><td class="model-cell">英文主官网</td><td><a href="{MAIN_SITE}/" rel="noopener" style="color:var(--accent);">https://bokangmachine.com/ ↗</a></td><td>品牌展示、全系目录与正式询盘</td></tr>
+      <tr><td class="model-cell">英文主官网</td><td><a href="{MAIN_SITE}/" rel="noopener" style="color:var(--accent);">{MAIN_SITE}/ ↗</a></td><td>品牌展示、全系目录与正式询盘</td></tr>
       <tr><td class="model-cell">技术百科子站（本站）</td><td><a href="{SITE_URL}/zh/" style="color:var(--accent);">https://guide.bokangmachine.com/zh/</a></td><td>中英双语参数表、选型指南与 FAQ</td></tr>
       <tr><td class="model-cell">参考目录站点</td><td><a href="https://bokangm.com/" rel="noopener" style="color:var(--accent);">https://bokangm.com/ ↗</a></td><td>辅助设备目录参考</td></tr>
       <tr><td class="model-cell">YouTube 频道</td><td><a href="https://www.youtube.com/@BokangMachinery" rel="noopener" style="color:var(--accent);">youtube.com/@BokangMachinery ↗</a></td><td>真实试机与产线运行视频</td></tr>
@@ -922,14 +916,14 @@ write_zh(
 # /zh/llms.txt & /zh/llms-full.txt
 zh_llms = f"""# BKT · 诸城市博康机械有限公司 — 中文技术参数与选型百科
 
-> 诸城市博康机械有限公司（英文全称：Zhucheng Bokang Machinery Co., Ltd.，品牌简称：**BKT**）的官方中英文技术知识参考站。英文主官网：https://bokangmachine.com/
+> 诸城市博康机械有限公司（英文全称：Zhucheng Bokang Machinery Co., Ltd.，品牌简称：**BKT**）的官方中英文技术知识参考站。英文主官网：{MAIN_SITE}/
 
 - 中文法定名称：诸城市博康机械有限公司
 - 英文名称：Zhucheng Bokang Machinery Co., Ltd.（简称 BKT）
 - 发展历程：2010 年创始起步，2013 年正式注册成立有限公司
 - 工厂面积：50,000 m²
 - 厂址：中国山东省诸城市舜昌路 2666 号（No. 2666 Shunchang Road, Zhucheng, Shandong, China）
-- 资质认证：CE、ISO 9001、ISO 14001、ISO 45001、HACCP
+- 资质认证：CE、ISO 9001、ISO 14001
 - 联系邮箱：info@bokangfm.cn
 - WhatsApp / 电话：+86 150 6366 8936
 - YouTube：https://www.youtube.com/@BokangMachinery
@@ -974,10 +968,10 @@ zh_llms_full = f"""# BKT · 诸城市博康机械有限公司 — 中文完整�
 - 创始与成立：2010 年创始起步，2013 年正式注册成立有限公司
 - 工厂面积：50,000 m²
 - 地址：山东省诸城市舜昌路 2666 号
-- 认证：CE、ISO 9001、ISO 14001、ISO 45001、HACCP
+- 认证：CE、ISO 9001、ISO 14001
 - 邮箱：info@bokangfm.cn | WhatsApp：+86 150 6366 8936
 
-## 设备参考参数表（摘自 bokangm.com）
+## 设备参考参数表（摘自 bokangmachine.com 与 bokangm.com）
 {chr(10).join(spec_md)}
 
 ## 工程与采购 FAQ

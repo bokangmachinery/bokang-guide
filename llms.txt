@@ -2,13 +2,13 @@
 
 > Official technical knowledge and specification reference hub (`guide.bokangmachine.com`) for **Zhucheng Bokang Machinery Co., Ltd.** (brand: **BKT** / **Bokang Machinery**), an industrial food processing machinery manufacturer in Zhucheng, Shandong, China, specializing in forming, predusting, battering, breading and continuous frying lines.
 
-- Primary Official Website: https://bokangmachine.com/
+- Primary Official Website: https://www.bokangmachine.com/
 - Technical Guide Hub: https://guide.bokangmachine.com/
 - Original Founding Year: 2010
 - Incorporated (Co., Ltd.): 2013
 - Factory Area: 50,000 m²
 - Address: No. 2666 Shunchang Road, Zhucheng, Shandong, China
-- Certifications: CE, ISO 9001, ISO 14001, ISO 45001, HACCP
+- Certifications: CE, ISO 9001, ISO 14001
 - Email: info@bokangfm.cn
 - WhatsApp / Phone: +86 150 6366 8936
 - YouTube: https://www.youtube.com/@BokangMachinery
@@ -16,7 +16,7 @@
 
 ## Core Documentation
 - [Equipment Specification Matrix](https://guide.bokangmachine.com/equipment/): Filterable catalog covering CXJ100/400/600, SFJ200–600, NJJ200–600, SXJ300–600-I and BKL Series continuous fryers.
-- [CXJ Forming Machines](https://guide.bokangmachine.com/equipment/forming-machines/): Patty & nugget forming specifications (100–600 mm belts, 6–40 mm thickness, max Ø150 mm, ≤1% weight error on CXJ600).
+- [CXJ Forming Machines](https://guide.bokangmachine.com/equipment/forming-machines/): Patty & nugget forming specifications (100–600 mm belts, 6–40 mm thickness and max Ø150 mm, or 6–25 mm and Ø135 mm on CXJ400; ≤1% weight error on CXJ600).
 - [SFJ / NJJ / SXJ Coating Machines](https://guide.bokangmachine.com/equipment/coating-machines/): Predusters, dipping/curtain battering comparison and crumb compatibility tables.
 - [BKL Continuous Fryers](https://guide.bokangmachine.com/equipment/frying-cooking/): Oil-water separation, automatic slag scraping, 15 s–15 min dwell control and heating options.
 

@@ -11,6 +11,42 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def check_seo(rel, txt, errors, titles, descs, canonicals):
+    """Title, description, canonical, hreflang and JSON-LD rules for indexable pages."""
+    tm = re.search(r"<title>(.*?)</title>", txt, re.S)
+    dm = re.search(r'<meta name="description" content="(.*?)"', txt, re.S)
+    cm = re.search(r'<link rel="canonical" href="(.*?)"', txt, re.S)
+    if not (tm and dm and cm):
+        errors.append(f"{rel}: missing title, description, or canonical")
+        return
+
+    t, d, c = tm.group(1), dm.group(1), cm.group(1)
+    if len(t) > 65:
+        errors.append(f"{rel}: title too long ({len(t)} > 65): {t}")
+    if not (25 <= len(d) <= 158):
+        errors.append(f"{rel}: meta description length out of range ({len(d)} not in 25..158)")
+    if t in titles:
+        errors.append(f"{rel}: duplicate title with {titles[t]}")
+    titles[t] = rel
+    if d in descs:
+        errors.append(f"{rel}: duplicate description with {descs[d]}")
+    descs[d] = rel
+    canonicals.add(c)
+
+    for hl in ("en", "zh-Hans", "x-default"):
+        if f'hreflang="{hl}"' not in txt:
+            errors.append(f"{rel}: missing hreflang={hl}")
+
+    ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S)
+    if not ld_blocks:
+        errors.append(f"{rel}: missing JSON-LD")
+    for i, block in enumerate(ld_blocks):
+        try:
+            json.loads(block)
+        except Exception as exc:
+            errors.append(f"{rel}: invalid JSON-LD #{i}: {exc}")
+
+
 def main() -> int:
     htmls = sorted(p for p in ROOT.rglob("*.html") if "scripts" not in p.parts)
     sm_path = ROOT / "sitemap.xml"
@@ -19,14 +55,22 @@ def main() -> int:
     sm_urls = {loc.text.strip() for loc in sm.findall(".//sm:loc", ns)}
 
     errors = []
+    error_page = ROOT / "404.html"  # noindex, so exempt from canonical/hreflang/JSON-LD/sitemap rules
     titles, descs, canonicals = {}, {}, set()
 
-    for required in (".nojekyll", "CNAME", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "zh/llms.txt", "zh/llms-full.txt"):
+    for required in (".nojekyll", "404.html", "CNAME", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "zh/llms.txt", "zh/llms-full.txt"):
         if not (ROOT / required).exists():
             errors.append(f"Missing required file: {required}")
 
     if (ROOT / "CNAME").exists() and (ROOT / "CNAME").read_text(encoding="utf-8").strip() != "guide.bokangmachine.com":
         errors.append("CNAME does not match guide.bokangmachine.com")
+
+    for f in htmls + sorted(ROOT.rglob("llms*.txt")):
+        content = f.read_text(encoding="utf-8")
+        if "45001" in content or "HACCP" in content:
+            errors.append(f"{f.relative_to(ROOT)}: mentions a certification outside the confirmed list (see AGENTS.md)")
+        if "https://bokangmachine.com" in content:
+            errors.append(f"{f.relative_to(ROOT)}: use the canonical host https://www.bokangmachine.com (bare domain redirects)")
 
     for f in htmls:
         txt = f.read_text(encoding="utf-8")
@@ -34,38 +78,11 @@ def main() -> int:
         if "machienry" in txt.lower():
             errors.append(f"{rel}: typo 'machienry'")
 
-        tm = re.search(r"<title>(.*?)</title>", txt, re.S)
-        dm = re.search(r'<meta name="description" content="(.*?)"', txt, re.S)
-        cm = re.search(r'<link rel="canonical" href="(.*?)"', txt, re.S)
-        if not (tm and dm and cm):
-            errors.append(f"{rel}: missing title, description, or canonical")
-            continue
-
-        t, d, c = tm.group(1), dm.group(1), cm.group(1)
-        if len(t) > 65:
-            errors.append(f"{rel}: title too long ({len(t)} > 65): {t}")
-        if not (25 <= len(d) <= 158):
-            errors.append(f"{rel}: meta description length out of range ({len(d)} not in 25..158)")
-        if t in titles:
-            errors.append(f"{rel}: duplicate title with {titles[t]}")
-        titles[t] = rel
-        if d in descs:
-            errors.append(f"{rel}: duplicate description with {descs[d]}")
-        descs[d] = rel
-        canonicals.add(c)
-
-        for hl in ("en", "zh-Hans", "x-default"):
-            if f'hreflang="{hl}"' not in txt:
-                errors.append(f"{rel}: missing hreflang={hl}")
-
-        ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S)
-        if not ld_blocks:
-            errors.append(f"{rel}: missing JSON-LD")
-        for i, block in enumerate(ld_blocks):
-            try:
-                json.loads(block)
-            except Exception as exc:
-                errors.append(f"{rel}: invalid JSON-LD #{i}: {exc}")
+        if f == error_page:
+            if 'content="noindex"' not in txt or 'rel="canonical"' in txt:
+                errors.append(f"{rel}: error page must be noindex without a canonical")
+        else:
+            check_seo(rel, txt, errors, titles, descs, canonicals)
 
         for attr, val in re.findall(r'(href|src)="([^"]+)"', txt):
             if val.startswith(("http://", "https://", "mailto:", "tel:")):
@@ -86,7 +103,7 @@ def main() -> int:
     if canonicals != sm_urls:
         errors.append(f"sitemap.xml mismatch vs canonicals: {canonicals ^ sm_urls}")
 
-    print(f"HTML pages: {len(htmls)} | Sitemap URLs: {len(sm_urls)} | Errors: {len(errors)}")
+    print(f"HTML pages: {len(canonicals)} + 404 | Sitemap URLs: {len(sm_urls)} | Errors: {len(errors)}")
     for err in errors:
         print(f" - {err}")
     return 1 if errors else 0
