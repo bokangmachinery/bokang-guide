@@ -360,7 +360,7 @@ write_zh(
       <p>全系列单机围绕 200、300、400、600 mm 标准网带架构设计，方便食品工厂从中试打样平滑扩展至连续工业化量产。</p>
     </div>
     <div class="grid-4">
-      <a class="card" href="/zh/equipment/forming-machines/" data-reveal><div class="card-index"><span>01 / 成型</span><span class="card-tag">CXJ</span></div><h3 class="card-title">自动成型机</h3><p>用于鸡块、汉堡肉饼、薯饼与海鲜造型，支持模盘定制，CXJ600 参考克重误差 ≤[[CXJ600.克重误差上限]]。</p><div class="card-foot"><span>100–600 mm</span><span class="go">→</span></div></a>
+      <a class="card" href="/zh/equipment/forming-machines/" data-reveal><div class="card-index"><span>01 / 成型</span><span class="card-tag">CXJ</span></div><h3 class="card-title">自动成型机</h3><p>用于鸡块、汉堡肉饼、薯饼与海鲜造型，支持模具定制，CXJ600 参考克重误差 ≤[[CXJ600.克重误差上限]]。</p><div class="card-foot"><span>100–600 mm</span><span class="go">→</span></div></a>
       <a class="card" href="/zh/equipment/coating-machines/#preduster" data-reveal data-delay="70"><div class="card-index"><span>02 / 预粉</span><span class="card-tag">SFJ</span></div><h3 class="card-title">预粉机</h3><p>双面均匀裹覆底粉并吹除多余粉尘，有效锁住表层水分、提升后续上浆附着牢度。</p><div class="card-foot"><span>200–600 mm</span><span class="go">→</span></div></a>
       <a class="card" href="/zh/equipment/coating-machines/#batter" data-reveal data-delay="140"><div class="card-index"><span>03 / 裹涂</span><span class="card-tag">NJJ · SXJ</span></div><h3 class="card-title">上浆与裹粉上糠</h3><p>浸泡/幕帘式湿浆设备联动隧道式上糠机，兼顾细粉、自由流碎屑与日式针状面包糠循环。</p><div class="card-foot"><span>200–600 mm</span><span class="go">→</span></div></a>
       <a class="card" href="/zh/equipment/frying-cooking/" data-reveal data-delay="210"><div class="card-index"><span>04 / 熟制</span><span class="card-tag">BKL</span></div><h3 class="card-title">连续油炸机</h3><p>采用油水分离除渣与自动刮渣结构，变频控时 [[BKL.最短停留秒数]] 秒–[[BKL.最长停留分钟]] 分钟，支持电/燃气/蒸汽加热。</p><div class="card-foot"><span>按项目定制</span><span class="go">→</span></div></a>
@@ -431,7 +431,7 @@ write_zh(
 <section class="section"><div class="container">
   <div class="grid-3">
     <a class="card" href="/zh/lines/chicken-nugget-line/" data-reveal><div class="card-index"><span>产线 01</span><span class="card-tag">禽肉与速冻</span></div><h2 class="card-title">鸡块成套生产线</h2><p>CXJ 成型联动 SFJ 预粉、NJJ 上浆、SXJ 裹粉上糠与 BKL 连续油炸，适用于商超及餐饮冷冻鸡块。</p><div class="card-foot"><span>[[CXJ400.产能.下限]]–[[CXJ600.产能.上限]] kg/h 参考</span><span class="go">→</span></div></a>
-    <a class="card" href="/zh/lines/burger-patty-line/" data-reveal data-delay="80"><div class="card-index"><span>产线 02</span><span class="card-tag">牛肉与植物基</span></div><h2 class="card-title">汉堡/素肉饼生产线</h2><p>螺旋或四螺杆高压成型，CXJ600 参考克重误差 ≤[[CXJ600.克重误差上限]]，支持圆形、椭圆形与定制异形模盘。</p><div class="card-foot"><span>最大可达 Ø[[CXJ100=CXJ600.最大直径]] · [[CXJ100=CXJ600.厚度]]</span><span class="go">→</span></div></a>
+    <a class="card" href="/zh/lines/burger-patty-line/" data-reveal data-delay="80"><div class="card-index"><span>产线 02</span><span class="card-tag">牛肉与植物基</span></div><h2 class="card-title">汉堡/素肉饼生产线</h2><p>螺旋或四螺杆高压成型，CXJ600 参考克重误差 ≤[[CXJ600.克重误差上限]]，支持圆形、椭圆形与定制异形模具。</p><div class="card-foot"><span>最大可达 Ø[[CXJ100=CXJ600.最大直径]] · [[CXJ100=CXJ600.厚度]]</span><span class="go">→</span></div></a>
     <a class="card" href="/zh/lines/breaded-shrimp-seafood-line/" data-reveal data-delay="160"><div class="card-index"><span>产线 03</span><span class="card-tag">海鲜与天妇罗</span></div><h2 class="card-title">裹粉虾与海鲜线</h2><p>柔和过渡设计，适配蝴蝶虾、鱼排、鱿鱼圈、天妇罗厚浆及日式粗针面包糠防碎裹涂。</p><div class="card-foot"><span>低破碎输送</span><span class="go">→</span></div></a>
   </div>
   <div style="margin-top:3.5rem;" data-reveal>
@@ -458,10 +458,10 @@ write_zh(
 <section class="section"><div class="container"><div class="split-layout">
   <aside class="sticky-col"><div class="toc-box"><p class="toc-title">本页目录</p><ul class="toc-list"><li><a href="#sequence">五段式工艺顺序</a></li><li><a href="#tiers">400 mm 与 600 mm 对比</a></li><li><a href="#utilities">询价前水电气清单</a></li><li><a href="#boundaries">适用与不适用边界</a></li></ul></div></aside>
   <article class="prose">
-    <div class="answer-lead"><strong>直接结论：</strong>主流出口级冷冻鸡块产线多采用 <strong>400 mm 或 600 mm 网带宽度</strong>，以 CXJ400（参考 [[CXJ400.产能]]）或 CXJ600（参考 [[CXJ600.产能]]）成型机搭配同宽 SFJ/NJJ/SXJ 裹涂机与 BKL 连续油炸机，最终产能由单片克重、模盘孔数及油炸时间决定。</div>
+    <div class="answer-lead"><strong>直接结论：</strong>主流出口级冷冻鸡块产线多采用 <strong>400 mm 或 600 mm 网带宽度</strong>，以 CXJ400（参考 [[CXJ400.产能]]）或 CXJ600（参考 [[CXJ600.产能]]）成型机搭配同宽 SFJ/NJJ/SXJ 裹涂机与 BKL 连续油炸机，最终产能由单片克重、模具孔数及油炸时间决定。</div>
     <h2 id="sequence">五段式工艺顺序</h2>
     <ol>
-      <li><strong>自动成型（CXJ 系列）：</strong>低温鸡肉糜经螺旋（CXJ400）或四螺杆（CXJ600）送入定制模盘，CXJ400 厚度 [[CXJ400.厚度]]、CXJ600 厚度 [[CXJ600.厚度]] 可调。</li>
+      <li><strong>自动成型（CXJ 系列）：</strong>低温鸡肉糜经螺旋（CXJ400）或四螺杆（CXJ600）送入定制模具，CXJ400 厚度 [[CXJ400.厚度]]、CXJ600 厚度 [[CXJ600.厚度]] 可调。</li>
       <li><strong>底粉预粉（SFJ 系列）：</strong>吸附表层水分并形成打底粉层，防止进入湿浆后局部脱浆露肉。</li>
       <li><strong>液体上浆（NJJ 系列）：</strong>按配方采用浸泡或幕帘上浆，并配合气刀控制多余挂浆以稳定裹涂率。</li>
       <li><strong>裹粉上糠（SXJ 系列）：</strong>均匀涂覆细粉、自由流碎屑或干型 Panko，并自动回收余糠降低损耗。</li>
@@ -513,12 +513,12 @@ write_zh(
     <tr><td class="model-cell">CXJ600</td><td class="mono nowrap">600 mm</td><td>四螺杆送料</td><td class="mono">[[CXJ600.产能]]</td><td>[[CXJ600.功率]] · [[CXJ600.厚度]] · Ø[[CXJ600.最大直径]] · [[CXJ600.填充压力]] · 误差 ≤[[CXJ600.克重误差上限]] · [[CXJ600.冲次]] 次/分钟</td></tr>
   </tbody></table></div>
   <h2>植物基与替代蛋白工艺提醒</h2>
-  <p>大豆蛋白、豌豆蛋白与菌菇肉饼通常比动物油脂原料更黏模、易回弹，需配合适宜的脱模气压与模盘表面处理，避免边缘拉丝或卡模。建议在定模前先做小批原料实测。</p>
+  <p>大豆蛋白、豌豆蛋白与菌菇肉饼通常比动物油脂原料更黏模、易回弹，需配合适宜的脱模气压与模具表面处理，避免边缘拉丝或卡模。建议在定模前先做小批原料实测。</p>
   <div class="fit-grid">
-    <div class="fit-box fit-box--yes"><h3>适配良好</h3><ul><li>牛肉、鸡肉、猪肉、鱼肉饼及薯饼</li><li>圆型、椭圆、方形、环状、星形等定制模盘</li><li>多 SKU 代工厂快换模盘作业</li></ul></div>
+    <div class="fit-box fit-box--yes"><h3>适配良好</h3><ul><li>牛肉、鸡肉、猪肉、鱼肉饼及薯饼</li><li>圆型、椭圆、方形、环状、星形等定制模具</li><li>多 SKU 代工厂快换模具作业</li></ul></div>
     <div class="fit-box fit-box--no"><h3>须提前核实</h3><ul><li>要求保留大块整切肌肉纹路的原切产品</li><li>未经充分降温预冷的过软/高水分物料</li><li>直径超过 [[CXJ100=CXJ600.最大直径]] 的超大规格饼类（CXJ400 上限为直径 [[CXJ400.最大直径]]、厚度 [[CXJ400.厚度.上限]] mm）</li></ul></div>
   </div>
-</div></div></section>{cta("验证你的肉饼模盘与克重精度", "模盘与克重精度")}''',
+</div></div></section>{cta("验证你的肉饼模具与克重精度", "模具与克重精度")}''',
     [breadcrumb_ld(pat_bc), {"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "zh-Hans", "headline": "汉堡肉饼与植物基肉饼生产线指南", "author": {"@id": f"{MAIN_SITE}/#organization"}, "publisher": {"@id": f"{MAIN_SITE}/#organization"}}],
 )
 
@@ -593,10 +593,10 @@ write_zh(
       <li><strong>CXJ400（中型主力）：</strong>400 mm 网带、[[CXJ400.功率]] 功率、螺旋送料、[[CXJ400.冲次]] 次/分钟，参考产能 [[CXJ400.产能]]，适用厚度 [[CXJ400.厚度]]、最大直径 [[CXJ400.最大直径]]，填充压力 [[CXJ400.填充压力]]、克重误差 ≤[[CXJ400.克重误差上限]]，需 [[CXJ400.气源]] 气源与 [[CXJ400.水压]] 水源。</li>
       <li><strong>CXJ600（高产能多用）：</strong>600 mm 网带、[[CXJ600.功率]] 功率、四螺杆送料（减少原料剪切）、填充压力 [[CXJ600.填充压力]]、克重误差 ≤[[CXJ600.克重误差上限]]，参考产能 [[CXJ600.产能]]。</li>
     </ul>
-    <h2>模盘定制与清洗维护</h2>
-    <p>可根据需求加工圆形、椭圆、方形、鸡块、星形或环形模盘；换产清洗时应确保料斗、压料及模盘组件便于快拆，防止不同蛋白与过敏原残留交叉。</p>
+    <h2>模具定制与清洗维护</h2>
+    <p>可根据需求加工圆形、椭圆、方形、鸡块、星形或环形模具；换产清洗时应确保料斗、压料及模具组件便于快拆，防止不同蛋白与过敏原残留交叉。</p>
   </div>
-</div></section>{cta("提交形状图纸评估定制模盘", "定制模盘")}''',
+</div></section>{cta("提交形状图纸评估定制模具", "定制模具")}''',
     [breadcrumb_ld(fm_bc), {"@context": "https://schema.org", "@type": "Product", "name": "BKT CXJ 系列自动食品成型机", "brand": {"@type": "Brand", "name": "BKT"}, "manufacturer": {"@id": f"{MAIN_SITE}/#organization"}, "category": "工业食品成型机", "material": "SUS304 stainless steel", "description": "自动肉饼与鸡块成型机，网带宽度 100、400、600 mm（CXJ100、CXJ400、CXJ600）。", "additionalProperty": [{"@type": "PropertyValue", "name": "网带宽度", "value": "100 / 400 / 600 mm"}, {"@type": "PropertyValue", "name": "成型厚度", "value": "[[CXJ100=CXJ600.厚度]]（CXJ400：[[CXJ400.厚度]]）"}, {"@type": "PropertyValue", "name": "最大直径", "value": "[[CXJ100=CXJ600.最大直径]]（CXJ400：[[CXJ400.最大直径]]）"}, {"@type": "PropertyValue", "name": "克重误差（CXJ400 / CXJ600）", "value": "≤ [[CXJ400=CXJ600.克重误差上限]]"}]}],
 )
 
@@ -777,7 +777,7 @@ write_zh(
       <div class="step-card"><span class="step-num">步骤 01</span><h3>提交产品需求</h3><p>发来成品照片、单片克重、目标时产（kg/h）与电压制式。</p></div>
       <div class="step-card"><span class="step-num">步骤 02</span><h3>匹配实验样机</h3><p>工程团队在诸城实验室挑选最接近的 CXJ / SFJ / NJJ / SXJ / BKL 设备。</p></div>
       <div class="step-card"><span class="step-num">步骤 03</span><h3>实料视频验证</h3><p>寄送原料或确认替代配方，通过视频或实时直播查看裹涂与油炸效果。</p></div>
-      <div class="step-card"><span class="step-num">步骤 04</span><h3>锁定图纸排产</h3><p>确认裹涂率、网带宽度、定制模盘及总装占地尺寸后进入制造阶段。</p></div>
+      <div class="step-card"><span class="step-num">步骤 04</span><h3>锁定图纸排产</h3><p>确认裹涂率、网带宽度、定制模具及总装占地尺寸后进入制造阶段。</p></div>
     </div>
   </div>
 </div></section>''',

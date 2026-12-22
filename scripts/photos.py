@@ -29,15 +29,30 @@ class PhotoError(Exception):
 
 # ---------------------------------------------------------------- names for the AI: it sees “图片A”, never an address
 
+def title(tag):
+    """The file name GitHub puts into the tag, if someone gave the file a real name: “CXJ600出料端”, not “IMG_2041”."""
+    found = re.search(r'\balt="([^"]*)"|!\[([^\]]*)\]', tag)
+    words = (found[1] or found[2] or "").strip() if found else ""
+    plain = re.sub(r"\b[A-Z]{2,4}\d{3}(?!\d)", "", words)  # model names are the only figures a name may bring in
+    generic = re.match(r"(?i)(微信|qq|mm|wechat|屏幕|截屏|截图|screen|未命名|图片|照片|image|img|photo|pic)", words)
+    return "" if generic or re.search(r"\d", plain) or not re.search("[\u4e00-\u9fff]", plain) else words[:40]
+
+
 def mark(text, known):
-    """Replace every uploaded picture with ［图片A］; `known` collects the addresses in order."""
+    """Replace every uploaded picture with ［图片A］ or ［图片A：文件名］; `known` collects the addresses in order."""
     def name(match):
         address = match[1] or match[3]
         if address not in known:
             known.append(address)
-        return f"［图片{string.ascii_uppercase[min(known.index(address), 25)]}］"  # more than MOST are refused later, with an answer
+        words = title(match[0])
+        return f"［图片{string.ascii_uppercase[min(known.index(address), 25)]}{'：' + words if words else ''}］"  # more than MOST are refused later
 
     return UPLOADED.sub(name, text)
+
+
+def unmark(text):
+    """Without the marks, for texts that cannot hold a photo."""
+    return re.sub(r"［图片[A-Z][^］]*］", "", text)
 
 
 def attach(text, known):

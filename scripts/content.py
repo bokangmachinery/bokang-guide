@@ -364,6 +364,8 @@ def load_faq():
         if not (entry.get("Q") and entry.get("A")):
             report(FAQ_FILE, entry.line, f"{title} 还没有英文（Q 和 A），暂不上线，补齐后会自动上线", blocking=False)
             continue
+        if any("![" in entry[k] for keys in FAQ_KEYS.values() for k in keys):
+            report(FAQ_FILE, entry.line, f"{title} 里有照片，问答只能写文字。照片请放进文章")
         item = {lang: tuple(entry[k] for k in keys) for lang, keys in FAQ_KEYS.items()}
         item["_line"], item["_allowed"] = entry.line, entry.get("数字已核对", "")
         groups[-1][1].append(item)

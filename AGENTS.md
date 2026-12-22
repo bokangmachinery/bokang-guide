@@ -164,8 +164,8 @@ reply 发布 ──> job answer commits the draft to content/ ──> job publis
 - **The issue is the only storage.** The draft is read back from the `~~~~~~~~` block of the bot's newest preview, so what was approved is what goes online. `发布` given before the newest preview is refused.
 - **Who is answered:** only accounts with write access, checked for the author of the form and of every reply. Comments of others never reach the AI.
 - **What the AI may say:** figures and certifications must come from the form, the replies or a `[[...]]` reference. `form_draft.unsupported()` enforces it and blocks publishing; keep it when changing the prompt. Claims without figures are found by a second AI call (`form_draft.additions()`) and listed for the owner to confirm.
-- **Changing existing content** (form “修改现有内容”): a question is rewritten as a whole. For a guide the AI only names lines (`【替换 12】`, `【插入 20】`, `【删除 30-31】`), so the rest stays untouched, and the preview lists only the differences. The draft holds the whole new file and a hash of the version it was made from; if the file changed meanwhile, `发布` is refused.
-- **Photos** dropped into a form stay at `github.com/user-attachments/...` in the draft and reach the AI only as `［图片A］`. `发布` stores a copy of at most 1600 px and about 400 KB in `assets/photos/`, upright and without camera data. This needs ImageMagick, which `photos.tool()` installs on the workflow machine when a form brings photos. In a guide a photo is a line of its own: `![说明](/assets/photos/name.webp)`; width, height and the article's JSON-LD `image` follow from the file.
+- **Changing existing content** (form “修改现有内容”): for a question the AI only writes the lines that change (`问：`, `答：`, `Q:`, `A:`), the others are kept word for word. For a guide it only names lines (`【替换 12】`, `【插入 20】`, `【删除 30-31】`), so the rest stays untouched, and the preview lists only the differences. The draft holds the whole new file and a hash of the version it was made from; if the file changed meanwhile, `发布` is refused.
+- **Photos** dropped into a form stay at `github.com/user-attachments/...` in the draft and reach the AI only as `［图片A］`, with the file name if it is a real one (`［图片A：CXJ600出料端］`). Only guides can hold photos; for questions, machines and figures they are taken out before the AI sees the form, and the preview says so. `发布` stores a copy of at most 1600 px and about 400 KB in `assets/photos/`, upright and without camera data. This needs ImageMagick, which `photos.tool()` installs on the workflow machine when a form brings photos. In a guide a photo is a line of its own: `![说明](/assets/photos/name.webp)`; width, height and the article's JSON-LD `image` follow from the file.
 - **Changing a figure needs no AI** (form “改机型参数”); only names and descriptions are translated.
 - **Another AI service:** the owner changes `服务` in `content/AI设置.txt` and replaces the secret. Addresses and default models are in `ai_service.SERVICES`; when a service retires a model, update it there.
 - **Everything is public** (issues, comments, logs): never print the key or a service's raw error about it, and never insert issue text into a `run:` line.
@@ -180,6 +180,7 @@ Do not reopen these or “correct” them from other sources; the official websi
 - Export footprint is 30+ countries. Certifications are CE, ISO 9001 and ISO 14001 only.
 - `CXJ600` measures 3700 × 1400 × 2700 mm.
 - Going from `CXJ400` to `CXJ600` means replacing the 400 mm machines or adding a transfer conveyor. Every mold cavity discharges once per stroke, which is what the output formula in the comparison guide uses.
+- In Chinese a forming mold is `模具`, never `模盘` (form in issue 4, 2026-12-22).
 - The wording about the curtain on the `NJJ` machines stays as it is.
 - The home animation shows forming (plate former) → preduster with recirculated flour → batter → tunnel breading → continuous fryer; its proportions were corrected by the owner.
 - The Git author settings stay as they are.
@@ -190,7 +191,8 @@ Working and checked on the live site: content publishing, the first four forms u
 
 Not yet seen in real use:
 - `发布` in a form, from the reply to the live page. The test covers it with a simulated GitHub only. The owner cancelled the draft in issue 2, so watch the first real publication.
-- The form “修改现有内容” and photos in forms (added 2026-12-22): tested with a simulated GitHub and AI, with real ImageMagick on a Mac, not yet with DeepSeek or on a workflow machine.
+- The form “修改现有内容”: issue 4 was its first real use (2026-12-22, a question). The preview came after three minutes, but showed a photo in the question, an English line changed for no reason and an old sentence listed as new; all three were corrected the same day. A guide has not been changed this way yet.
+- Photos in guides through a form: the conversion works on a workflow machine (connection test, 2026-12-22); a guide with a photo has not been published yet.
 - The plugin in `bokang-content-helper/`: a DeepSeek Harness plugin, with a Chrome / Edge version in `chrome-extension/`. On 2026-12-22 the text both versions submit was read correctly by `forms.parse()` for the first four forms; it does not have “修改现有内容” yet; the interface and a real submission were not checked.
 - Rendering in Safari and Firefox.
 

@@ -467,6 +467,32 @@ def edited_question():
     has((case.site() / "faq/index.html").read_text(encoding="utf-8"), "Add 3 days for holidays.")
 
 
+def one_line_of_a_question():
+    """As in the first real use: a word in the Chinese question, and a picture that a question cannot hold."""
+    entry = next(item for _, items in content.FAQ for item in items if "[[" in "".join(item["zh"]) or len(item["zh"][1]) > 40)
+    label = next(label for _, label, item in forms.editable() if item is entry)
+    picture = f'<img width="3128" height="1822" alt="CXJ300模具尺寸" src="{PHOTO}" />'
+    old = form_edit.current({"target": label, "change": ""}).splitlines()
+    case = Case(["问：换了一个叫法？ ![照片](图片A)", "问：换了一个叫法？\n提醒：请确认叫法。", old[3] + " Only this line."]).submit("edit", target=label, change=f"中文换一个叫法。\n{picture}")
+    asked = case.asked[0]["messages"][-1]["content"]
+    lacks(asked, "图片A", PHOTO, "CXJ300")
+    has(case.asked[1]["messages"][-1]["content"], "问答只能写文字", "所有要改的行")
+    has(case.last, READY, "**中文**", "> 问：换了一个叫法？", "目前只有文章能放照片", "请确认叫法")
+    lacks(case.last, "**英文**", "![", PHOTO, "> 答：")
+    has(case.audits[-1]["messages"][-1]["content"], "改成：\n\n> 问：换了一个叫法？", "原来就有的中英文差别")
+    case.reply("英文回答也短一点")
+    has(case.last, "换了一个叫法", "**英文**", "Only this line.")
+    case.reply("发布")
+    new = case.file(content.FAQ_FILE).splitlines()
+    assert ["问：换了一个叫法？", old[1], old[2], old[3] + " Only this line."] == new[new.index("问：换了一个叫法？"):][:4]
+    case = Case([old[0], "没有什么要改的。", "\n".join(old)]).submit("edit", target=label, change="改一下")
+    has(case.last, "没有看到修改")
+    assert photos.mark(picture, []) == "［图片A：CXJ300模具尺寸］" and photos.mark(f"![IMG_2041]({PHOTO})![产量3000公斤]({SECOND_PHOTO})", []) == "［图片A］［图片B］"
+    case = Case()
+    case.edit(content.FAQ_FILE, lambda text: text.replace(old[1], f"{old[1]} ![x](/assets/photos/x.webp)"))
+    has(sh(sys.executable, "scripts/publish.py", "--check", cwd=case.checkout(), check=False).stdout, "问答只能写文字")
+
+
 def guide_lines(name="coating-pickup-rate-control"):
     """(label in the list, file name, numbers of a paragraph in both languages, the text)"""
     article = next(a for a in form_edit.articles.ARTICLES if a["slug"] == name)
@@ -537,7 +563,7 @@ def photos_in_a_new_guide():
     assert not case.asked
     many = "\n".join(f"![x]({PHOTO.replace('aaaaaaa1', f'{i:08x}')})" for i in range(30))
     has(Case([ARTICLE_ANSWER]).submit("article", **{**ARTICLE, "points": many}).last, "最多放 10 张", "30 张")
-    has(Case([FAQ_ANSWER]).submit("faq", **{**FAQ, "answer": f"{FAQ['answer']} ![x]({PHOTO})"}).last, READY, "只能放进文章")
+    has(Case([FAQ_ANSWER]).submit("faq", **{**FAQ, "answer": f"{FAQ['answer']} ![x]({PHOTO})"}).last, READY, "目前只有文章能放照片")
 
 
 def photo_mistakes_in_files():
@@ -677,7 +703,7 @@ def plugin_prompt_matches():
 SCENARIOS = [
     faq_publish, invented_facts_are_sent_back, invented_facts_block_publishing, added_claims_are_listed, languages_must_agree,
     repeated_question, figure_publish, figure_problems, machine_text, machine_publish, machine_problems, article_publish, article_problems,
-    edited_question, edited_guide, edit_problems, photos_in_a_new_guide, photo_mistakes_in_files, real_photo, inquiries_name_their_page,
+    edited_question, one_line_of_a_question, edited_guide, edit_problems, photos_in_a_new_guide, photo_mistakes_in_files, real_photo, inquiries_name_their_page,
     strangers_are_ignored, ai_problems, cancel_and_closed, approval_of_an_older_draft, edit_at_the_same_time, broken_files, fact_rules,
     plugin_prompt_matches,
 ]

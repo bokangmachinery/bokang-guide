@@ -1,7 +1,7 @@
 """The form “修改现有内容”: which question or guide is meant, how the AI writes the change, and how it is shown.
 
-A question is rewritten as a whole. In a guide the AI only names the lines to replace, insert or delete, so everything
-else stays exactly as it was. A draft of a guide holds the whole new file and the version it was made from: if someone
+The AI only writes what changes: the lines of a question it rewrites, or the lines of a guide to replace, insert or
+delete. Everything else stays exactly as it was. A draft of a guide holds the whole new file and the version it was made from: if someone
 edits the file before “发布”, the draft is refused instead of undoing that edit.
 """
 import difflib
@@ -21,11 +21,11 @@ FAQ_FORMAT = """表单要求修改网站上现有的一条问答。现在的内�
 
 {old}
 
-按“怎么改”修改，中文和英文都要改。没有要求改的句子照抄原文，包括 [[ ]] 引用；原文里已有的数字和事实可以保留。输出四行，每行写完一个字段，不要换行：
-问：
-答：
-Q: 
-A: """
+只输出要改的行，每行以“问：”“答：”“Q:”或“A:”开头，写出这一行改好后的全部内容，中间不要换行。没有输出的行会原样保留。
+
+- 只改“怎么改”要求的地方，同一行里的其他句子照抄，包括 [[ ]] 引用。不要顺手润色，不要换说法，原文不合上面的写法规则也不用管。
+- 意思变了，中文和英文都要改。只换一个中文叫法、改中文错字这类修改，英文不用动；只改英文时，中文也不用动。
+- 原文里已有的数字和事实可以保留。问答只能写文字，不能放照片。"""
 
 GUIDE_FORMAT = """表单要求修改网站上现有的一篇文章。下面是它现在的内容，每行前面的“数字｜”是行号，不是正文：
 
@@ -134,10 +134,11 @@ def compose(form, answer, base, read_fields):
     kind, entry = target(form)
     if kind == "article":
         return f"文件名：{entry['slug']}\n{VERSION}{version(current(form))}\n\n{change_lines(base, answer)}"
-    fields = read_fields(answer, ("问", "答", "Q", "A"))
-    missing = [name for name in ("问", "答", "Q", "A") if not fields.get(name)]
-    if missing:
-        raise DraftError([f"缺少这几行：{'、'.join(missing)}"])
+    names = ("问", "答", "Q", "A")
+    old, new = read_fields(base, names), {name: text for name, text in read_fields(answer, names).items() if text}
+    fields = {**old, **new}
+    if all(fields[name] == old[name] for name in names):
+        raise DraftError(["没有看到修改。要改的行要以“问：”“答：”“Q:”或“A:”开头，写出改好后的内容"])
     question = content.FIELD.match(current(form).splitlines()[0])[2]
     return "\n".join([OLD_QUESTION + question, f"问：{fields['问']}", f"答：{fields['答']}", f"Q: {fields['Q']}", f"A: {fields['A']}"])
 
@@ -194,7 +195,10 @@ def differences(old, new):
     old, new = ([line for line in text.splitlines() if line.strip()] for text in (old, new))
     quote = lambda lines, lang: "\n".join(f"> {shown(line, lang)}\n>" for line in lines)[:-2]
     out = []
-    for step, a, b, c, d in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+    steps = difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes()
+    if len(old) == len(new) and re.match(r"\s*问\s*[：:]", new[0]):  # a question: compare 问 with 问, Q with Q
+        steps = [("replace" if a != b else "equal", i, i + 1, i, i + 1) for i, (a, b) in enumerate(zip(old, new))]
+    for step, a, b, c, d in steps:
         if step == "equal":
             continue
         before = new[:c]
