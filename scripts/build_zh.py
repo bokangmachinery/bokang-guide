@@ -4,6 +4,8 @@
 import json
 from pathlib import Path
 
+import line_diagram
+
 OUT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://guide.bokangmachine.com"
 MAIN_SITE = "https://www.bokangmachine.com"  # canonical host; the bare domain 301-redirects here
@@ -290,72 +292,17 @@ def rows_zh(cats=None):
     return "\n".join(out)
 
 
+STAGE_LABELS = [
+    ("01 · 成型", "CXJ 系列", "100–600 mm"),
+    ("02 · 预粉", "SFJ 系列", "200–600 mm"),
+    ("03 · 上浆", "NJJ 系列", "200–600 mm"),
+    ("04 · 裹粉上糠", "SXJ 系列", "300–600 mm"),
+    ("05 · 连续油炸", "BKL 系列", "15 秒–15 分"),
+]
+
+
 def svg_zh():
-    return '''<svg class="blueprint-svg" viewBox="0 0 1120 170" fill="none" role="img" aria-label="五段式调理裹涂产线架构：CXJ 成型、SFJ 预粉、NJJ 上浆、SXJ 裹粉上糠、BKL 连续油炸">
-  <defs>
-    <marker id="bpArrowZh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M1 1.5L7.5 5L1 8.5" stroke="var(--bp-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    </marker>
-  </defs>
-  <line class="bp-line" x1="202" y1="87" x2="241" y2="87" stroke="var(--bp-accent)" stroke-width="1.4" marker-end="url(#bpArrowZh)"/>
-  <line class="bp-line" x1="427" y1="87" x2="466" y2="87" stroke="var(--bp-accent)" stroke-width="1.4" marker-end="url(#bpArrowZh)"/>
-  <line class="bp-line" x1="652" y1="87" x2="691" y2="87" stroke="var(--bp-accent)" stroke-width="1.4" marker-end="url(#bpArrowZh)"/>
-  <line class="bp-line" x1="877" y1="87" x2="916" y2="87" stroke="var(--bp-accent)" stroke-width="1.4" marker-end="url(#bpArrowZh)"/>
-
-  <g class="bp-node is-active" data-stage="forming" transform="translate(20,26)">
-    <rect width="180" height="122" rx="10" stroke-width="1.2"/>
-    <text x="16" y="26" fill="var(--bp-accent)" font-family="Noto Sans SC, sans-serif" font-size="11.5" font-weight="600">01 · 成型</text>
-    <rect x="44" y="44" width="92" height="34" rx="4" stroke="var(--bp-stroke)" stroke-width="1.2" style="fill:none;"/>
-    <path d="M56 44V35H124V44" stroke="var(--bp-stroke-muted)" stroke-width="1.2"/>
-    <ellipse cx="90" cy="61" rx="14" ry="7" stroke="var(--bp-accent)" stroke-width="1.35"/>
-    <text x="16" y="106" fill="var(--bp-ink)" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="600">CXJ 系列</text>
-    <text x="164" y="106" text-anchor="end" fill="var(--bp-muted)" font-family="JetBrains Mono, monospace" font-size="10.2">100–600 mm</text>
-  </g>
-
-  <g class="bp-node" data-stage="predust" transform="translate(245,26)">
-    <rect width="180" height="122" rx="10" stroke-width="1.2"/>
-    <text x="16" y="26" fill="var(--bp-accent)" font-family="Noto Sans SC, sans-serif" font-size="11.5" font-weight="600">02 · 预粉</text>
-    <path d="M54 38H126L112 60H68L54 38Z" stroke="var(--bp-stroke)" stroke-width="1.2"/>
-    <circle cx="80" cy="69" r="1.7" fill="var(--bp-accent)"/>
-    <circle cx="90" cy="73" r="1.7" fill="var(--bp-accent)"/>
-    <circle cx="100" cy="68" r="1.7" fill="var(--bp-accent)"/>
-    <line x1="48" y1="78" x2="132" y2="78" stroke="var(--bp-stroke-muted)" stroke-width="1.2"/>
-    <text x="16" y="106" fill="var(--bp-ink)" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="600">SFJ 系列</text>
-    <text x="164" y="106" text-anchor="end" fill="var(--bp-muted)" font-family="JetBrains Mono, monospace" font-size="10.2">200–600 mm</text>
-  </g>
-
-  <g class="bp-node" data-stage="batter" transform="translate(470,26)">
-    <rect width="180" height="122" rx="10" stroke-width="1.2"/>
-    <text x="16" y="26" fill="var(--bp-accent)" font-family="Noto Sans SC, sans-serif" font-size="11.5" font-weight="600">03 · 上浆</text>
-    <path d="M46 46H134V74C134 77 131 79 128 79H52C49 79 46 77 46 74V46Z" stroke="var(--bp-stroke)" stroke-width="1.2"/>
-    <path d="M52 58Q68 50 84 58T116 58T130 58" stroke="var(--bp-accent)" stroke-width="1.45"/>
-    <line x1="60" y1="69" x2="120" y2="69" stroke="var(--bp-stroke-muted)" stroke-width="1.1"/>
-    <text x="16" y="106" fill="var(--bp-ink)" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="600">NJJ 系列</text>
-    <text x="164" y="106" text-anchor="end" fill="var(--bp-muted)" font-family="JetBrains Mono, monospace" font-size="10.2">200–600 mm</text>
-  </g>
-
-  <g class="bp-node" data-stage="breading" transform="translate(695,26)">
-    <rect width="180" height="122" rx="10" stroke-width="1.2"/>
-    <text x="16" y="26" fill="var(--bp-accent)" font-family="Noto Sans SC, sans-serif" font-size="11.5" font-weight="600">04 · 裹粉上糠</text>
-    <rect x="48" y="42" width="84" height="36" rx="3" stroke="var(--bp-stroke)" stroke-width="1.2" style="fill:none;"/>
-    <path d="M62 42L90 54L118 42" stroke="var(--bp-accent)" stroke-width="1.25"/>
-    <path d="M62 67L72 64M80 71L92 67M102 68L114 63" stroke="var(--bp-accent)" stroke-width="1.45" stroke-linecap="round"/>
-    <text x="16" y="106" fill="var(--bp-ink)" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="600">SXJ 系列</text>
-    <text x="164" y="106" text-anchor="end" fill="var(--bp-muted)" font-family="JetBrains Mono, monospace" font-size="10.2">300–600 mm</text>
-  </g>
-
-  <g class="bp-node" data-stage="frying" transform="translate(920,26)">
-    <rect width="180" height="122" rx="10" stroke-width="1.2"/>
-    <text x="16" y="26" fill="var(--bp-accent)" font-family="Noto Sans SC, sans-serif" font-size="11.5" font-weight="600">05 · 连续油炸</text>
-    <rect x="42" y="48" width="96" height="30" rx="4" stroke="var(--bp-stroke)" stroke-width="1.2" style="fill:none;"/>
-    <path d="M66 42C63 38 69 35 66 31" stroke="var(--bp-accent)" stroke-width="1.35" stroke-linecap="round"/>
-    <path d="M90 42C87 38 93 35 90 31" stroke="var(--bp-accent)" stroke-width="1.35" stroke-linecap="round"/>
-    <path d="M114 42C111 38 117 35 114 31" stroke="var(--bp-accent)" stroke-width="1.35" stroke-linecap="round"/>
-    <line x1="48" y1="63" x2="132" y2="63" stroke="var(--bp-accent)" stroke-width="1.25"/>
-    <text x="16" y="106" fill="var(--bp-ink)" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="600">BKL 系列</text>
-    <text x="164" y="106" text-anchor="end" fill="var(--bp-muted)" font-family="JetBrains Mono, monospace" font-size="10">15秒–15分</text>
-  </g>
-</svg>'''
+    return line_diagram.render(STAGE_LABELS, "五段式裹涂产线工作原理剖面：CXJ 模板成型机、SFJ 预粉机、NJJ 浸浆机、SXJ 隧道式上糠机与 BKL 连续油炸机")
 
 
 # 1. /zh/
@@ -397,6 +344,7 @@ write_zh(
         <span>点击任意工序查看对应 BKT 机型系列</span>
       </div>
       <div class="blueprint-svg-wrap">{svg_zh()}</div>
+      <script src="/assets/js/line-diagram.js" defer></script>
       <div class="stage-strip" role="group" aria-label="产线工序">
         <button class="stage-btn is-active" type="button" data-stage="forming" aria-pressed="true"><span class="stage-num">01</span><span class="stage-name">自动成型</span><span class="stage-series">CXJ100 / 400 / 600</span></button>
         <button class="stage-btn" type="button" data-stage="predust" aria-pressed="false"><span class="stage-num">02</span><span class="stage-name">底粉预粉</span><span class="stage-series">SFJ200–600</span></button>

@@ -118,7 +118,7 @@
       label: "Explore CXJ Forming →"
     },
     predust: {
-      text: "SFJ200 / SFJ300 / SFJ400 / SFJ600 apply a thin base flour layer (200–600 mm belt width, 1.4–4.4 kW) with air blow-off to anchor liquid batter evenly.",
+      text: "SFJ200 / SFJ300 / SFJ400 / SFJ600 apply a thin base flour layer (200–600 mm belt width, 1.4–4.4 kW) with air blow-off to anchor liquid batter evenly, and recirculate excess flour back to the hopper.",
       href: "/equipment/coating-machines/#preduster",
       label: "View SFJ Predusters →"
     },
@@ -146,7 +146,7 @@
       label: "查看 CXJ 成型机 →"
     },
     predust: {
-      text: "SFJ200 / SFJ300 / SFJ400 / SFJ600 均匀涂覆底层预粉（网带 200–600 mm，功率 1.4–4.4 kW），并配吹粉装置提升后续上浆附着力。",
+      text: "SFJ200 / SFJ300 / SFJ400 / SFJ600 均匀涂覆底层预粉（网带 200–600 mm，功率 1.4–4.4 kW），并配吹粉装置提升后续上浆附着力，余粉自动循环回料斗。",
       href: "/zh/equipment/coating-machines/#preduster",
       label: "查看 SFJ 预粉机 →"
     },

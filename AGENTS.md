@@ -33,6 +33,7 @@ This repository hosts the **bilingual (EN + `/zh/`) static Technical Knowledge &
 ├── assets/
 │   ├── css/styles.css      # Light-default + dark toggle tokens + native CJK rules (html[lang="zh-Hans"])
 │   ├── js/main.js          # Theme toggle, reading progress, reveals, bilingual 5-stage SVG & table filter
+│   ├── js/line-diagram.js  # Home page only: animates the 5-stage line (one clock, pauses off screen)
 │   ├── bkt-mark.png        # Cropped transparent BKT emblem (used in header/footer)
 │   ├── bkt-logo.png        # Full original logo (referenced by Organization JSON-LD `logo`)
 │   ├── favicon.png         # 64x64 favicon
@@ -41,6 +42,7 @@ This repository hosts the **bilingual (EN + `/zh/`) static Technical Knowledge &
 ├── scripts/
 │   ├── build_site.py       # Generates 15 EN HTML pages + llms.txt + llms-full.txt
 │   ├── build_zh.py         # Generates 15 ZH HTML pages + zh/llms*.txt + 30-URL sitemap.xml
+│   ├── line_diagram.py     # Shared EN/ZH SVG of the 5-stage line: geometry + still frame
 │   └── verify_site.py      # Validates links, anchors, JSON-LD, hreflang, sitemap, meta lengths
 ├── lines/ equipment/ guides/ faq/ company/ contact/ index.html
 └── zh/lines/ zh/equipment/ zh/guides/ zh/faq/ zh/company/ zh/contact/ zh/index.html
@@ -69,11 +71,12 @@ This repository hosts the **bilingual (EN + `/zh/`) static Technical Knowledge &
    - EN uses `Instrument Serif` (with italic bronze/cobalt `em`) + `Inter` + `JetBrains Mono`.
    - ZH (`html[lang="zh-Hans"]`) uses **upright `Noto Serif SC` SemiBold** (`em` must stay `font-style: normal;`) + `Noto Sans SC` with looser `line-height: 1.82` and no `text-transform: uppercase`.
    - Never load CJK Google Fonts on EN pages.
-4. **Progressive enhancement:** Content must remain 100% readable when JS is disabled (`html.js-anim [data-reveal]` only hides elements after JS initializes).
-5. **Meta limits (Bing/Google):**
+4. **Home line animation:** Machine geometry, belt path and timing live only in `scripts/line_diagram.py`; `line-diagram.js` just moves elements with `data-*` attributes. Keep the still frame complete without JS, keep the pause button, and do not autoplay under `prefers-reduced-motion`. Colors use the `--bp-*` tokens (graphite structure, cobalt wet/cold media, bronze crumb/oil/heat).
+5. **Progressive enhancement:** Content must remain 100% readable when JS is disabled (`html.js-anim [data-reveal]` only hides elements after JS initializes).
+6. **Meta limits (Bing/Google):**
    - `<title>` ≤ **65** characters
    - `<meta name="description">` **25–158** characters
-6. **JSON-LD:** Must match visible page content 1:1 (`Organization`, `WebSite`, `Product`, `TechArticle`, `FAQPage`, `BreadcrumbList`).
+7. **JSON-LD:** Must match visible page content 1:1 (`Organization`, `WebSite`, `Product`, `TechArticle`, `FAQPage`, `BreadcrumbList`).
 
 ## 5. Standard Edit / Rebuild / Verify Workflow
 

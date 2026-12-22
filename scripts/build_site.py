@@ -4,6 +4,8 @@
 import json
 from pathlib import Path
 
+import line_diagram
+
 OUT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://guide.bokangmachine.com"
 MAIN_SITE = "https://www.bokangmachine.com"  # canonical host; the bare domain 301-redirects here
@@ -317,79 +319,17 @@ def spec_rows_html(filter_cats=None):
     return "\n".join(rows)
 
 
+STAGE_LABELS = [
+    ("01 · FORM", "CXJ Series", "100–600 mm"),
+    ("02 · PREDUST", "SFJ Series", "200–600 mm"),
+    ("03 · BATTER", "NJJ Series", "200–600 mm"),
+    ("04 · BREAD", "SXJ Series", "300–600 mm"),
+    ("05 · FRY", "BKL Series", "15 s–15 min"),
+]
+
+
 def svg_line_diagram():
-    """Theme-adaptive blueprint SVG illustrating 5 stages of a coated food line."""
-    return '''<svg class="blueprint-svg" viewBox="0 0 1120 170" fill="none" role="img" aria-label="Five-stage coated food processing line: Forming CXJ, Predusting SFJ, Battering NJJ, Breading SXJ, Continuous Frying BKL">
-  <defs>
-    <marker id="bpArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M1 1.5L7.5 5L1 8.5" stroke="var(--bp-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    </marker>
-  </defs>
-  <!-- Crisp connector arrows between module edges -->
-  <line class="bp-line" x1="202" y1="87" x2="241" y2="87" stroke="var(--bp-accent)" stroke-width="1.4" marker-end="url(#bpArrow)"/>
-  <line class="bp-line" x1="427" y1="87" x2="466" y2="87" stroke="var(--bp-accent)" stroke-width="1.4" marker-end="url(#bpArrow)"/>
-  <line class="bp-line" x1="652" y1="87" x2="691" y2="87" stroke="var(--bp-accent)" stroke-width="1.4" marker-end="url(#bpArrow)"/>
-  <line class="bp-line" x1="877" y1="87" x2="916" y2="87" stroke="var(--bp-accent)" stroke-width="1.4" marker-end="url(#bpArrow)"/>
-
-  <!-- Node 1: Forming -->
-  <g class="bp-node is-active" data-stage="forming" transform="translate(20,26)">
-    <rect width="180" height="122" rx="10" stroke-width="1.2"/>
-    <text x="16" y="26" fill="var(--bp-accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">01 · FORM</text>
-    <rect x="44" y="44" width="92" height="34" rx="4" stroke="var(--bp-stroke)" stroke-width="1.2" style="fill:none;"/>
-    <path d="M56 44V35H124V44" stroke="var(--bp-stroke-muted)" stroke-width="1.2"/>
-    <ellipse cx="90" cy="61" rx="14" ry="7" stroke="var(--bp-accent)" stroke-width="1.35"/>
-    <text x="16" y="106" fill="var(--bp-ink)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">CXJ Series</text>
-    <text x="164" y="106" text-anchor="end" fill="var(--bp-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">100–600 mm</text>
-  </g>
-
-  <!-- Node 2: Predust -->
-  <g class="bp-node" data-stage="predust" transform="translate(245,26)">
-    <rect width="180" height="122" rx="10" stroke-width="1.2"/>
-    <text x="16" y="26" fill="var(--bp-accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">02 · PREDUST</text>
-    <path d="M54 38H126L112 60H68L54 38Z" stroke="var(--bp-stroke)" stroke-width="1.2"/>
-    <circle cx="80" cy="69" r="1.7" fill="var(--bp-accent)"/>
-    <circle cx="90" cy="73" r="1.7" fill="var(--bp-accent)"/>
-    <circle cx="100" cy="68" r="1.7" fill="var(--bp-accent)"/>
-    <line x1="48" y1="78" x2="132" y2="78" stroke="var(--bp-stroke-muted)" stroke-width="1.2"/>
-    <text x="16" y="106" fill="var(--bp-ink)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">SFJ Series</text>
-    <text x="164" y="106" text-anchor="end" fill="var(--bp-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">200–600 mm</text>
-  </g>
-
-  <!-- Node 3: Batter -->
-  <g class="bp-node" data-stage="batter" transform="translate(470,26)">
-    <rect width="180" height="122" rx="10" stroke-width="1.2"/>
-    <text x="16" y="26" fill="var(--bp-accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">03 · BATTER</text>
-    <path d="M46 46H134V74C134 77 131 79 128 79H52C49 79 46 77 46 74V46Z" stroke="var(--bp-stroke)" stroke-width="1.2"/>
-    <path d="M52 58Q68 50 84 58T116 58T130 58" stroke="var(--bp-accent)" stroke-width="1.45"/>
-    <line x1="60" y1="69" x2="120" y2="69" stroke="var(--bp-stroke-muted)" stroke-width="1.1"/>
-    <text x="16" y="106" fill="var(--bp-ink)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">NJJ Series</text>
-    <text x="164" y="106" text-anchor="end" fill="var(--bp-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">200–600 mm</text>
-  </g>
-
-  <!-- Node 4: Breading -->
-  <g class="bp-node" data-stage="breading" transform="translate(695,26)">
-    <rect width="180" height="122" rx="10" stroke-width="1.2"/>
-    <text x="16" y="26" fill="var(--bp-accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">04 · BREAD</text>
-    <rect x="48" y="42" width="84" height="36" rx="3" stroke="var(--bp-stroke)" stroke-width="1.2" style="fill:none;"/>
-    <path d="M62 42L90 54L118 42" stroke="var(--bp-accent)" stroke-width="1.25"/>
-    <path d="M62 67L72 64M80 71L92 67M102 68L114 63" stroke="var(--bp-accent)" stroke-width="1.45" stroke-linecap="round"/>
-    <text x="16" y="106" fill="var(--bp-ink)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">SXJ Series</text>
-    <text x="164" y="106" text-anchor="end" fill="var(--bp-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">300–600 mm</text>
-  </g>
-
-  <!-- Node 5: Frying -->
-  <g class="bp-node" data-stage="frying" transform="translate(920,26)">
-    <rect width="180" height="122" rx="10" stroke-width="1.2"/>
-    <text x="16" y="26" fill="var(--bp-accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">05 · FRY</text>
-    <rect x="42" y="48" width="96" height="30" rx="4" stroke="var(--bp-stroke)" stroke-width="1.2" style="fill:none;"/>
-    <path d="M66 42C63 38 69 35 66 31" stroke="var(--bp-accent)" stroke-width="1.35" stroke-linecap="round"/>
-    <path d="M90 42C87 38 93 35 90 31" stroke="var(--bp-accent)" stroke-width="1.35" stroke-linecap="round"/>
-    <path d="M114 42C111 38 117 35 114 31" stroke="var(--bp-accent)" stroke-width="1.35" stroke-linecap="round"/>
-    <line x1="48" y1="63" x2="132" y2="63" stroke="var(--bp-accent)" stroke-width="1.25"/>
-    <text x="16" y="106" fill="var(--bp-ink)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">BKL Series</text>
-    <text x="164" y="106" text-anchor="end" fill="var(--bp-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">15 s – 15 m</text>
-  </g>
-</svg>'''
+    return line_diagram.render(STAGE_LABELS, "Working cross-section of a five-stage coated food line: CXJ plate former, SFJ flour preduster, NJJ batter immersion applicator, SXJ tunnel breading machine and BKL continuous fryer")
 
 
 # =====================================================================
@@ -431,6 +371,7 @@ home_body = f'''<section class="hero">
       <div class="blueprint-svg-wrap">
         {svg_line_diagram()}
       </div>
+      <script src="/assets/js/line-diagram.js" defer></script>
       <div class="stage-strip" role="group" aria-label="Line stages">
         <button class="stage-btn is-active" type="button" data-stage="forming" aria-pressed="true">
           <span class="stage-num">01</span><span class="stage-name">Forming</span><span class="stage-series">CXJ100 / 400 / 600</span>

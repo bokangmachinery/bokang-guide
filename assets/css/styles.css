@@ -50,6 +50,16 @@ html[data-theme="light"] {
   --bp-ink: #111824;
   --bp-muted: #5d6c80;
   --bp-btn-hover: #f2f6fb;
+  --bp-part: #ffffff;
+  --bp-body: rgba(36, 52, 71, 0.035);
+  --bp-raw: #dbe7f5;
+  --bp-flour: #e9eef5;
+  --bp-batter: #b9d2ec;
+  --bp-liquid: rgba(11, 86, 163, 0.13);
+  --bp-crumb: #f1e2c4;
+  --bp-fried: #d9a35a;
+  --bp-bronze: #a06f2c;
+  --bp-oil: rgba(205, 146, 58, 0.2);
 
   --cta-bg: #edf2f8;
   --cta-border: #d4dde8;
@@ -127,6 +137,16 @@ html[data-theme="dark"] {
   --bp-ink: #f1f4f8;
   --bp-muted: rgba(241, 244, 248, 0.58);
   --bp-btn-hover: rgba(241, 244, 248, 0.05);
+  --bp-part: #1d2633;
+  --bp-body: rgba(241, 244, 248, 0.035);
+  --bp-raw: #2a415c;
+  --bp-flour: #37465a;
+  --bp-batter: #386490;
+  --bp-liquid: rgba(98, 168, 238, 0.18);
+  --bp-crumb: #5d4c2e;
+  --bp-fried: #a8742f;
+  --bp-bronze: #dcb06a;
+  --bp-oil: rgba(220, 170, 90, 0.17);
 
   --cta-bg: #111822;
   --cta-border: rgba(241, 244, 248, 0.12);
@@ -853,34 +873,93 @@ p {
 
 .blueprint-svg {
   width: 100%;
-  min-width: 680px;
+  min-width: 940px;
   height: auto;
 }
 
-.bp-line {
-  stroke-dasharray: 5 5;
-  animation: flowLine 18s linear infinite;
-}
-
-@keyframes flowLine {
-  to { stroke-dashoffset: -120; }
-}
-
-.bp-node {
+.bp-toggle {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--bp-border);
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
   cursor: pointer;
+  transition: border-color 0.22s var(--ease);
 }
 
-.bp-node rect {
+.blueprint-top > span + span { margin-left: auto; }
+
+.bp-toggle:hover { border-color: var(--accent); }
+
+.bp-node { cursor: pointer; }
+
+.bp-card {
   fill: var(--bp-card-fill);
   stroke: var(--bp-card-stroke);
+  stroke-width: 1.2;
   transition: stroke 0.24s var(--ease), fill 0.24s var(--ease);
 }
 
-.bp-node.is-active rect {
+.bp-node.is-active .bp-card {
   stroke: var(--bp-accent);
   fill: var(--bp-active-fill);
   stroke-width: 1.6;
 }
+
+.bp-label { fill: var(--bp-accent); font: 600 11px var(--font-mono); }
+.bp-series { fill: var(--bp-ink); font: 600 12.5px var(--font-sans); }
+.bp-size { fill: var(--bp-muted); font: 400 10.5px var(--font-mono); }
+html[lang="zh-Hans"] .bp-label { font: 600 11.5px var(--font-sans-zh); }
+html[lang="zh-Hans"] .bp-series { font: 600 12.5px var(--font-sans-zh); }
+
+/* Machine cross-sections: graphite structure, cobalt for wet and cold media, bronze for crumb, oil and heat */
+.bp-run { pointer-events: none; }
+.blueprint-svg path, .blueprint-svg circle, .blueprint-svg rect { stroke-linecap: round; stroke-linejoin: round; }
+.bp-solid-line { stroke: var(--bp-stroke); stroke-width: 1.2; }
+.bp-solid, .bp-tool { stroke: var(--bp-stroke); stroke-width: 1.1; fill: var(--bp-part); }
+.bp-thin, .bp-return { stroke: var(--bp-stroke-muted); stroke-width: 0.9; }
+.bp-body { stroke: var(--bp-stroke-muted); stroke-width: 1; fill: var(--bp-body); }
+.bp-shade { fill: var(--bp-body); }
+.bp-accent-line { stroke: var(--bp-accent); stroke-width: 1.3; }
+.bp-fan { stroke: var(--bp-accent); stroke-width: 1.1; }
+.bp-hub { fill: var(--bp-stroke); }
+.bp-belt { stroke: var(--bp-stroke); stroke-width: 1; }
+.bp-mesh { stroke: var(--bp-stroke); stroke-width: 2.6; stroke-linecap: butt !important; }
+.bp-flights { stroke: var(--bp-stroke); stroke-width: 5; stroke-linecap: butt !important; }
+.bp-air { stroke: var(--bp-accent); stroke-width: 0.9; opacity: 0.75; }
+
+.bp-fill-raw { fill: var(--bp-raw); }
+.bp-fill-flour { fill: var(--bp-flour); }
+.bp-fill-crumb { fill: var(--bp-crumb); }
+.bp-flour-dots { fill: var(--bp-stroke-muted); }
+.bp-flour-bed { stroke: var(--bp-stroke-muted); stroke-width: 2.6; opacity: 0.7; stroke-linecap: butt !important; }
+.bp-flour-line { stroke: var(--bp-stroke-muted); stroke-width: 1.2; }
+.bp-flour-lift { stroke: var(--bp-stroke-muted); stroke-width: 3; }
+.bp-batter-dots { fill: var(--bp-accent); }
+.bp-pour { stroke: var(--bp-accent); stroke-width: 2.4; opacity: 0.55; }
+.bp-liquid { fill: var(--bp-liquid); }
+.bp-liquid-line { stroke: var(--bp-accent); stroke-width: 1.2; }
+.bp-crumb-dots, .bp-slag { fill: var(--bp-bronze); }
+.bp-crumb-bed { stroke: var(--bp-bronze); stroke-width: 3.8; opacity: 0.75; stroke-linecap: butt !important; }
+.bp-crumb-line { stroke: var(--bp-bronze); stroke-width: 1.2; }
+.bp-lift { stroke: var(--bp-bronze); stroke-width: 3; }
+.bp-oil { fill: var(--bp-oil); }
+.bp-oil-line { stroke: var(--bp-bronze); stroke-width: 1.2; }
+.bp-water { fill: var(--bp-liquid); }
+.bp-tubes { fill: var(--bp-part); stroke: var(--bp-bronze); stroke-width: 1.2; }
+.bp-bubbles { stroke: var(--bp-bronze); stroke-width: 0.7; }
+.bp-steam { stroke: var(--bp-stroke-muted); stroke-width: 1.4; opacity: 0.55; }
+
+.bp-raw { fill: var(--bp-raw); stroke: var(--bp-accent); stroke-width: 1.2; }
+.bp-floured { stroke: var(--bp-stroke-muted); stroke-width: 2; stroke-dasharray: 0.4 2.2; fill: var(--bp-flour); }
+.bp-battered { fill: var(--bp-batter); stroke: var(--bp-accent); stroke-width: 1.4; }
+.bp-gloss { stroke: #ffffff; stroke-width: 1.2; opacity: 0.7; }
+.bp-crumbed { fill: var(--bp-crumb); stroke: var(--bp-bronze); stroke-width: 1.1; }
+.bp-fried { fill: var(--bp-fried); stroke: var(--bp-bronze); stroke-width: 1.1; }
+.bp-grain { stroke: var(--bp-bronze); stroke-width: 1; }
 
 .stage-strip {
   display: grid;
