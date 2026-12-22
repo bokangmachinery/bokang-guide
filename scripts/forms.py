@@ -75,7 +75,7 @@ def yaml(value, indent=0):
 
 
 def template(kind, name, summary, title, intro, fields):
-    note = SITE_NOTE.format("五分钟左右" if kind == "article" else "一两分钟")
+    note = SITE_NOTE.format("五分钟左右" if kind == "article" else "两三分钟")
     body = [{"type": "markdown", "attributes": {"value": f"{intro}\n\n{note}\n\n{NOTICE}"}}]
     for style, key, label, note, extra, required in fields:
         attributes = {"label": label}

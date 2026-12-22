@@ -105,6 +105,7 @@ def chat(messages):
         data=json.dumps({"model": model, "messages": messages, "stream": True}).encode("utf-8"),
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key()}"},
     )
+    started = time.time()
     for wait in (*WAITS, None):
         try:
             with urllib.request.urlopen(request, timeout=IDLE) as response:
@@ -117,6 +118,7 @@ def chat(messages):
             if wait is None:
                 raise AIError(f"连不上 {name}，或者它的回答不完整。请过几分钟回复“重试”") from None
         time.sleep(wait)
+    print(f"{model} wrote {len(text)} characters in {time.time() - started:.0f} s")
     if reason == "length":
         raise AIError(f"{name} 写到一半就到了长度上限。请把要点减少一些，或在《{FILE}》里换一个模型")
     if reason == "content_filter":

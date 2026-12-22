@@ -460,6 +460,7 @@ AUDIT = """你是核对员。下面有公司提供的素材、公司的参数资
 
 找出草稿里素材和资料都没有说过的内容：新加的事实、做法、建议、原因、后果、承诺、适用范围。英文和中文意思不一致的地方也算。
 换一种说法、合并或概括素材、行文过渡、请读者联系公司、链接到站内页面，都不算。
+BKT 是公司的品牌简称，写进句子里不算。标题、搜索描述、导语和直接结论是摘要，比正文少写一些内容不算。
 
 每处写一行，以“- ”开头，先用引号摘出草稿的原话（中文，不超过 40 个字），需要时再用几个字说明。最多 8 行，先写最可能误导客户的。
 没有就只写“无”。不要写其他内容。"""
@@ -564,8 +565,9 @@ def article_preview(text, lang):
     body = re.sub(r"(?m)^(#+ .*?)\s*\{[a-z][^}]*\}$", r"\1", body.strip())
     body = re.sub(r"(?m)^(问：|Q: ?)(.*)$", r"**\1\2**", body)
     body = re.sub(r"\]\(/", f"]({SITE}{'/zh' if lang == 'zh' else ''}/", body)
+    body, answer = (re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t) for t in (body, f["直接结论"]))  # ** next to Chinese punctuation stays visible on GitHub
     lead = "直接结论" if lang == "zh" else "Direct answer"
-    return f"## {articles.plain(f['标题'])}\n\n*{f['导语']}*\n\n> **{lead}**\n>\n> {f['直接结论']}\n\n{body}\n\n<sub>搜索描述：{f['搜索描述']}</sub>"
+    return f"## {articles.plain(f['标题'])}\n\n*{f['导语']}*\n\n> **{lead}**\n>\n> {answer}\n\n{body}\n\n<sub>搜索描述：{f['搜索描述']}</sub>"
 
 
 def preview(draft):
