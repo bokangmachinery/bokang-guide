@@ -1,0 +1,62 @@
+# After an edit under content/: check it, rebuild the site, put it online and tell the search engines.
+# If the check fails nothing is committed, so the live site stays as it was.
+name: 自动检查并上线
+on:
+  push:
+    branches: [main]
+    paths: ["content/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write  # commit the rebuilt pages
+  pages: write     # ask for a Pages build: commits made with the workflow token do not start one
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main  # the newest edit, also when several were saved in a row
+          fetch-depth: 0
+      - name: 检查内容并生成网页
+        run: python3 scripts/publish.py
+      - name: 保存生成的网页
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git add -A
+            if git diff --cached --quiet; then
+              echo "网页没有变化，不需要更新。" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            before=$(git rev-parse HEAD)
+            git commit --quiet -m "Publish content changes"
+            if git push origin HEAD:main; then
+              echo "before=$before" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            # Someone saved another edit meanwhile: start again from it
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            python3 scripts/publish.py
+          done
+          exit 1
+      - name: 更新线上网站
+        if: steps.save.outputs.before
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: 等待上线并通知必应
+        if: steps.save.outputs.before
+        run: |
+          python3 scripts/indexnow.py --since "$BEFORE"
+          echo "已上线，并已通知必应等搜索引擎。" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          BEFORE: ${{ steps.save.outputs.before }}

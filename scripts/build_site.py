@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Generate pure static HTML pages + llms.txt + llms-full.txt + README.md for guide.bokangmachine.com."""
 
+import html
 import json
 from pathlib import Path
 
+import articles
+import content
 import line_diagram
 import page_parts
 import seo_parts
@@ -11,8 +14,6 @@ import seo_parts
 OUT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://guide.bokangmachine.com"
 MAIN_SITE = "https://www.bokangmachine.com"  # canonical host; the bare domain 301-redirects here
-UPDATED = "2026-12-22"
-
 ORG_JSONLD = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -23,11 +24,11 @@ ORG_JSONLD = {
     "logo": f"{SITE_URL}/assets/bkt-logo.png",
     "foundingDate": "2013",
     "description": "Industrial food processing machinery manufacturer in Zhucheng, Shandong, China. Operations originally started in 2010; Zhucheng Bokang Machinery Co., Ltd. was formally incorporated in 2013.",
-    "email": "info@bokangfm.cn",
-    "telephone": "+86-150-6366-8936",
+    "email": "[[公司.邮箱]]",
+    "telephone": "[[公司.电话连字符]]",
     "address": {
         "@type": "PostalAddress",
-        "streetAddress": "No. 2666 Shunchang Road",
+        "streetAddress": "[[公司.英文街道]]",
         "addressLocality": "Zhucheng",
         "addressRegion": "Shandong",
         "addressCountry": "CN",
@@ -36,20 +37,19 @@ ORG_JSONLD = {
         {
             "@type": "ContactPoint",
             "contactType": "sales",
-            "email": "info@bokangfm.cn",
-            "telephone": "+86-150-6366-8936",
+            "email": "[[公司.邮箱]]",
+            "telephone": "[[公司.电话连字符]]",
             "availableLanguage": ["en", "zh"],
         }
     ],
     "sameAs": [
         f"{MAIN_SITE}/",
         "https://bokangm.com/",
-        "https://www.youtube.com/@BokangMachinery",
+        "https://www.youtube.com/@[[公司.YouTube 账号]]",
     ],
     "hasCredential": [
-        {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "CE"},
-        {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "ISO 9001"},
-        {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "ISO 14001"},
+        {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": cert["认证"]}
+        for cert in content.COMPANY["认证"]
     ],
     "knowsAbout": [
         "Industrial food forming machines",
@@ -159,9 +159,7 @@ def render_footer():
         </a>
         <p>Independent technical specification and selection reference hub for coated food processing machinery — forming, predusting, battering, breading and continuous frying lines.</p>
         <div class="cert-row">
-          <span class="cert-pill">CE</span>
-          <span class="cert-pill">ISO 9001</span>
-          <span class="cert-pill">ISO 14001</span>
+          {" ".join(f'<span class="cert-pill">{cert["认证"]}</span>' for cert in content.COMPANY["认证"])}
         </div>
       </div>
       <div class="footer-col">
@@ -180,33 +178,31 @@ def render_footer():
           <li><a href="/equipment/forming-machines/">CXJ Forming Machines</a></li>
           <li><a href="/equipment/coating-machines/">SFJ / NJJ / SXJ Coating</a></li>
           <li><a href="/equipment/frying-cooking/">BKL Continuous Fryers</a></li>
-          <li><a href="/guides/how-to-choose-breading-machine/">Breading Machine Guide</a></li>
-          <li><a href="/guides/cxj400-vs-cxj600/">CXJ400 vs CXJ600</a></li>
-          <li><a href="/guides/coating-pickup-rate-control/">Coating Pick-Up Control</a></li>
+          {articles.footer_links("en")}
         </ul>
       </div>
       <div class="footer-col">
         <h2 class="footer-title">Official Channels</h2>
         <ul>
           <li><a href="{MAIN_SITE}/" rel="noopener">bokangmachine.com ↗</a></li>
-          <li><a href="https://www.youtube.com/@BokangMachinery" rel="noopener">YouTube @BokangMachinery ↗</a></li>
+          <li><a href="https://www.youtube.com/@[[公司.YouTube 账号]]" rel="noopener">YouTube @[[公司.YouTube 账号]] ↗</a></li>
           <li><a href="/company/">Company Facts &amp; Audit</a></li>
           <li><a href="/faq/">Engineering FAQ</a></li>
-          <li><a href="mailto:info@bokangfm.cn">info@bokangfm.cn</a></li>
-          <li><a href="https://wa.me/8615063668936" rel="noopener">WhatsApp +86 150 6366 8936</a></li>
+          <li><a href="mailto:[[公司.邮箱]]">[[公司.邮箱]]</a></li>
+          <li><a href="https://wa.me/[[公司.电话数字]]" rel="noopener">WhatsApp [[公司.电话]]</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Zhucheng Bokang Machinery Co., Ltd. (BKT) · No. 2666 Shunchang Road, Zhucheng, Shandong, China</span>
+      <span>© 2026 Zhucheng Bokang Machinery Co., Ltd. (BKT) · [[公司.英文街道]], Zhucheng, Shandong, China</span>
       <span><a href="/zh/">中文版</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></span>
     </div>
   </div>
 </footer>'''
 
 
-def cta_band(title="Planning a new coating line?", accent_word="coating line", desc="Send your raw material, target hourly output (kg/h), and plant voltage to request a layout sketch or book a free video sample trial in Zhucheng."):
-    h_html = title.replace(accent_word, f"<em>{accent_word}</em>")
+def cta_band(title="Planning a new coating line?", accent="coating line", desc="Send your raw material, target hourly output (kg/h), and plant voltage to request a layout sketch or book a free video sample trial in Zhucheng."):
+    h_html = title.replace(accent, f"<em>{accent}</em>")
     return f'''<section class="section section--cta">
   <div class="container">
     <div class="cta-band" data-reveal>
@@ -226,6 +222,7 @@ def cta_band(title="Planning a new coating line?", accent_word="coating line", d
 
 def write_page(rel_path, title, description, body_html, json_lds, dark_header=False, error_file=None):
     """Write a canonical page, or a noindex error page to `error_file` (rel_path then only drives the nav)."""
+    title, description, body_html, json_lds = content.fill([title, description, body_html, json_lds], "en")
     canonical = SITE_URL + rel_path
     if error_file:
         index_tags = '<meta name="robots" content="noindex">'
@@ -237,14 +234,14 @@ def write_page(rel_path, title, description, body_html, json_lds, dark_header=Fa
   <link rel="alternate" hreflang="zh-Hans" href="{SITE_URL}/zh{rel_path}">
   <link rel="alternate" hreflang="x-default" href="{canonical}">'''
         og_url = f'\n  <meta property="og:url" content="{canonical}">'
-        dates = seo_parts.page_dates(rel_path, body_html, UPDATED)
+        dates = seo_parts.page_dates(rel_path, body_html, content.TODAY)
         json_lds = seo_parts.complete_ld(json_lds, canonical, "en", description, dates, SITE_URL, ORG_JSONLD)
         body_html = seo_parts.enrich(body_html, rel_path, "en", dates)
     ld_scripts = "\n  ".join(
         f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
         for obj in json_lds
     )
-    html = f'''<!DOCTYPE html>
+    page = f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -274,53 +271,35 @@ def write_page(rel_path, title, description, body_html, json_lds, dark_header=Fa
 <main id="main">
 {page_parts.with_toc(body_html, "On this page")}
 </main>
-{render_footer()}
+{content.fill(render_footer(), "en")}
 <script src="{page_parts.asset('/assets/js/main.js')}" defer></script>
 </body>
 </html>
 '''
     out_file = OUT / error_file if error_file else OUT / ("index.html" if rel_path == "/" else rel_path.strip("/") + "/index.html")
     out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.write_text(html, encoding="utf-8")
+    out_file.write_text(page, encoding="utf-8")
 
 
 # =====================================================================
 # Shared Technical Data (Extracted from bokangmachine.com + bokangm.com; confirm before order)
 # =====================================================================
-SPECS = [
-    ("forming", "CXJ100", "Automatic Forming Machine", "100 mm", "0.55 kW", "3–15 / ~35 pcs/min", "860 × 600 × 1400 mm", "30 L hopper; 6–40 mm thick; max Ø150 mm; 100 kg"),
-    ("forming", "CXJ400", "High-Pressure Forming Machine", "400 mm", "11 kW", "200–600 kg/h", "3700 × 1200 × 2700 mm", "Spiral feeding; 6–25 mm thick; max Ø135 mm; 3–15 MPa; weight error ≤ 1%; 15–55 strokes/min; air 6 bar / water 2 bar"),
-    ("forming", "CXJ600", "Industrial Multi-Forming Machine", "600 mm", "15.12 kW", "500–1,000 kg/h", "3700 × 1400 × 2700 mm", "4-screw feeding; 6–40 mm thick; max Ø150 mm; 3–15 MPa; weight error ≤ 1%; 15–60 strokes/min"),
-    ("predust", "SFJ200", "Flour Preduster", "200 mm", "1.4 kW", "Belt 8 m/min", "1680 × 450 × 1480 mm", "Bottom & top flour coat; excess flour blow-off"),
-    ("predust", "SFJ300", "Flour Preduster", "300 mm", "1.4 kW", "Belt 3–15 m/min (VFD)", "1680 × 550 × 1480 mm", "Adjustable upper/lower flour layer thickness"),
-    ("predust", "SFJ400", "Flour Preduster", "400 mm", "3.7 kW", "Belt 3–15 m/min (VFD)", "3000 × 900 × 2150 mm", "SUS304 construction; inline dust recovery"),
-    ("predust", "SFJ600", "Flour Preduster", "600 mm", "4.4 kW", "Belt 3–15 m/min (VFD)", "3000 × 1100 × 2150 mm", "High-throughput line integration"),
-    ("batter", "NJJ200", "Battering / Tempura Applicator", "200 mm", "0.62 kW", "Belt 8 m/min", "1390 × 550 × 1320 mm", "Submerging / belt wet-coating; compact lab & small line"),
-    ("batter", "NJJ300", "Battering / Tempura Applicator", "300 mm", "0.45 kW", "Belt 3–15 m/min (VFD)", "1880 × 650 × 1320 mm", "Upper & lower mesh belt immersion bath"),
-    ("batter", "NJJ400", "Battering / Tempura Applicator", "400 mm", "1.3 kW", "Belt 3–15 m/min (VFD)", "3020 × 880 × 1250 mm*", "Air knife removes excess batter for uniform pick-up"),
-    ("batter", "NJJ600", "Battering / Tempura Applicator", "600 mm", "2.2 kW", "Belt 3–15 m/min (VFD)", "3020 × 1080 × 1250 mm", "Paired with SFJ600 / SXJ600-I lines"),
-    ("breading", "SXJ300", "Tunnel Crumb Breading Machine", "300 mm", "1.0 kW", "Belt 3–15 m/min (VFD)", "1390 × 650 × 1320 mm", "Fine or coarse crumbs; integrated recycling"),
-    ("breading", "SXJ400", "Tunnel Crumb Breading Machine", "400 mm", "2.55 kW", "Belt 3–15 m/min (VFD)", "3020 × 880 × 1250 mm*", "Supports standard crumbs & Panko recirculation"),
-    ("breading", "SXJ600-I", "Tunnel Crumb Breading Machine", "600 mm", "4.2 kW", "Belt 3–15 m/min (VFD)", "2900 × 1160 × 2280 mm", "Heavy-duty line width for nugget & seafood lines"),
-    ("frying", "BKL Series (e.g. BKL-2000)", "Continuous Industrial Fryer", "Custom", "Custom", "15 s – 15 min dwell", "Project-specific", "Oil-water separation; auto slag scraping; electric / gas / steam / thermal oil"),
-]
+SPECS = content.spec_rows("en")
 
 def spec_rows_html(filter_cats=None):
     rows = []
     for cat, model, name, belt, power, cap, dim, notes in SPECS:
         if filter_cats and cat not in filter_cats:
             continue
-        # Fix CXJ100 display clarity
-        cap_show = "~35 pcs/min (~2,100 pcs/h)" if model == "CXJ100" else cap
         rows.append(
             f'<tr data-category="{cat}">'
             f'<td class="model-cell">{model if filter_cats else seo_parts.model_link(model, "en")}</td>'
-            f'<td>{name}</td>'
+            f'<td>{html.escape(name, quote=False)}</td>'
             f'<td class="mono nowrap">{belt}</td>'
             f'<td class="mono nowrap">{power}</td>'
-            f'<td class="mono">{cap_show}</td>'
+            f'<td class="mono">{cap}</td>'
             f'<td class="mono" style="white-space:nowrap;font-size:0.8rem;">{dim}</td>'
-            f'<td>{notes}</td>'
+            f'<td>{html.escape(notes, quote=False)}</td>'
             f'</tr>'
         )
     return "\n".join(rows)
@@ -331,7 +310,7 @@ STAGE_LABELS = [
     ("02 · PREDUST", "SFJ Series", "200–600 mm"),
     ("03 · BATTER", "NJJ Series", "200–600 mm"),
     ("04 · BREAD", "SXJ Series", "300–600 mm"),
-    ("05 · FRY", "BKL Series", "15 s–15 min"),
+    ("05 · FRY", "BKL Series", "[[BKL.最短停留秒数]] s–[[BKL.最长停留分钟]] min"),
 ]
 
 
@@ -364,7 +343,7 @@ home_body = f'''<section class="hero">
           <div class="hero-meta-row"><dt>Brand Mark</dt><dd>BKT / Bokang Machinery</dd></div>
           <div class="hero-meta-row"><dt>Plant Location</dt><dd>Zhucheng, Shandong, China</dd></div>
           <div class="hero-meta-row"><dt>Primary Material</dt><dd>Food-Grade SUS304 Stainless</dd></div>
-          <div class="hero-meta-row"><dt>Certifications</dt><dd>CE · ISO 9001 · ISO 14001</dd></div>
+          <div class="hero-meta-row"><dt>Certifications</dt><dd>[[公司.认证.点]]</dd></div>
           <div class="hero-meta-row"><dt>Official Site</dt><dd><a href="{MAIN_SITE}/" style="color:var(--accent);">bokangmachine.com ↗</a></dd></div>
         </dl>
       </aside>
@@ -397,7 +376,7 @@ home_body = f'''<section class="hero">
         </button>
       </div>
       <div class="stage-detail-bar">
-        <p data-stage-text>CXJ100 / CXJ400 / CXJ600 form nuggets, burger patties, hash browns and seafood shapes with 100–600 mm belt widths and adjustable 6–40 mm thickness (CXJ400: 6–25 mm).</p>
+        <p data-stage-text>CXJ100 / CXJ400 / CXJ600 form nuggets, burger patties, hash browns and seafood shapes with 100–600 mm belt widths and adjustable [[CXJ100=CXJ600.厚度]] thickness (CXJ400: [[CXJ400.厚度]]).</p>
         <a data-stage-link href="/equipment/forming-machines/">Explore CXJ Forming →</a>
       </div>
     </div>
@@ -412,15 +391,15 @@ home_body = f'''<section class="hero">
         <div class="fact-label">Incorporated as Co., Ltd. in Zhucheng, Shandong (operations originally founded in 2010).</div>
       </div>
       <div class="fact-item" data-reveal data-delay="70">
-        <div class="fact-num">50,000 m<sup>2</sup></div>
+        <div class="fact-num">[[公司.厂房面积]] m<sup>2</sup></div>
         <div class="fact-label">Factory floor space with fabrication, assembly and raw-material sample testing lab.</div>
       </div>
       <div class="fact-item" data-reveal data-delay="140">
-        <div class="fact-num">30+</div>
+        <div class="fact-num">[[公司.出口国家数]]+</div>
         <div class="fact-label">Export markets across North America, Europe, Southeast Asia, Middle East, Oceania &amp; South America.</div>
       </div>
       <div class="fact-item" data-reveal data-delay="210">
-        <div class="fact-num">12 mo</div>
+        <div class="fact-num">[[公司.质保月数]] mo</div>
         <div class="fact-label">Standard warranty with remote engineering support and optional on-site commissioning.</div>
       </div>
     </div>
@@ -441,7 +420,7 @@ home_body = f'''<section class="hero">
       <a class="card" href="/equipment/forming-machines/" data-reveal>
         <div class="card-index"><span>01 / FORM</span><span class="card-tag">CXJ</span></div>
         <h3 class="card-title">Forming Machines</h3>
-        <p>Automatic shaping for chicken nuggets, burger patties, hash browns and seafood with custom mold plates and ≤1% weight variance on CXJ600.</p>
+        <p>Automatic shaping for chicken nuggets, burger patties, hash browns and seafood with custom mold plates and ≤[[CXJ600.克重误差上限]] weight variance on CXJ600.</p>
         <div class="card-foot"><span>100–600 mm</span><span class="go">→</span></div>
       </a>
       <a class="card" href="/equipment/coating-machines/#preduster" data-reveal data-delay="70">
@@ -459,7 +438,7 @@ home_body = f'''<section class="hero">
       <a class="card" href="/equipment/frying-cooking/" data-reveal data-delay="210">
         <div class="card-index"><span>04 / THERMAL</span><span class="card-tag">BKL</span></div>
         <h3 class="card-title">Continuous Fryers</h3>
-        <p>Oil-water mixture structure, automated slag scraping, VFD dwell control (15 s–15 min) and electric, gas or steam heating options.</p>
+        <p>Oil-water mixture structure, automated slag scraping, VFD dwell control ([[BKL.最短停留秒数]] s–[[BKL.最长停留分钟]] min) and electric, gas or steam heating options.</p>
         <div class="card-foot"><span>Custom width</span><span class="go">→</span></div>
       </a>
     </div>
@@ -493,7 +472,7 @@ home_body = f'''<section class="hero">
             <span class="index-row-code">LINE 02</span>
             <span>
               <span class="index-row-title">Burger &amp; Plant-Based Patty Line</span>
-              <span class="index-row-desc">High-pressure spiral or 4-screw forming for beef, chicken and textured vegetable protein patties with 6–40 mm thickness range (CXJ400: 6–25 mm).</span>
+              <span class="index-row-desc">High-pressure spiral or 4-screw forming for beef, chicken and textured vegetable protein patties with [[CXJ100=CXJ600.厚度]] thickness range (CXJ400: [[CXJ400.厚度]]).</span>
             </span>
             <span class="index-row-arrow">→</span>
           </a>
@@ -557,7 +536,7 @@ home_body = f'''<section class="hero">
       <details class="faq-item" open>
         <summary>Who is Zhucheng Bokang Machinery Co., Ltd. (BKT)?</summary>
         <div class="faq-answer">
-          <p><strong>Zhucheng Bokang Machinery Co., Ltd. (brand: BKT) is an industrial food processing machinery manufacturer based in Zhucheng, Shandong, China, specializing in forming, coating (predusting, battering, breading) and continuous frying lines.</strong> Originally founded in 2010 and formally incorporated as a limited company (Co., Ltd.) in 2013, the company operates a 50,000 m² facility supplying standalone SUS304 machines and complete turnkey lines to meat, poultry, seafood and convenience food processors in more than 30 countries.</p>
+          <p><strong>Zhucheng Bokang Machinery Co., Ltd. (brand: BKT) is an industrial food processing machinery manufacturer based in Zhucheng, Shandong, China, specializing in forming, coating (predusting, battering, breading) and continuous frying lines.</strong> Originally founded in 2010 and formally incorporated as a limited company (Co., Ltd.) in 2013, the company operates a [[公司.厂房面积]] m² facility supplying standalone SUS304 machines and complete turnkey lines to meat, poultry, seafood and convenience food processors in more than [[公司.出口国家数]] countries.</p>
         </div>
       </details>
       <details class="faq-item">
@@ -575,13 +554,13 @@ home_body = f'''<section class="hero">
       <details class="faq-item">
         <summary>Which certifications does Zhucheng Bokang Machinery hold?</summary>
         <div class="faq-answer">
-          <p><strong>BKT lists CE, ISO 9001 and ISO 14001 certification.</strong> Always request current certificate copies covering your specific machine model and destination country customs requirements during the formal quotation stage.</p>
+          <p><strong>BKT lists [[公司.认证.和]] certification.</strong> Always request current certificate copies covering your specific machine model and destination country customs requirements during the formal quotation stage.</p>
         </div>
       </details>
     </div>
 
       <div class="btn-row" style="margin-top:2rem;">
-      <a class="btn btn--primary" href="/faq/">Read All 18 Engineering FAQs <span class="arrow">→</span></a>
+      <a class="btn btn--primary" href="/faq/">Read All [[数量.问答]] Engineering FAQs <span class="arrow">→</span></a>
       <a class="btn btn--ghost" href="/company/">Inspect Full Company Dossier <span class="arrow">→</span></a>
     </div>
   </div>
@@ -632,13 +611,13 @@ lines_body = f'''<section class="page-hero">
         <div class="card-index"><span>LINE 01</span><span class="card-tag">Poultry &amp; Snacks</span></div>
         <h2 class="card-title">Chicken Nugget Production Line</h2>
         <p>CXJ forming into SFJ preduster, NJJ batter applicator, SXJ breading and BKL continuous fryer for retail or QSR frozen nuggets.</p>
-        <div class="card-foot"><span>200–1,000 kg/h class</span><span class="go">→</span></div>
+        <div class="card-foot"><span>[[CXJ400.产能.下限]]–[[CXJ600.产能.上限]] kg/h class</span><span class="go">→</span></div>
       </a>
       <a class="card" href="/lines/burger-patty-line/" data-reveal data-delay="80">
         <div class="card-index"><span>LINE 02</span><span class="card-tag">Beef &amp; Plant-Based</span></div>
         <h2 class="card-title">Burger &amp; Patty Line</h2>
-        <p>High-pressure forming with spiral or 4-screw feeding, ≤1% weight tolerance on CXJ600, custom round/oval/specialty molds.</p>
-        <div class="card-foot"><span>Up to Ø150 mm · 6–40 mm</span><span class="go">→</span></div>
+        <p>High-pressure forming with spiral or 4-screw feeding, ≤[[CXJ600.克重误差上限]] weight tolerance on CXJ600, custom round/oval/specialty molds.</p>
+        <div class="card-foot"><span>Up to Ø[[CXJ100=CXJ600.最大直径]] · [[CXJ100=CXJ600.厚度]]</span><span class="go">→</span></div>
       </a>
       <a class="card" href="/lines/breaded-shrimp-seafood-line/" data-reveal data-delay="160">
         <div class="card-index"><span>LINE 03</span><span class="card-tag">Seafood &amp; Tempura</span></div>
@@ -690,7 +669,7 @@ lines_body = f'''<section class="page-hero">
               <td class="mono">SFJ400</td>
               <td class="mono">NJJ400</td>
               <td class="mono">SXJ400</td>
-              <td>Core commercial output (approx. 200–600 kg/h forming ref.)</td>
+              <td>Core commercial output (approx. [[CXJ400.产能]] forming ref.)</td>
             </tr>
             <tr>
               <td class="model-cell">High-Output Plant</td>
@@ -699,7 +678,7 @@ lines_body = f'''<section class="page-hero">
               <td class="mono">SFJ600</td>
               <td class="mono">NJJ600</td>
               <td class="mono">SXJ600-I</td>
-              <td>Industrial frozen food lines (approx. 500–1,000 kg/h forming ref.)</td>
+              <td>Industrial frozen food lines (approx. [[CXJ600.产能]] forming ref.)</td>
             </tr>
           </tbody>
         </table>
@@ -749,16 +728,16 @@ nugget_body = f'''<section class="page-hero">
       </aside>
       <article class="prose">
         <div class="answer-lead">
-          <strong>Direct answer:</strong> Most export-scale frozen chicken nugget lines use a <strong>400 mm or 600 mm belt width</strong>, combining a CXJ400 (200–600 kg/h ref.) or CXJ600 (500–1,000 kg/h ref.) former with matched SFJ/NJJ/SXJ coaters and a continuous BKL fryer. Final capacity is governed by piece weight, mold cavities and frying residence time.
+          <strong>Direct answer:</strong> Most export-scale frozen chicken nugget lines use a <strong>400 mm or 600 mm belt width</strong>, combining a CXJ400 ([[CXJ400.产能]] ref.) or CXJ600 ([[CXJ600.产能]] ref.) former with matched SFJ/NJJ/SXJ coaters and a continuous BKL fryer. Final capacity is governed by piece weight, mold cavities and frying residence time.
         </div>
 
         <h2 id="sequence">5-stage process sequence</h2>
         <ol>
-          <li><strong>Forming (CXJ Series):</strong> Chilled minced poultry is fed via spiral (CXJ400) or 4-screw (CXJ600) system into interchangeable mold plates (round, oval, dinosaur or custom). Thickness adjusts between 6–25 mm on CXJ400 and 6–40 mm on CXJ600.</li>
+          <li><strong>Forming (CXJ Series):</strong> Chilled minced poultry is fed via spiral (CXJ400) or 4-screw (CXJ600) system into interchangeable mold plates (round, oval, dinosaur or custom). Thickness adjusts between [[CXJ400.厚度]] on CXJ400 and [[CXJ600.厚度]] on CXJ600.</li>
           <li><strong>Predusting (SFJ Series):</strong> Applies a light dry flour or starch layer to dry surface moisture and prevent bare spots when the piece enters wet batter.</li>
           <li><strong>Battering (NJJ Series):</strong> Wet-coats formed nuggets in standard or tempura batter via dipping bath or curtain flow. Integrated air blow-off controls excess dripping and target pick-up rate.</li>
           <li><strong>Breading (SXJ Series):</strong> Coats battered nuggets evenly with fine breading, free-flowing crumbs or Panko while recycling excess crumbs back to the hopper to reduce breakage and scrap.</li>
-          <li><strong>Pre-frying / Full Frying (BKL Series):</strong> Locks the coating onto the nugget (typically 15–90 seconds for par-fried IQF retail nuggets, up to 15 min adjustable for fully cooked profiles) using oil-water separation and automatic slag scraping.</li>
+          <li><strong>Pre-frying / Full Frying (BKL Series):</strong> Locks the coating onto the nugget (typically 15–90 seconds for par-fried IQF retail nuggets, up to [[BKL.最长停留分钟]] min adjustable for fully cooked profiles) using oil-water separation and automatic slag scraping.</li>
         </ol>
         <p class="small">Upstream equipment (meat grinder, vacuum tumbler, mixer) and downstream equipment (spiral IQF freezer, metal detector, multi-head weigher) are integrated to complete the plant flow.</p>
 
@@ -769,10 +748,10 @@ nugget_body = f'''<section class="page-hero">
               <tr><th>Stage</th><th>400 mm Line</th><th>600 mm Line</th></tr>
             </thead>
             <tbody>
-              <tr><td class="model-cell">Forming</td><td>CXJ400 (11 kW · 200–600 kg/h ref.)</td><td>CXJ600 (15.12 kW · 500–1,000 kg/h ref.)</td></tr>
-              <tr><td class="model-cell">Preduster</td><td>SFJ400 (3.7 kW · 3–15 m/min)</td><td>SFJ600 (4.4 kW · 3–15 m/min)</td></tr>
-              <tr><td class="model-cell">Battering</td><td>NJJ400 (1.3 kW · 3–15 m/min)</td><td>NJJ600 (2.2 kW · 3–15 m/min)</td></tr>
-              <tr><td class="model-cell">Breading</td><td>SXJ400 (2.55 kW · 3–15 m/min)</td><td>SXJ600-I (4.2 kW · 3–15 m/min)</td></tr>
+              <tr><td class="model-cell">Forming</td><td>CXJ400 ([[CXJ400.功率]] · [[CXJ400.产能]] ref.)</td><td>CXJ600 ([[CXJ600.功率]] · [[CXJ600.产能]] ref.)</td></tr>
+              <tr><td class="model-cell">Preduster</td><td>SFJ400 ([[SFJ400.功率]] · [[SFJ400.网带速度]])</td><td>SFJ600 ([[SFJ600.功率]] · [[SFJ600.网带速度]])</td></tr>
+              <tr><td class="model-cell">Battering</td><td>NJJ400 ([[NJJ400.功率]] · [[NJJ400.网带速度]])</td><td>NJJ600 ([[NJJ600.功率]] · [[NJJ600.网带速度]])</td></tr>
+              <tr><td class="model-cell">Breading</td><td>SXJ400 ([[SXJ400.功率]] · [[SXJ400.网带速度]])</td><td>SXJ600-I ([[SXJ600-I.功率]] · [[SXJ600-I.网带速度]])</td></tr>
               <tr><td class="model-cell">Frying</td><td>BKL Series (custom length &amp; heat)</td><td>BKL Series (custom length &amp; heat)</td></tr>
             </tbody>
           </table>
@@ -781,7 +760,7 @@ nugget_body = f'''<section class="page-hero">
         <h2 id="utilities">Utility &amp; site checklist before quotation</h2>
         <ul>
           <li><strong>Electrical supply:</strong> Confirm voltage, phase and frequency (e.g. 380V/50Hz, 400V/50Hz, 415V/50Hz or 480V/60Hz).</li>
-          <li><strong>Compressed air &amp; water:</strong> CXJ400 / CXJ600 require 6 bar compressed air and 2 bar water connections.</li>
+          <li><strong>Compressed air &amp; water:</strong> CXJ400 / CXJ600 require [[CXJ400=CXJ600.气源]] compressed air and [[CXJ400=CXJ600.水压]] water connections.</li>
           <li><strong>Fryer heating utility:</strong> Specify electric, natural gas/LPG, steam or thermal oil availability, plus exhaust hood ducting.</li>
           <li><strong>Raw material spec:</strong> Target piece weight (e.g. 18–25 g), core meat temperature (typically chilled near 0°C to −2°C for crisp forming) and coating recipe (tempura vs breading).</li>
         </ul>
@@ -822,7 +801,6 @@ write_page(
             "@context": "https://schema.org",
             "@type": "TechArticle",
             "headline": "Chicken Nugget Production Line Guide (400 mm & 600 mm)",
-            "dateModified": UPDATED,
             "author": {"@id": f"{MAIN_SITE}/#organization"},
             "publisher": {"@id": f"{MAIN_SITE}/#organization"},
         },
@@ -840,7 +818,7 @@ patty_body = f'''<section class="page-hero">
     <span class="eyebrow">Line Guide 02</span>
     <h1>Burger &amp; plant-based <em>patty line.</em></h1>
     <p class="lead">Automated patty lines prioritize shape integrity, fiber preservation and tight piece-weight control across beef, chicken, fish and plant-based mixes.</p>
-    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Max Diameter: 150 mm (CXJ400: 135 mm)</span><span>Thickness: 6–40 mm (CXJ400: 6–25 mm)</span></div>
+    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Max Diameter: [[CXJ100=CXJ600.最大直径]] (CXJ400: [[CXJ400.最大直径]])</span><span>Thickness: [[CXJ100=CXJ600.厚度]] (CXJ400: [[CXJ400.厚度]])</span></div>
   </div>
 </section>
 
@@ -848,7 +826,7 @@ patty_body = f'''<section class="page-hero">
   <div class="container">
     <div class="prose" style="margin-inline:auto;">
       <div class="answer-lead">
-        <strong>Direct answer:</strong> BKT CXJ-series forming machines produce burger patties from <strong>6 to 40 mm thick</strong> up to <strong>150 mm in diameter</strong> on CXJ100 and CXJ600; the 400 mm <strong>CXJ400</strong> is rated for 6–25 mm thickness and a 135 mm maximum diameter. For higher hourly volume and delicate beef or plant-based fibers, the 4-screw feeding design on the <strong>CXJ600</strong> minimizes shear cutting while maintaining published weight error at <strong>≤1%</strong>.
+        <strong>Direct answer:</strong> BKT CXJ-series forming machines produce burger patties from <strong>[[CXJ100=CXJ600.厚度.下限]] to [[CXJ100=CXJ600.厚度.上限]] mm thick</strong> up to <strong>[[CXJ100=CXJ600.最大直径]] in diameter</strong> on CXJ100 and CXJ600; the 400 mm <strong>CXJ400</strong> is rated for [[CXJ400.厚度]] thickness and a [[CXJ400.最大直径]] maximum diameter. For higher hourly volume and delicate beef or plant-based fibers, the 4-screw feeding design on the <strong>CXJ600</strong> minimizes shear cutting while maintaining published weight error at <strong>≤[[CXJ600.克重误差上限]]</strong>.
       </div>
 
       <h2>Two distinct process paths</h2>
@@ -864,9 +842,9 @@ patty_body = f'''<section class="page-hero">
             <tr><th>Model</th><th>Belt Width</th><th>Feeding System</th><th>Published Output</th><th>Key Patty Parameters</th></tr>
           </thead>
           <tbody>
-            <tr><td class="model-cell">CXJ100</td><td class="mono">100 mm</td><td>Compact hopper (30 L)</td><td class="mono">~35 pcs/min (~2,100 pcs/h)</td><td>0.55 kW · 6–40 mm thick · max Ø150 mm · 100 kg</td></tr>
-            <tr><td class="model-cell">CXJ400</td><td class="mono">400 mm</td><td>Spiral feeding</td><td class="mono">200–600 kg/h</td><td>11 kW · 6–25 mm thick · max Ø135 mm · 3–15 MPa · weight error ≤1% · 15–55 strokes/min · air 6 bar / water 2 bar</td></tr>
-            <tr><td class="model-cell">CXJ600</td><td class="mono">600 mm</td><td>4-screw feeding</td><td class="mono">500–1,000 kg/h</td><td>15.12 kW · 6–40 mm thick · max Ø150 mm · 3–15 MPa · weight error ≤1% · 15–60 strokes/min</td></tr>
+            <tr><td class="model-cell">CXJ100</td><td class="mono">100 mm</td><td>Compact hopper ([[CXJ100.料斗]])</td><td class="mono">~[[CXJ100.每分钟片数]] pcs/min (~[[CXJ100.每小时片数]] pcs/h)</td><td>[[CXJ100.功率]] · [[CXJ100.厚度]] thick · max Ø[[CXJ100.最大直径]] · [[CXJ100.净重]]</td></tr>
+            <tr><td class="model-cell">CXJ400</td><td class="mono">400 mm</td><td>Spiral feeding</td><td class="mono">[[CXJ400.产能]]</td><td>[[CXJ400.功率]] · [[CXJ400.厚度]] thick · max Ø[[CXJ400.最大直径]] · [[CXJ400.填充压力]] · weight error ≤[[CXJ400.克重误差上限]] · [[CXJ400.冲次]] strokes/min · air [[CXJ400.气源]] / water [[CXJ400.水压]]</td></tr>
+            <tr><td class="model-cell">CXJ600</td><td class="mono">600 mm</td><td>4-screw feeding</td><td class="mono">[[CXJ600.产能]]</td><td>[[CXJ600.功率]] · [[CXJ600.厚度]] thick · max Ø[[CXJ600.最大直径]] · [[CXJ600.填充压力]] · weight error ≤[[CXJ600.克重误差上限]] · [[CXJ600.冲次]] strokes/min</td></tr>
           </tbody>
         </table>
       </div>
@@ -888,7 +866,7 @@ patty_body = f'''<section class="page-hero">
           <ul>
             <li>Very coarse whole-muscle chunk mixes requiring intact steak appearance</li>
             <li>Warm or excessively wet batters lacking chilling before forming</li>
-            <li>Patties exceeding 150 mm diameter, or 135 mm / 25 mm thick on CXJ400 (requires custom engineering check)</li>
+            <li>Patties exceeding [[CXJ100=CXJ600.最大直径]] diameter, or [[CXJ400.最大直径]] / [[CXJ400.厚度.上限]] mm thick on CXJ400 (requires custom engineering check)</li>
           </ul>
         </div>
       </div>
@@ -908,7 +886,6 @@ write_page(
             "@context": "https://schema.org",
             "@type": "TechArticle",
             "headline": "Burger and Plant-Based Patty Production Line Guide",
-            "dateModified": UPDATED,
             "author": {"@id": f"{MAIN_SITE}/#organization"},
             "publisher": {"@id": f"{MAIN_SITE}/#organization"},
         },
@@ -976,7 +953,6 @@ write_page(
             "@context": "https://schema.org",
             "@type": "TechArticle",
             "headline": "Breaded Shrimp and Seafood Coating Line Guide",
-            "dateModified": UPDATED,
             "author": {"@id": f"{MAIN_SITE}/#organization"},
             "publisher": {"@id": f"{MAIN_SITE}/#organization"},
         },
@@ -1001,7 +977,7 @@ eq_body = f'''<section class="page-hero">
 <section class="section">
   <div class="container">
     <div class="filter-bar" role="group" aria-label="Filter equipment by category">
-      <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Models (15)</button>
+      <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Models ([[数量.机型]])</button>
       <button class="filter-btn" type="button" data-filter="forming" aria-pressed="false">Forming · CXJ</button>
       <button class="filter-btn" type="button" data-filter="predust" aria-pressed="false">Preduster · SFJ</button>
       <button class="filter-btn" type="button" data-filter="batter" aria-pressed="false">Battering · NJJ</button>
@@ -1071,8 +1047,8 @@ form_body = f'''<section class="page-hero">
     {render_breadcrumbs(form_bc)}
     <span class="eyebrow">CXJ Series</span>
     <h1>Automatic food <em>forming machines.</em></h1>
-    <p class="lead">BKT CXJ formers convert chilled minced meat, poultry, seafood or vegetable mixtures into uniform nuggets, patties, rings and custom shapes with adjustable thickness (6–40 mm; 6–25 mm on CXJ400).</p>
-    <div class="page-meta"><span>Models: CXJ100 · CXJ400 · CXJ600</span><span>Max Patty Ø: 150 mm (CXJ400: 135 mm)</span><span>SUS304</span></div>
+    <p class="lead">BKT CXJ formers convert chilled minced meat, poultry, seafood or vegetable mixtures into uniform nuggets, patties, rings and custom shapes with adjustable thickness ([[CXJ100=CXJ600.厚度]]; [[CXJ400.厚度]] on CXJ400).</p>
+    <div class="page-meta"><span>Models: CXJ100 · CXJ400 · CXJ600</span><span>Max Patty Ø: [[CXJ100=CXJ600.最大直径]] (CXJ400: [[CXJ400.最大直径]])</span><span>SUS304</span></div>
   </div>
 </section>
 
@@ -1092,9 +1068,9 @@ form_body = f'''<section class="page-hero">
     <div class="prose" style="margin-top:2.8rem;">
       <h2>Key engineering differences across models</h2>
       <ul>
-        <li><strong>CXJ100 (Compact / Pilot):</strong> 30 L feed box, 0.55 kW drive, 100 kg net weight — built for test kitchens, restaurants, central kitchens and recipe development before scaling to 400/600 mm lines.</li>
-        <li><strong>CXJ400 (Mid-Scale Industrial):</strong> 400 mm belt width, 11 kW power, spiral feeding system and 15–55 strokes/min rated at 200–600 kg/h reference output, for products 6–25 mm thick and up to 135 mm in diameter. Filling pressure is 3–15 MPa and published weight error ≤ 1%. Requires 6 bar air and 2 bar water utilities.</li>
-        <li><strong>CXJ600 (High-Capacity Industrial):</strong> 600 mm belt width, 15.12 kW power, 4-screw feeding system (reduces mechanical cutting of raw fibers), 3–15 MPa filling pressure and published weight error ≤ 1% at 500–1,000 kg/h reference output.</li>
+        <li><strong>CXJ100 (Compact / Pilot):</strong> [[CXJ100.料斗]] feed box, [[CXJ100.功率]] drive, [[CXJ100.净重]] net weight — built for test kitchens, restaurants, central kitchens and recipe development before scaling to 400/600 mm lines.</li>
+        <li><strong>CXJ400 (Mid-Scale Industrial):</strong> 400 mm belt width, [[CXJ400.功率]] power, spiral feeding system and [[CXJ400.冲次]] strokes/min rated at [[CXJ400.产能]] reference output, for products [[CXJ400.厚度]] thick and up to [[CXJ400.最大直径]] in diameter. Filling pressure is [[CXJ400.填充压力]] and published weight error ≤ [[CXJ400.克重误差上限]]. Requires [[CXJ400.气源]] air and [[CXJ400.水压]] water utilities.</li>
+        <li><strong>CXJ600 (High-Capacity Industrial):</strong> 600 mm belt width, [[CXJ600.功率]] power, 4-screw feeding system (reduces mechanical cutting of raw fibers), [[CXJ600.填充压力]] filling pressure and published weight error ≤ [[CXJ600.克重误差上限]] at [[CXJ600.产能]] reference output.</li>
       </ul>
 
       <h2>Mold customization &amp; maintenance</h2>
@@ -1122,9 +1098,9 @@ write_page(
             "description": "Automatic patty and chicken nugget forming machines spanning 100 mm, 400 mm and 600 mm belt widths (CXJ100, CXJ400, CXJ600).",
             "additionalProperty": [
                 {"@type": "PropertyValue", "name": "Belt Width Options", "value": "100 / 400 / 600 mm"},
-                {"@type": "PropertyValue", "name": "Product Thickness Range", "value": "6–40 mm (CXJ400: 6–25 mm)"},
-                {"@type": "PropertyValue", "name": "Max Patty Diameter", "value": "150 mm (CXJ400: 135 mm)"},
-                {"@type": "PropertyValue", "name": "Weight Error (CXJ400 / CXJ600)", "value": "≤ 1%"},
+                {"@type": "PropertyValue", "name": "Product Thickness Range", "value": "[[CXJ100=CXJ600.厚度]] (CXJ400: [[CXJ400.厚度]])"},
+                {"@type": "PropertyValue", "name": "Max Patty Diameter", "value": "[[CXJ100=CXJ600.最大直径]] (CXJ400: [[CXJ400.最大直径]])"},
+                {"@type": "PropertyValue", "name": "Weight Error (CXJ400 / CXJ600)", "value": "≤ [[CXJ400=CXJ600.克重误差上限]]"},
             ],
         },
     ],
@@ -1141,7 +1117,7 @@ coat_body = f'''<section class="page-hero">
     <span class="eyebrow">SFJ · NJJ · SXJ Series</span>
     <h1>Predusting, battering &amp; <em>breading systems.</em></h1>
     <p class="lead">Matched 200, 300, 400 and 600 mm modular coating equipment engineered to deliver repeatable pick-up rates with minimal powder dusting and crumb breakage.</p>
-    <div class="page-meta"><span>Belt Widths: 200–600 mm</span><span>VFD Speed: 3–15 m/min</span><span>SUS304</span></div>
+    <div class="page-meta"><span>Belt Widths: 200–600 mm</span><span>VFD Speed: [[SFJ400=NJJ400=SXJ400.网带速度]]</span><span>SUS304</span></div>
   </div>
 </section>
 
@@ -1233,7 +1209,7 @@ fry_body = f'''<section class="page-hero">
     <span class="eyebrow">BKL Series</span>
     <h1>Continuous industrial <em>frying systems.</em></h1>
     <p class="lead">Continuous fryers are engineered around plant heating utilities, target oil turnover and frying dwell time — balancing golden coating color, core cook temperature and clean oil life.</p>
-    <div class="page-meta"><span>Dwell Time: 15 s – 15 min</span><span>Electric · Gas · Steam · Thermal Oil</span><span>SUS304</span></div>
+    <div class="page-meta"><span>Dwell Time: [[BKL.最短停留秒数]] s – [[BKL.最长停留分钟]] min</span><span>Electric · Gas · Steam · Thermal Oil</span><span>SUS304</span></div>
   </div>
 </section>
 
@@ -1241,14 +1217,14 @@ fry_body = f'''<section class="page-hero">
   <div class="container">
     <div class="prose" style="margin-inline:auto;">
       <div class="answer-lead">
-        <strong>Direct answer:</strong> BKT <strong>BKL Series continuous fryers</strong> (including larger line configurations such as BKL-2000) combine an <strong>oil-water mixture residue-leaching structure</strong>, automatic slag scraping and VFD belt speed control covering <strong>15 seconds to 15 minutes</strong> of frying time. Heating energy (electric, gas, steam or thermal oil) is configured to each factory.
+        <strong>Direct answer:</strong> BKT <strong>BKL Series continuous fryers</strong> (including larger line configurations such as BKL-2000) combine an <strong>oil-water mixture residue-leaching structure</strong>, automatic slag scraping and VFD belt speed control covering <strong>[[BKL.最短停留秒数]] seconds to [[BKL.最长停留分钟]] minutes</strong> of frying time. Heating energy (electric, gas, steam or thermal oil) is configured to each factory.
       </div>
 
       <h2>Core design elements</h2>
       <ul>
         <li><strong>Oil-water mixture separation:</strong> Heavy crumb fines settle into the lower water layer below the hot oil zone, limiting carbonization and reducing oil darkening compared with unseparated batch tanks.</li>
         <li><strong>Automatic slag-scraping system:</strong> Continuously discharges settled batter and crumb debris so operators maintain cleaner oil across long production shifts.</li>
-        <li><strong>Variable frequency speed control:</strong> Synchronizes mesh-belt residence time precisely from par-frying coated nuggets (tens of seconds) to deeper snack cooking (up to 15 minutes).</li>
+        <li><strong>Variable frequency speed control:</strong> Synchronizes mesh-belt residence time precisely from par-frying coated nuggets (tens of seconds) to deeper snack cooking (up to [[BKL.最长停留分钟]] minutes).</li>
         <li><strong>Energy source adaptability:</strong> Custom heat-exchanger and burner layouts accommodate electric elements, natural gas/LPG, steam or external thermal-oil boilers.</li>
       </ul>
 
@@ -1272,7 +1248,7 @@ fry_body = f'''<section class="page-hero">
 write_page(
     "/equipment/frying-cooking/",
     "BKL Continuous Industrial Fryers — BKT Specifications",
-    "BKT BKL Series continuous fryers: oil-water separation, auto slag scraping, 15 s–15 min dwell control and electric/gas/steam heating.",
+    "BKT BKL Series continuous fryers: oil-water separation, auto slag scraping, [[BKL.最短停留秒数]] s–[[BKL.最长停留分钟]] min dwell control and electric/gas/steam heating.",
     fry_body,
     [
         breadcrumb_ld(fry_bc),
@@ -1284,7 +1260,7 @@ write_page(
             "manufacturer": {"@id": f"{MAIN_SITE}/#organization"},
             "category": "Industrial Continuous Fryer",
             "material": "SUS304 stainless steel",
-            "description": "Continuous frying line with oil-water separation, automatic slag scraping, VFD 15 s–15 min residence control and electric, gas, steam or thermal-oil heating.",
+            "description": "Continuous frying line with oil-water separation, automatic slag scraping, VFD [[BKL.最短停留秒数]] s–[[BKL.最长停留分钟]] min residence control and electric, gas, steam or thermal-oil heating.",
         },
     ],
 )
@@ -1306,24 +1282,7 @@ guides_body = f'''<section class="page-hero">
 <section class="section">
   <div class="container">
     <div class="grid-3">
-      <a class="card" href="/guides/how-to-choose-breading-machine/" data-reveal>
-        <div class="card-index"><span>GUIDE 01</span><span class="card-tag">Selection</span></div>
-        <h2 class="card-title">How to Choose an Industrial Breading Machine</h2>
-        <p>Match belt width, crumb handling mechanics and recirculation style to fine flour, dry free-flowing crumbs, Japanese Panko or fresh moist crumbs.</p>
-        <div class="card-foot"><span>Read guide · 5 min</span><span class="go">→</span></div>
-      </a>
-      <a class="card" href="/guides/coating-pickup-rate-control/" data-reveal data-delay="80">
-        <div class="card-index"><span>GUIDE 02</span><span class="card-tag">Process Yield</span></div>
-        <h2 class="card-title">Coating Pick-Up Rate Control &amp; Waste Reduction</h2>
-        <p>Diagnose flaking, bald spots, excess oil absorption and rising flour costs across predust, batter, breading and fryer transitions.</p>
-        <div class="card-foot"><span>Read guide · 5 min</span><span class="go">→</span></div>
-      </a>
-      <a class="card" href="/guides/cxj400-vs-cxj600/" data-reveal data-delay="160">
-        <div class="card-index"><span>GUIDE 03</span><span class="card-tag">Comparison</span></div>
-        <h2 class="card-title">CXJ400 vs CXJ600: Which Former Fits?</h2>
-        <p>Compare output, thickness, diameter and line width, then estimate how many pieces per stroke your product needs.</p>
-        <div class="card-foot"><span>Read guide · 4 min</span><span class="go">→</span></div>
-      </a>
+{articles.cards("en", "Read guide · {} min")}
     </div>
   </div>
 </section>
@@ -1339,342 +1298,36 @@ write_page(
 
 
 # =====================================================================
-# PAGE 11: /guides/how-to-choose-breading-machine/
+# PAGES 11+: /guides/<slug>/ — one per file in content/文章/
 # =====================================================================
-g1_bc = [("Home", "/"), ("Guides", "/guides/"), ("How to Choose a Breading Machine", "/guides/how-to-choose-breading-machine/")]
-g1_body = f'''<section class="page-hero">
-  <div class="container">
-    {render_breadcrumbs(g1_bc)}
-    <span class="eyebrow">Selection Guide 01</span>
-    <h1>How to choose an industrial <em>breading machine.</em></h1>
-    <p class="lead">Selecting a breader by belt width alone is the most common mistake in coated-food capex. Start with crumb particle behavior, then lock in belt width, upstream line speed and washdown access.</p>
-    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Reading Time: 5 min</span></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="split-layout">
-      <aside class="sticky-col">
-        <div class="toc-box">
-          <p class="toc-title">On this page</p>
-          <ul class="toc-list">
-            <li><a href="#step1">1. Classify your crumb</a></li>
-            <li><a href="#step2">2. Match belt width</a></li>
-            <li><a href="#step3">3. Inspect air-knife &amp; recycle</a></li>
-            <li><a href="#mistakes">Common purchasing mistakes</a></li>
-            <li><a href="#rfq">Pre-RFQ checklist</a></li>
-          </ul>
-        </div>
-      </aside>
-      <article class="prose">
-        <div class="answer-lead">
-          <strong>Direct answer:</strong> Choose an industrial breading machine in three order-locked steps: <strong>(1) match the crumb-feeding mechanism to your exact crumb type</strong> (fine, dry Panko or fresh moist), <strong>(2) size belt width to match your upstream former and fryer</strong> (commonly 300, 400 or 600 mm), and <strong>(3) validate flake breakage and pick-up rate in a live trial run</strong> before approving build.
-        </div>
-
-        <h2 id="step1">1. Classify your crumb before looking at model numbers</h2>
-        <ul>
-          <li><strong>Free-flowing dry crumbs / flour blends:</strong> Flow reliably through standard curtains and tunnel applicators (e.g. SXJ300 / SXJ400 / SXJ600-I).</li>
-          <li><strong>Japanese Panko (coarse needle flakes):</strong> Fragile and directional; require gentle recycling paths so flakes aren't ground down to dust within an hour.</li>
-          <li><strong>Fresh moist crumbs:</strong> Prone to bridging and caking; verify specialized agitation and hopper exit geometry rather than assuming a dry-crumb breader works unmodified.</li>
-        </ul>
-
-        <h2 id="step2">2. Match belt width to line bottleneck</h2>
-        <p>Running a 600 mm breader downstream of a 400 mm batter applicator adds unused metal, larger sanitation footprint and extra crumb inventory without boosting real output. Keep one uniform lane width across forming, predusting, battering, breading and frying wherever floor space allows.</p>
-
-        <h2 id="step3">3. Inspect air-knife control &amp; crumb recycling</h2>
-        <p>Look for independent speed control (VFD), easy crumb-level monitoring, gentle pressure rollers to press coating onto battered surfaces and fast side-access covers so sanitation crews can clear damp batter clumps inside the crumb bed between shifts.</p>
-
-        <h2 id="mistakes">Common purchasing mistakes to avoid</h2>
-        <ul>
-          <li>Buying purely on kg/h brochure headline without specifying piece weight and spacing.</li>
-          <li>Running wet tempura batter too heavily into a breader without an adjustable air blow-off knife — wet drips quickly turn dry crumb beds into paste.</li>
-          <li>Forgetting ceiling height, door clearance and electrical standard (480V/60Hz vs 380V/50Hz) during layout sign-off.</li>
-        </ul>
-
-        <h2 id="rfq">Pre-RFQ data checklist</h2>
-        <p>Send these five inputs to receive an accurate quote: (1) target finished SKU &amp; piece weight, (2) target hourly output (kg/h), (3) crumb brand/mesh photo or sample, (4) upstream &amp; downstream belt widths and heights, and (5) plant voltage &amp; sanitation requirements.</p>
-      </article>
-    </div>
-  </div>
-</section>
-{cta_band("Ready to compare SXJ300 / 400 / 600-I?", "SXJ300 / 400 / 600-I")}'''
-
-write_page(
-    "/guides/how-to-choose-breading-machine/",
-    "How to Choose an Industrial Breading Machine — BKT Guide",
-    "Buyer guide to choosing an industrial breading machine for fine crumbs, Panko or fresh moist crumbs, plus belt sizing and RFQ checklist.",
-    g1_body,
-    [
-        breadcrumb_ld(g1_bc),
-        {
-            "@context": "https://schema.org",
-            "@type": "TechArticle",
-            "headline": "How to Choose an Industrial Breading Machine",
-            "dateModified": UPDATED,
-            "author": {"@id": f"{MAIN_SITE}/#organization"},
-            "publisher": {"@id": f"{MAIN_SITE}/#organization"},
-        },
-    ],
-)
-
-
-# =====================================================================
-# PAGE 12: /guides/coating-pickup-rate-control/
-# =====================================================================
-g2_bc = [("Home", "/"), ("Guides", "/guides/"), ("Coating Pick-Up Rate Control", "/guides/coating-pickup-rate-control/")]
-g2_body = f'''<section class="page-hero">
-  <div class="container">
-    {render_breadcrumbs(g2_bc)}
-    <span class="eyebrow">Process Guide 02</span>
-    <h1>Coating pick-up rate <em>control &amp; yield.</em></h1>
-    <p class="lead">Small swings in flour, batter or crumb pick-up quickly erode margins on high-volume nugget and seafood lines. Here are the key mechanical and recipe levers to stabilize yield.</p>
-    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Reading Time: 5 min</span></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="prose" style="margin-inline:auto;">
-      <div class="answer-lead">
-        <strong>Direct answer:</strong> Coating pick-up rate is measured as <strong>(coated weight − raw weight) ÷ coated weight × 100%</strong>. On continuous lines, stabilize it by locking in four variables together: <strong>core meat temperature, predust coverage, batter viscosity (temperature-stabilized) and air-knife blow-off intensity</strong> before entering the breader.
-      </div>
-
-      <h2>Diagnostic table: symptom → root cause → adjustment</h2>
-      <div class="table-wrap">
-        <table class="spec-table">
-          <thead><tr><th>Line Symptom</th><th>Likely Root Cause</th><th>First Adjustment</th></tr></thead>
-          <tbody>
-            <tr><td class="model-cell">Coating peels off after frying</td><td>Wet surface entering batter or steam blowout</td><td>Verify uniform SFJ predust layer &amp; lower raw surface moisture</td></tr>
-            <tr><td class="model-cell">Pick-up jumps late in shift</td><td>Batter warming up &amp; thickening over time</td><td>Stabilize chilled batter temperature and monitor viscosity cup regularly</td></tr>
-            <tr><td class="model-cell">Crumb bed turns into clumps</td><td>Excess liquid batter dragging into SXJ hopper</td><td>Increase NJJ blow-off air knife angle/pressure &amp; lengthen drip gap</td></tr>
-            <tr><td class="model-cell">Too much fine dust in Panko</td><td>Aggressive auger recirculation or damp feed</td><td>Reduce recirculation speed &amp; verify crumb screen mesh aperture</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>How to run a meaningful factory trial</h2>
-      <ol>
-        <li>Weigh 20–30 naked pieces at the start of the trial and record exact core temperature.</li>
-        <li>Record belt speed (m/min), batter temperature and viscosity reading.</li>
-        <li>Weigh the same sample count after predust, after batter, after breading and after par-frying.</li>
-        <li>Photograph bottom coverage and cut a cross-section to inspect adhesion and voids before signing off.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-{cta_band("Verify pick-up rate in our Zhucheng trial lab", "Zhucheng trial lab")}'''
-
-write_page(
-    "/guides/coating-pickup-rate-control/",
-    "Coating Pick-Up Rate Control Guide for Industrial Lines — BKT",
-    "Practical troubleshooting table and factory trial protocol to stabilize flour, batter and crumb pick-up rate on continuous food coating lines.",
-    g2_body,
-    [
-        breadcrumb_ld(g2_bc),
-        {
-            "@context": "https://schema.org",
-            "@type": "TechArticle",
-            "headline": "Coating Pick-Up Rate Control & Waste Reduction",
-            "dateModified": UPDATED,
-            "author": {"@id": f"{MAIN_SITE}/#organization"},
-            "publisher": {"@id": f"{MAIN_SITE}/#organization"},
-        },
-    ],
-)
-
-
-# =====================================================================
-# PAGE 13: /guides/cxj400-vs-cxj600/
-# =====================================================================
-g3_bc = [("Home", "/"), ("Guides", "/guides/"), ("CXJ400 vs CXJ600", "/guides/cxj400-vs-cxj600/")]
-G3_FAQ = [
-    ("Is the CXJ600 more accurate than the CXJ400?",
-     "No. Both publish a weight error of 1% or less. Real portion weight also depends on raw-material temperature and mold fill, so test with your own mix."),
-    ("Can the CXJ400 make a 150 mm burger patty?",
-     "No. The CXJ400 is limited to 135 mm in diameter and 25 mm in thickness. The CXJ600 forms patties up to 150 mm in diameter and 40 mm thick."),
-    ("Can I start with a CXJ400 and move to a CXJ600 later?",
-     "Yes, but plan for the whole line. The CXJ600 discharges onto a 600 mm belt, so 400 mm predusting, battering and breading machines would have to be replaced or fed through a transfer conveyor."),
-    ("What if I need less than 200 kg/h?",
-     "Look at the CXJ100 instead: 100 mm belt, about 35 pieces per minute, 0.55 kW and patties up to 150 mm. It suits test kitchens, restaurants and small plants."),
-]
-g3_faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in G3_FAQ)
-g3_body = f'''<section class="page-hero">
-  <div class="container">
-    {render_breadcrumbs(g3_bc)}
-    <span class="eyebrow">Selection Guide 03</span>
-    <h1>CXJ400 vs CXJ600: <em>which former fits?</em></h1>
-    <p class="lead">Both machines fill, form and discharge automatically, and both publish the same portion accuracy. What separates them is product size, hourly output and the belt width of the line behind them.</p>
-    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Reading Time: 4 min</span></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="prose" style="margin-inline:auto;">
-      <div class="answer-lead">
-        <strong>Direct answer:</strong> Choose the <strong>CXJ400</strong> for 200–600 kg/h when every product is at most 25 mm thick and 135 mm in diameter. Choose the <strong>CXJ600</strong> for 500–1,000 kg/h, or whenever a product is up to 40 mm thick or 150 mm in diameter. Accuracy does not separate them: <strong>both publish a weight error of ≤1%</strong>.
-      </div>
-
-      <h2>Side-by-side specifications</h2>
-      <div class="table-wrap">
-        <table class="spec-table spec-table--compare">
-          <thead><tr><th>Item</th><th>CXJ400</th><th>CXJ600</th></tr></thead>
-          <tbody>
-            <tr class="group-row"><th colspan="3" scope="colgroup">Where they differ</th></tr>
-            <tr><td class="model-cell">Belt width</td><td>400 mm</td><td>600 mm</td></tr>
-            <tr><td class="model-cell">Reference output</td><td>200–600 kg/h</td><td>500–1,000 kg/h</td></tr>
-            <tr><td class="model-cell">Product thickness</td><td>6–25 mm</td><td>6–40 mm</td></tr>
-            <tr><td class="model-cell">Max. diameter</td><td>135 mm</td><td>150 mm</td></tr>
-            <tr><td class="model-cell">Feeding system</td><td>Spiral</td><td>Four-screw, with less shearing of the raw material</td></tr>
-            <tr><td class="model-cell">Speed</td><td>15–55 strokes/min</td><td>15–60 strokes/min</td></tr>
-            <tr><td class="model-cell">Power</td><td>11 kW</td><td>15.12 kW</td></tr>
-            <tr><td class="model-cell">Dimensions (L × W × H)</td><td>3700 × 1200 × 2700 mm</td><td>3700 × 1400 × 2700 mm</td></tr>
-            <tr class="group-row"><th colspan="3" scope="colgroup">The same on both</th></tr>
-            <tr><td class="model-cell">Weight error</td><td>≤1%</td><td>≤1%</td></tr>
-            <tr><td class="model-cell">Filling pressure</td><td>3–15 MPa</td><td>3–15 MPa</td></tr>
-            <tr><td class="model-cell">Air / water supply</td><td>6 bar / 2 bar</td><td>6 bar / 2 bar</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="small">Reference values from the official <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj400-forming-machine/" rel="noopener">CXJ400</a> and <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj600-forming-machine/" rel="noopener">CXJ600</a> pages, checked on 22 December 2026; the CXJ600 dimensions are the latest figures from the factory. Confirm the nameplate and layout drawing before ordering.</p>
-
-      <h2>Decide in this order</h2>
-      <ol>
-        <li><strong>Product size:</strong> Anything thicker than 25 mm or wider than 135 mm rules out the CXJ400, whatever the output.</li>
-        <li><strong>Hourly output:</strong> Below 500 kg/h, the CXJ400 covers the range. Above 600 kg/h, you need the CXJ600.</li>
-        <li><strong>The 500–600 kg/h overlap:</strong> Both can do it. Let expected growth, texture and the belt width of your existing machines decide. Four-screw feeding shears the raw material less, which helps keep a natural bite.</li>
-      </ol>
-      <div class="fit-grid">
-        <div class="fit-box fit-box--yes">
-          <h3>Choose the CXJ400 if</h3>
-          <ul>
-            <li>You make nuggets, hash browns or patties up to 135 mm</li>
-            <li>Your target is 200–500 kg/h</li>
-            <li>The rest of your line runs on a 400 mm belt</li>
-          </ul>
-        </div>
-        <div class="fit-box fit-box--no">
-          <h3>Choose the CXJ600 if</h3>
-          <ul>
-            <li>You make thick or large patties, up to 40 mm and 150 mm</li>
-            <li>Your target is above 600 kg/h, or will be soon</li>
-            <li>You are planning a new 600 mm line</li>
-          </ul>
-        </div>
-      </div>
-
-      <h2>How many pieces per stroke do you need?</h2>
-      <p>Rated output only means something once you know the piece weight. This estimate shows how many pieces the mold must release per stroke:</p>
-      <p><strong>Pieces per stroke = kg/h × 1,000 ÷ piece weight (g) ÷ 60 ÷ strokes per minute</strong></p>
-      <div class="table-wrap">
-        <table class="spec-table spec-table--compare">
-          <thead><tr><th>Example at 50 strokes/min</th><th>Pieces per minute</th><th>Pieces per stroke</th></tr></thead>
-          <tbody>
-            <tr><td class="model-cell">20 g nugget, 400 kg/h</td><td>333</td><td>7</td></tr>
-            <tr><td class="model-cell">100 g patty, 600 kg/h</td><td>100</td><td>2</td></tr>
-            <tr><td class="model-cell">25 g nugget, 800 kg/h</td><td>533</td><td>11</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="small">Calculated estimates, rounded up, without stops or rejects. They are not machine ratings. The mold drawing for your product sets the real number of cavities.</p>
-
-      <h2>The former sets the belt width of the line</h2>
-      <p>A CXJ400 feeds SFJ400, NJJ400 and SXJ400 coating machines. A CXJ600 feeds SFJ600, NJJ600 and SXJ600-I. The reference power of those four machines adds up to <strong>18.55 kW</strong> on 400 mm and <strong>25.92 kW</strong> on 600 mm, before the fryer and conveyors.</p>
-      <p>Changing the former later usually means changing the machines behind it, so size it for the output you expect in two or three years. Floor space differs little: both machines are 3.7 m long, and the CXJ600 is 1.4 m wide against 1.2 m. Both stand 2.7 m tall, so check your ceiling height.</p>
-
-      <h2>Common questions</h2>
-      {g3_faq_html}
-    </div>
-  </div>
-</section>
-{cta_band("Not sure which former fits your product?", "your product", "Send your product drawing or photo, piece weight, target output (kg/h) and plant voltage. We can test your raw material in Zhucheng and share the video.")}'''
-
-write_page(
-    "/guides/cxj400-vs-cxj600/",
-    "CXJ400 vs CXJ600: Which Food Forming Machine to Choose — BKT",
-    "CXJ400 or CXJ600? Compare output, thickness, diameter, power and matching line width, with a pieces-per-stroke estimate for your product.",
-    g3_body,
-    [
-        breadcrumb_ld(g3_bc),
-        {
-            "@context": "https://schema.org",
-            "@type": "TechArticle",
-            "headline": "CXJ400 vs CXJ600: Which Food Forming Machine to Choose",
-            "author": {"@id": f"{MAIN_SITE}/#organization"},
-            "publisher": {"@id": f"{MAIN_SITE}/#organization"},
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in G3_FAQ],
-        },
-    ],
-)
+for article in articles.ARTICLES:
+    text = article["en"]
+    article_bc = [("Home", "/"), ("Guides", "/guides/"), (html.escape(text["short"], quote=False), article["path"])]
+    main = articles.main_html(article, "en", seo_parts.PAGE_DATE, page_parts.split_layout, page_parts.CENTERED_PROSE)
+    write_page(
+        article["path"],
+        html.escape(text["page_title"]),
+        html.escape(text["搜索描述"]),
+        f'<section class="page-hero"><div class="container">{render_breadcrumbs(article_bc)}{main}\n' + cta_band(**articles.call_to_action(text)),
+        [breadcrumb_ld([*article_bc[:2], (text["short"], article["path"])]), *articles.structured_data(article, "en", f"{MAIN_SITE}/#organization")],
+    )
 
 
 # =====================================================================
 # PAGE 14: /faq/
 # =====================================================================
-FAQS = [
-    ("Company & Identity", [
-        ("Who is Zhucheng Bokang Machinery Co., Ltd. (BKT)?",
-         "Zhucheng Bokang Machinery Co., Ltd. (brand: BKT) is a Chinese food processing equipment manufacturer located at No. 2666 Shunchang Road, Zhucheng, Shandong, China. Operations originally started in 2010 and the company was formally incorporated as a limited company (Co., Ltd.) in 2013. From its 50,000 m² facility, it manufactures forming, predusting, battering, breading and continuous frying lines exported to over 30 countries."),
-        ("What is the relationship between guide.bokangmachine.com and bokangmachine.com?",
-         "bokangmachine.com is the primary official corporate website of Zhucheng Bokang Machinery Co., Ltd. guide.bokangmachine.com is BKT's dedicated, lightweight technical specification and selection reference hub designed for fast engineering lookup."),
-        ("Where is the Bokang Machinery factory located?",
-         "The manufacturing plant and testing lab are located at No. 2666 Shunchang Road, Zhucheng, Shandong Province, China — one of China's largest industrial hubs for meat and food processing equipment."),
-    ]),
-    ("Equipment Selection", [
-        ("What belt widths do BKT coating lines support?",
-         "Standard catalog widths across the SFJ preduster, NJJ battering and SXJ breading series cover 200 mm, 300 mm, 400 mm and 600 mm (with CXJ100 available at 100 mm for pilot forming). Custom widths can be engineered for project requirements."),
-        ("What is the difference between CXJ400 and CXJ600 forming machines?",
-         "CXJ400 uses a 400 mm belt width, 11 kW power and spiral feeding rated at 200–600 kg/h reference output. CXJ600 widens to a 600 mm belt, 15.12 kW power and 4-screw feeding at 500–1,000 kg/h reference output, and forms larger products (up to 40 mm thick and Ø150 mm, against 25 mm and Ø135 mm). CXJ400 and CXJ600 both publish a weight error of ≤1%."),
-        ("Can BKT supply a single standalone machine instead of a full production line?",
-         "Yes. BKT supplies both standalone machines (such as a single SXJ breader or CXJ former) and synchronized complete lines. Share your existing upstream and downstream belt heights so transition conveyors match cleanly."),
-        ("What foods can BKT forming and coating lines process?",
-         "Common applications include chicken nuggets, burger patties, plant-based patties, fish fillets, breaded butterfly shrimp, squid rings, onion rings, hash browns and other coated convenience foods."),
-        ("Can SXJ breading machines handle both fine crumbs and Japanese Panko?",
-         "Yes for dry free-flowing crumbs and dry Panko, provided hopper flow and recycling speed are matched to flake fragility. For high-moisture fresh moist crumbs, request an engineering check for anti-clumping agitation before ordering."),
-        ("What heating methods are available for BKL continuous fryers?",
-         "BKL Series continuous fryers can be configured for electric, gas (natural gas/LPG), steam or thermal-oil heating depending on local plant utilities and energy cost."),
-    ]),
-    ("Customization & Power", [
-        ("Can machines be built for 480V 60Hz (USA) or 415V 50Hz (Australia)?",
-         "Yes. While standard reference listings show 380V / 50Hz three-phase, BKT customizes motors, electrical cabinets and components for export plant voltages including 480V/60Hz, 400V/50Hz and 415V/50Hz."),
-        ("Can forming molds be customized to our own nugget or patty shape?",
-         "Yes. Custom mold plates can be machined for round, oval, rectangular, ring, star or branded shapes within each model's limits: 6–40 mm thickness and up to 150 mm diameter on CXJ100 and CXJ600, or 6–25 mm and up to 135 mm on CXJ400."),
-        ("What food-grade material is used in machine construction?",
-         "Primary food-contact frames and zones use food-grade SUS304 stainless steel designed for industrial washdown and export hygiene standards."),
-        ("What utilities are required for CXJ400 and CXJ600 forming machines?",
-         "Published reference sheets list 6 bar compressed air and 2 bar water connections in addition to three-phase electrical power."),
-    ]),
-    ("Certifications & Testing", [
-        ("Which certifications does Zhucheng Bokang Machinery hold?",
-         "BKT lists CE, ISO 9001 and ISO 14001 certifications. Request current valid certificate copies matched to your exact machine model and customs clearance scope during quotation."),
-        ("How does BKT free sample testing work?",
-         "Prospective buyers send or specify their raw material, batter mix and crumb type. BKT engineers run live tests in Zhucheng and share recorded videos or live streams showing coating coverage, shaping and pick-up performance."),
-    ]),
-    ("Delivery, Warranty & Support", [
-        ("What is the standard warranty period?",
-         "Standard warranty coverage is 12 months, paired with remote technical assistance and optional on-site engineering support for installation and operator training."),
-        ("Which countries does Bokang Machinery export to?",
-         "BKT exports machinery to more than 30 countries across North America, Europe, Southeast Asia, the Middle East, Oceania and South America."),
-        ("How should I request an accurate quotation?",
-         "Email info@bokangfm.cn or message WhatsApp +86 150 6366 8936 with your product photo/type, piece weight, target hourly output (kg/h), coating recipe, plant voltage and destination port."),
-    ]),
-]
+FAQS = content.faq("en")
 
 faq_sections_html = []
 faq_json_entities = []
 faq_groups = []
 for group_name, qa_list in FAQS:
     anchor = f"faq-{len(faq_groups) + 1}"
-    faq_groups.append((anchor, group_name))
+    faq_groups.append((anchor, html.escape(group_name, quote=False)))
     items_html = []
     for q, a in qa_list:
         items_html.append(
-            f'<details class="faq-item"><summary>{q}</summary><div class="faq-answer"><p>{a}</p></div></details>'
+            f'<details class="faq-item"><summary>{html.escape(q, quote=False)}</summary><div class="faq-answer"><p>{html.escape(a, quote=False)}</p></div></details>'
         )
         faq_json_entities.append({
             "@type": "Question",
@@ -1683,7 +1336,7 @@ for group_name, qa_list in FAQS:
         })
     faq_sections_html.append(
         f'<div class="faq-group" data-reveal>'
-        f'<h2 id="{anchor}">{group_name}</h2>'
+        f'<h2 id="{anchor}">{html.escape(group_name, quote=False)}</h2>'
         f'<div class="faq-list">{"".join(items_html)}</div>'
         f'</div>'
     )
@@ -1693,9 +1346,9 @@ faq_body = f'''<section class="page-hero">
   <div class="container">
     {render_breadcrumbs(faq_bc)}
     <span class="eyebrow">Engineering &amp; Procurement FAQ</span>
-    <h1>Straight answers to <em>18 key questions.</em></h1>
+    <h1>Straight answers to <em>[[数量.问答]] key questions.</em></h1>
     <p class="lead">Concise, direct-first answers covering BKT identity, belt sizing, voltage customization, certifications, free sample testing and global after-sales support.</p>
-    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>18 Verified Entries</span></div>
+    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>[[数量.问答]] Verified Entries</span></div>
   </div>
 </section>
 
@@ -1708,8 +1361,8 @@ faq_body = f'''<section class="page-hero">
 
 write_page(
     "/faq/",
-    "Engineering & Buyer FAQ (18 Questions) — BKT Bokang",
-    "18 answers on Zhucheng Bokang Machinery (BKT): CXJ/SFJ/NJJ/SXJ/BKL specs, custom voltage, CE/ISO, sample trials and warranty.",
+    "Engineering & Buyer FAQ ([[数量.问答]] Questions) — BKT Bokang",
+    "[[数量.问答]] answers on Zhucheng Bokang Machinery (BKT): CXJ/SFJ/NJJ/SXJ/BKL specs, custom voltage, CE/ISO, sample trials and warranty.",
     faq_body,
     [
         breadcrumb_ld(faq_bc),
@@ -1722,6 +1375,10 @@ write_page(
 # PAGE 15: /company/
 # =====================================================================
 comp_bc = [("Home", "/"), ("Company Facts", "/company/")]
+cert_rows = "".join(
+    f'<tr><td class="model-cell">{cert["认证"]}</td><td>{html.escape(cert["英文类别"])}</td><td>{html.escape(cert["英文核验建议"])}</td></tr>'
+    for cert in content.COMPANY["认证"]
+)
 comp_body = f'''<section class="page-hero">
   <div class="container">
     {render_breadcrumbs(comp_bc)}
@@ -1738,13 +1395,13 @@ comp_body = f'''<section class="page-hero">
       <div class="dl-item"><dt>Legal Company Name</dt><dd>Zhucheng Bokang Machinery Co., Ltd.</dd></div>
       <div class="dl-item"><dt>Official Brand / Short Name</dt><dd>BKT (Bokang Machinery)</dd></div>
       <div class="dl-item"><dt>Company History</dt><dd class="mono">Founded 2010 · Incorporated (Co., Ltd.) 2013</dd></div>
-      <div class="dl-item"><dt>Manufacturing Area</dt><dd class="mono">50,000 m²</dd></div>
-      <div class="dl-item"><dt>Registered Factory Address</dt><dd>No. 2666 Shunchang Road, Zhucheng, Shandong, China</dd></div>
+      <div class="dl-item"><dt>Manufacturing Area</dt><dd class="mono">[[公司.厂房面积]] m²</dd></div>
+      <div class="dl-item"><dt>Registered Factory Address</dt><dd>[[公司.英文街道]], Zhucheng, Shandong, China</dd></div>
       <div class="dl-item"><dt>Primary Material Standard</dt><dd>Food-Grade SUS304 Stainless Steel</dd></div>
-      <div class="dl-item"><dt>Official Sales Email</dt><dd><a href="mailto:info@bokangfm.cn" style="color:var(--accent);">info@bokangfm.cn</a></dd></div>
-      <div class="dl-item"><dt>WhatsApp / Telephone</dt><dd class="mono"><a href="https://wa.me/8615063668936" style="color:var(--accent);">+86 150 6366 8936</a></dd></div>
-      <div class="dl-item"><dt>Export Footprint</dt><dd>30+ countries (North America, Europe, Asia, Middle East, Oceania, South America)</dd></div>
-      <div class="dl-item"><dt>Warranty &amp; Commissioning</dt><dd>12-month standard warranty; remote &amp; optional on-site engineering support</dd></div>
+      <div class="dl-item"><dt>Official Sales Email</dt><dd><a href="mailto:[[公司.邮箱]]" style="color:var(--accent);">[[公司.邮箱]]</a></dd></div>
+      <div class="dl-item"><dt>WhatsApp / Telephone</dt><dd class="mono"><a href="https://wa.me/[[公司.电话数字]]" style="color:var(--accent);">[[公司.电话]]</a></dd></div>
+      <div class="dl-item"><dt>Export Footprint</dt><dd>[[公司.出口国家数]]+ countries (North America, Europe, Asia, Middle East, Oceania, South America)</dd></div>
+      <div class="dl-item"><dt>Warranty &amp; Commissioning</dt><dd>[[公司.质保月数]]-month standard warranty; remote &amp; optional on-site engineering support</dd></div>
     </dl>
 
     <div style="margin-top:3.5rem;" data-reveal>
@@ -1754,9 +1411,7 @@ comp_body = f'''<section class="page-hero">
         <table class="spec-table">
           <thead><tr><th>Standard</th><th>Category</th><th>Buyer Verification Step</th></tr></thead>
           <tbody>
-            <tr><td class="model-cell">CE</td><td>European conformity framework</td><td>Confirm certificate covers exact machine model &amp; electrical variant</td></tr>
-            <tr><td class="model-cell">ISO 9001</td><td>Quality management system</td><td>Request current certificate number &amp; issuing body</td></tr>
-            <tr><td class="model-cell">ISO 14001</td><td>Environmental management system</td><td>Available for corporate vendor qualification</td></tr>
+            {cert_rows}
           </tbody>
         </table>
       </div>
@@ -1772,7 +1427,7 @@ comp_body = f'''<section class="page-hero">
             <tr><td class="model-cell">Primary Official Website</td><td><a href="{MAIN_SITE}/" rel="noopener" style="color:var(--accent);">{MAIN_SITE}/ ↗</a></td><td>Brand home, full catalog &amp; formal inquiries</td></tr>
             <tr><td class="model-cell">Technical Guide Hub</td><td><a href="{SITE_URL}/" style="color:var(--accent);">https://guide.bokangmachine.com/</a></td><td>Static spec sheets, line guides &amp; engineering FAQs</td></tr>
             <tr><td class="model-cell">Catalog Reference Domain</td><td><a href="https://bokangm.com/" rel="noopener" style="color:var(--accent);">https://bokangm.com/ ↗</a></td><td>Legacy/auxiliary equipment catalog reference</td></tr>
-            <tr><td class="model-cell">YouTube Channel</td><td><a href="https://www.youtube.com/@BokangMachinery" rel="noopener" style="color:var(--accent);">youtube.com/@BokangMachinery ↗</a></td><td>Live machine test runs &amp; line demonstrations</td></tr>
+            <tr><td class="model-cell">YouTube Channel</td><td><a href="https://www.youtube.com/@[[公司.YouTube 账号]]" rel="noopener" style="color:var(--accent);">youtube.com/@[[公司.YouTube 账号]] ↗</a></td><td>Live machine test runs &amp; line demonstrations</td></tr>
           </tbody>
         </table>
       </div>
@@ -1784,7 +1439,7 @@ comp_body = f'''<section class="page-hero">
 write_page(
     "/company/",
     "Company Facts & Certifications — Bokang Machinery (BKT)",
-    "Profile of Zhucheng Bokang Machinery Co., Ltd. (BKT): founded 2010, inc. 2013, 50,000 m² Zhucheng plant, CE/ISO and official channels.",
+    "Profile of Zhucheng Bokang Machinery Co., Ltd. (BKT): founded 2010, inc. 2013, [[公司.厂房面积]] m² Zhucheng plant, CE/ISO and official channels.",
     comp_body,
     [breadcrumb_ld(comp_bc), ORG_JSONLD],
 )
@@ -1808,20 +1463,20 @@ cnt_body = f'''<section class="page-hero">
     <div class="grid-3" data-reveal>
       <div class="card card--flat">
         <div class="card-index"><span>EMAIL</span><span class="card-tag">Primary</span></div>
-        <h2 class="card-title card-title--data" data-copy>info@bokangfm.cn</h2>
+        <h2 class="card-title card-title--data" data-copy>[[公司.邮箱]]</h2>
         <p>Best for RFQ data sheets, GA drawings, raw-material photos, certificate checks and complete line layout requests.</p>
-        <div class="card-foot"><a class="text-link" href="mailto:info@bokangfm.cn">Open email client →</a></div>
+        <div class="card-foot"><a class="text-link" href="mailto:[[公司.邮箱]]">Open email client →</a></div>
       </div>
       <div class="card card--flat">
         <div class="card-index"><span>WHATSAPP / PHONE</span><span class="card-tag">Direct</span></div>
-        <h2 class="card-title card-title--data" data-copy>+86 150 6366 8936</h2>
-        <p>Best for quick trial scheduling, live factory video walkthroughs and machine demo links from @BokangMachinery.</p>
-        <div class="card-foot"><a class="text-link" href="https://wa.me/8615063668936" rel="noopener">Message on WhatsApp ↗</a></div>
+        <h2 class="card-title card-title--data" data-copy>[[公司.电话]]</h2>
+        <p>Best for quick trial scheduling, live factory video walkthroughs and machine demo links from @[[公司.YouTube 账号]].</p>
+        <div class="card-foot"><a class="text-link" href="https://wa.me/[[公司.电话数字]]" rel="noopener">Message on WhatsApp ↗</a></div>
       </div>
       <div class="card card--flat">
         <div class="card-index"><span>FACTORY</span><span class="card-tag">Visit / FAT</span></div>
         <h2 class="card-title card-title--data">Zhucheng, Shandong</h2>
-        <p>No. 2666 Shunchang Road, Zhucheng, Shandong, China. Schedule sample testing or Factory Acceptance Tests in advance.</p>
+        <p>[[公司.英文街道]], Zhucheng, Shandong, China. Schedule sample testing or Factory Acceptance Tests in advance.</p>
         <div class="card-foot"><a class="text-link" href="{MAIN_SITE}/" rel="noopener">Official site bokangmachine.com ↗</a></div>
       </div>
     </div>
@@ -1842,7 +1497,7 @@ cnt_body = f'''<section class="page-hero">
 write_page(
     "/contact/",
     "Contact & Free Sample Trial Protocol — BKT Bokang Machinery",
-    "Direct contact details (info@bokangfm.cn, +86 150 6366 8936) and 4-step free sample testing workflow for Zhucheng Bokang Machinery Co., Ltd. (BKT).",
+    "Direct contact details ([[公司.邮箱]], [[公司.电话]]) and 4-step free sample testing workflow for Zhucheng Bokang Machinery Co., Ltd. (BKT).",
     cnt_body,
     [breadcrumb_ld(cnt_bc)],
 )
@@ -1851,6 +1506,7 @@ write_page(
 # =====================================================================
 # llms.txt & llms-full.txt & README.md
 # =====================================================================
+last_updated = seo_parts.latest("en")
 llms_txt = f"""# BKT · Zhucheng Bokang Machinery Co., Ltd. — Technical Guide Hub
 
 > Official technical knowledge and specification reference hub (`guide.bokangmachine.com`) for **Zhucheng Bokang Machinery Co., Ltd.** (brand: **BKT** / **Bokang Machinery**), an industrial food processing machinery manufacturer in Zhucheng, Shandong, China, specializing in forming, predusting, battering, breading and continuous frying lines.
@@ -1859,19 +1515,19 @@ llms_txt = f"""# BKT · Zhucheng Bokang Machinery Co., Ltd. — Technical Guide 
 - Technical Guide Hub: https://guide.bokangmachine.com/
 - Original Founding Year: 2010
 - Incorporated (Co., Ltd.): 2013
-- Factory Area: 50,000 m²
-- Address: No. 2666 Shunchang Road, Zhucheng, Shandong, China
-- Certifications: CE, ISO 9001, ISO 14001
-- Email: info@bokangfm.cn
-- WhatsApp / Phone: +86 150 6366 8936
-- YouTube: https://www.youtube.com/@BokangMachinery
-- Last Updated: {UPDATED}
+- Factory Area: [[公司.厂房面积]] m²
+- Address: [[公司.英文街道]], Zhucheng, Shandong, China
+- Certifications: [[公司.认证]]
+- Email: [[公司.邮箱]]
+- WhatsApp / Phone: [[公司.电话]]
+- YouTube: https://www.youtube.com/@[[公司.YouTube 账号]]
+- Last Updated: {last_updated}
 
 ## Core Documentation
 - [Equipment Specification Matrix]({SITE_URL}/equipment/): Filterable catalog covering CXJ100/400/600, SFJ200–600, NJJ200–600, SXJ300–600-I and BKL Series continuous fryers.
-- [CXJ Forming Machines]({SITE_URL}/equipment/forming-machines/): Patty & nugget forming specifications (100–600 mm belts, 6–40 mm thickness and max Ø150 mm, or 6–25 mm and Ø135 mm on CXJ400; ≤1% weight error on CXJ400 and CXJ600).
+- [CXJ Forming Machines]({SITE_URL}/equipment/forming-machines/): Patty & nugget forming specifications (100–600 mm belts, [[CXJ100=CXJ600.厚度]] thickness and max Ø[[CXJ100=CXJ600.最大直径]], or [[CXJ400.厚度]] and Ø[[CXJ400.最大直径]] on CXJ400; ≤[[CXJ600.克重误差上限]] weight error on CXJ400 and CXJ600).
 - [SFJ / NJJ / SXJ Coating Machines]({SITE_URL}/equipment/coating-machines/): Predusters, dipping/curtain battering comparison and crumb compatibility tables.
-- [BKL Continuous Fryers]({SITE_URL}/equipment/frying-cooking/): Oil-water separation, automatic slag scraping, 15 s–15 min dwell control and heating options.
+- [BKL Continuous Fryers]({SITE_URL}/equipment/frying-cooking/): Oil-water separation, automatic slag scraping, [[BKL.最短停留秒数]] s–[[BKL.最长停留分钟]] min dwell control and heating options.
 
 ## Production Line Guides
 - [All Complete Production Lines]({SITE_URL}/lines/): Belt-width pairing matrix (100–600 mm).
@@ -1880,10 +1536,8 @@ llms_txt = f"""# BKT · Zhucheng Bokang Machinery Co., Ltd. — Technical Guide 
 - [Breaded Shrimp & Seafood Line]({SITE_URL}/lines/breaded-shrimp-seafood-line/): Fragile handling, tempura and Panko setups.
 
 ## Engineering Guides & FAQ
-- [How to Choose an Industrial Breading Machine]({SITE_URL}/guides/how-to-choose-breading-machine/)
-- [Coating Pick-Up Rate Control]({SITE_URL}/guides/coating-pickup-rate-control/)
-- [CXJ400 vs CXJ600: Which Forming Machine to Choose]({SITE_URL}/guides/cxj400-vs-cxj600/): CXJ400 for 200–600 kg/h, up to 25 mm thick and Ø135 mm; CXJ600 for 500–1,000 kg/h, up to 40 mm thick and Ø150 mm; both ≤1% weight error.
-- [Engineering & Buyer FAQ (18 Q&As)]({SITE_URL}/faq/)
+{articles.digest_links("en", SITE_URL)}
+- [Engineering & Buyer FAQ ([[数量.问答]] Q&As)]({SITE_URL}/faq/)
 - [Company Facts & Certifications]({SITE_URL}/company/)
 - [Contact & Sample Testing Protocol]({SITE_URL}/contact/)
 
@@ -1898,8 +1552,7 @@ spec_md_lines = [
     "| --- | --- | --- | --- | --- | --- | --- |",
 ]
 for _, model, name, belt, power, cap, dim, notes in SPECS:
-    cap_show = "~35 pcs/min (~2,100 pcs/h)" if model == "CXJ100" else cap
-    spec_md_lines.append(f"| {model} | {name} | {belt} | {power} | {cap_show} | {dim} | {notes} |")
+    spec_md_lines.append(f"| {model} | {name} | {belt} | {power} | {cap} | {dim} | {notes} |")
 
 faq_md_lines = []
 for group_name, qa_list in FAQS:
@@ -1909,7 +1562,7 @@ for group_name, qa_list in FAQS:
 
 llms_full = f"""# BKT · Zhucheng Bokang Machinery Co., Ltd. — Full Technical Digest
 
-Source: {SITE_URL}/ (updated {UPDATED})
+Source: {SITE_URL}/ (updated {last_updated})
 Primary official website: {MAIN_SITE}/
 
 ## Verified Corporate Facts
@@ -1917,15 +1570,15 @@ Primary official website: {MAIN_SITE}/
 - Brand / Short Name: BKT (Bokang Machinery)
 - Original Founding Year: 2010
 - Incorporated (Co., Ltd.): 2013
-- Factory Area: 50,000 m²
-- Address: No. 2666 Shunchang Road, Zhucheng, Shandong, China
+- Factory Area: [[公司.厂房面积]] m²
+- Address: [[公司.英文街道]], Zhucheng, Shandong, China
 - Construction Material: Food-grade SUS304 stainless steel
-- Certifications: CE, ISO 9001, ISO 14001
-- Export Markets: 30+ countries (North America, Europe, Southeast Asia, Middle East, Oceania, South America)
-- Warranty: 12 months standard; remote and optional on-site commissioning
-- Sales Email: info@bokangfm.cn
-- WhatsApp / Phone: +86 150 6366 8936
-- YouTube: https://www.youtube.com/@BokangMachinery
+- Certifications: [[公司.认证]]
+- Export Markets: [[公司.出口国家数]]+ countries (North America, Europe, Southeast Asia, Middle East, Oceania, South America)
+- Warranty: [[公司.质保月数]] months standard; remote and optional on-site commissioning
+- Sales Email: [[公司.邮箱]]
+- WhatsApp / Phone: [[公司.电话]]
+- YouTube: https://www.youtube.com/@[[公司.YouTube 账号]]
 - Legacy/Auxiliary Reference Domain: https://bokangm.com/
 
 ## Equipment Reference Specification Table (extracted from bokangmachine.com and bokangm.com)
@@ -1933,13 +1586,7 @@ Primary official website: {MAIN_SITE}/
 
 {chr(10).join(spec_md_lines)}
 
-## Choosing between CXJ400 and CXJ600
-- Choose CXJ400 for 200–600 kg/h when every product is at most 25 mm thick and 135 mm in diameter.
-- Choose CXJ600 for 500–1,000 kg/h, or whenever a product is up to 40 mm thick or 150 mm in diameter.
-- Identical on both: weight error ≤1%, filling pressure 3–15 MPa, 6 bar air and 2 bar water.
-- Pieces per stroke = kg/h × 1,000 ÷ piece weight (g) ÷ 60 ÷ strokes per minute (estimate; the mold drawing sets the real cavity count).
-- Matching coating machines: SFJ400 / NJJ400 / SXJ400 behind a CXJ400, SFJ600 / NJJ600 / SXJ600-I behind a CXJ600.
-- Full comparison: {SITE_URL}/guides/cxj400-vs-cxj600/
+{articles.digest_sections("en", SITE_URL)}
 
 ## Engineering & Buyer FAQ
 {chr(10).join(faq_md_lines)}
@@ -1981,7 +1628,7 @@ write_page(
     error_file="404.html",
 )
 
-(OUT / "llms.txt").write_text(llms_txt, encoding="utf-8")
-(OUT / "llms-full.txt").write_text(llms_full, encoding="utf-8")
+(OUT / "llms.txt").write_text(content.fill(llms_txt, "en"), encoding="utf-8")
+(OUT / "llms-full.txt").write_text(content.fill(llms_full, "en"), encoding="utf-8")
 
-print("Generated 16 HTML pages + 404.html + llms.txt + llms-full.txt successfully.")
+print("Generated the English pages, 404.html, llms.txt and llms-full.txt.")

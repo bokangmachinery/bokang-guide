@@ -16,12 +16,12 @@ Bilingual (English + `/zh/`) static technical specification and selection hub fo
 ## Rebuild & Verify
 
 ```bash
-python3 scripts/build_site.py && python3 scripts/build_zh.py && python3 scripts/verify_site.py
+python3 scripts/publish.py
 ```
 
 For architecture rules, verified corporate facts, SEO/GEO invariants, and editing instructions, see [`AGENTS.md`](AGENTS.md).
 
 ## Maintainer Notes (维护提醒)
 - 本仓库为 **`Public` 公开仓库**，请勿提交报价单、客户资料、本地隐私路径或任何密码凭证。
-- 修改文案或参数请优先改 `scripts/build_site.py` / `scripts/build_zh.py`，运行上述三条命令校验 `Errors: 0` 后再推送到 `main`。
-- 推送后 GitHub Pages 通常在 30–60 秒内自动更新。
+- 修改机型参数、公司信息、常见问题或文章：直接在 GitHub 网页上编辑 [`content/`](content) 里的文件，保存后自动检查并上线，说明见 [`content/README.md`](content/README.md)。
+- 修改页面版式或产线、设备介绍页的文字：改 `scripts/build_site.py` / `scripts/build_zh.py`，运行 `python3 scripts/publish.py` 显示“检查通过”后再推送到 `main`。

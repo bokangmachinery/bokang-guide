@@ -1,0 +1,32 @@
+# 公司信息
+# 只改冒号后面的内容，全站所有页面、页脚和 AI 摘要会一起更新。
+# 公司名称、2010 年创始、2013 年注册这几项不会变，所以没有放在这里。
+
+邮箱：info@bokangfm.cn
+电话：+86 150 6366 8936
+中文街道：舜昌路 2666 号
+英文街道：No. 2666 Shunchang Road
+厂房面积：50,000
+出口国家数：30
+质保月数：12
+YouTube 账号：BokangMachinery
+
+# 认证：只能写手上有有效证书的。每项认证五行，缺一不可。
+
+认证：CE
+中文类别：欧盟安全符合性体系
+英文类别：European conformity framework
+中文核验建议：核对证书覆盖的具体机型与电气规格
+英文核验建议：Confirm certificate covers exact machine model & electrical variant
+
+认证：ISO 9001
+中文类别：质量管理体系
+英文类别：Quality management system
+中文核验建议：可索取有效证书编号及发证机构
+英文核验建议：Request current certificate number & issuing body
+
+认证：ISO 14001
+中文类别：环境管理体系
+英文类别：Environmental management system
+中文核验建议：适用于供应商入库审核
+英文核验建议：Available for corporate vendor qualification

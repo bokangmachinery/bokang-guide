@@ -4,6 +4,7 @@
 User-agent: *
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
@@ -11,48 +12,56 @@ Disallow: /README.md
 User-agent: Googlebot
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: Bingbot
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: GPTBot
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
@@ -60,30 +69,35 @@ Disallow: /README.md
 User-agent: Bytespider
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: Baiduspider
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: Sogou web spider
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: YisouSpider
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
 User-agent: 360Spider
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /AGENTS.md
 Disallow: /README.md
 

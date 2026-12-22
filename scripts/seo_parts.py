@@ -6,6 +6,9 @@ import json
 import re
 from pathlib import Path
 
+import articles
+import content
+
 DATES_FILE = Path(__file__).resolve().parent / "page_dates.json"
 PAGE_DATE = "@@PAGE_DATE@@"  # replaced with the page's own modified date when it is written
 
@@ -78,9 +81,6 @@ RELATED = {
     FORMING: [FORMER_GUIDE, NUGGET, BURGER],
     COATING: [BREADING_GUIDE, PICKUP_GUIDE, SHRIMP],
     FRYING: [NUGGET, SHRIMP, "/equipment/"],
-    BREADING_GUIDE: [COATING, PICKUP_GUIDE, SHRIMP],
-    PICKUP_GUIDE: [COATING, BREADING_GUIDE, NUGGET],
-    FORMER_GUIDE: [FORMING, NUGGET, BURGER],
     "/faq/": ["/equipment/", "/lines/", "/company/"],
     "/company/": ["/equipment/", "/faq/", "/contact/"],
 }
@@ -94,12 +94,9 @@ SUMMARIES = {
         NUGGET: ("Chicken nugget line", "Five-stage sequence, 400 mm vs 600 mm tiers and a utility checklist."),
         BURGER: ("Burger and plant-based patty line", "Two process paths and the forming model for each patty size."),
         SHRIMP: ("Breaded shrimp and seafood line", "Recommended sequence for shrimp, fillets and other fragile pieces."),
-        BREADING_GUIDE: ("How to choose a breading machine", "Start from crumb type, then match belt width and recycling."),
-        PICKUP_GUIDE: ("Coating pick-up rate control", "Symptom, root cause and adjustment in one diagnostic table."),
-        FORMER_GUIDE: ("CXJ400 vs CXJ600", "Which former fits your product size, output and line width."),
-        "/equipment/": ("Equipment specification matrix", "All 15 published models in one filterable table."),
+        "/equipment/": ("Equipment specification matrix", "All [[数量.机型]] published models in one filterable table."),
         "/lines/": ("Complete production lines", "Which former, preduster, batter and breading models pair by belt width."),
-        "/faq/": ("Engineering and buyer FAQ", "18 direct answers on models, voltage, certification and trials."),
+        "/faq/": ("Engineering and buyer FAQ", "[[数量.问答]] direct answers on models, voltage, certification and trials."),
         "/company/": ("Company facts", "Legal name, address, certifications and official channels."),
         "/contact/": ("Contact and sample trial", "What to send, and the four steps of a factory trial."),
     },
@@ -111,16 +108,25 @@ SUMMARIES = {
         NUGGET: ("鸡块成套生产线", "五段工艺、400 与 600 mm 配置对比及水电气清单。"),
         BURGER: ("汉堡与植物基肉饼线", "两种工艺路径，以及不同肉饼对应的成型机型。"),
         SHRIMP: ("裹粉虾与海鲜线", "虾、鱼排等易碎产品的推荐工序。"),
-        BREADING_GUIDE: ("如何选择上糠机", "先看裹料类型，再定网带宽度与回糠结构。"),
-        PICKUP_GUIDE: ("裹涂率控制与排障", "现象、原因、调整方法一表对照。"),
-        FORMER_GUIDE: ("CXJ400 与 CXJ600 怎么选", "按产品尺寸、产量和产线宽度判断选哪款成型机。"),
-        "/equipment/": ("设备参数总表", "15 个已公开机型，可按类别筛选。"),
+        "/equipment/": ("设备参数总表", "[[数量.机型]] 个已公开机型，可按类别筛选。"),
         "/lines/": ("成套产线总览", "按网带宽度查看成型、预粉、上浆、上糠机型搭配。"),
-        "/faq/": ("工程与采购问答", "18 条直接答案：机型、电压、认证与试机。"),
+        "/faq/": ("工程与采购问答", "[[数量.问答]] 条直接答案：机型、电压、认证与试机。"),
         "/company/": ("企业信息", "法定名称、地址、认证与官方渠道。"),
         "/contact/": ("联系与试机", "需要准备的资料，以及来料试机的四个步骤。"),
     },
 }
+
+for _article in articles.ARTICLES:  # what content/文章/ adds to the tables above
+    RELATED[_article["path"]] = _article["related"]
+    for _lang, _summaries in SUMMARIES.items():
+        _summaries[_article["path"]] = tuple(html.escape(text, quote=False) for text in _article[_lang]["related"])
+        _words = "|".join(re.escape(p) for p in _article[_lang]["phrases"])
+        _known = next((patterns for target, patterns in LINK_RULES[_lang] if target == _article["path"]), None)
+        if _words and _known:
+            _known.append(_words)
+        elif _words:
+            LINK_RULES[_lang].insert(0, (_article["path"], [_words]))
+SUMMARIES = {lang: content.fill(texts, lang) for lang, texts in SUMMARIES.items()}
 
 _TOKEN = re.compile(r"(<[^>]+>)")
 ANSWER = "answer-lead"  # class of the opening "direct answer" box, whose text is not wrapped in <p>
@@ -223,6 +229,12 @@ def page_dates(url_path, body, updated):
         known[url_path] = entry
         DATES_FILE.write_text(json.dumps(dict(sorted(known.items())), indent=1) + "\n", encoding="utf-8")
     return entry
+
+
+def latest(lang):
+    """Newest page date in one language, shown in its AI digests."""
+    known = json.loads(DATES_FILE.read_text(encoding="utf-8"))
+    return max(page["modified"] for path, page in known.items() if path.startswith("/zh/") == (lang == "zh"))
 
 
 def modified(url_path):

@@ -69,6 +69,8 @@ def main() -> int:
 
     for f in htmls + sorted(ROOT.rglob("llms*.txt")):
         content = f.read_text(encoding="utf-8")
+        if re.search(r"\[\[[^\[\]\d]", content):
+            errors.append(f"{f.relative_to(ROOT)}: a [[...]] reference was not replaced")
         if "45001" in content or "HACCP" in content:
             errors.append(f"{f.relative_to(ROOT)}: mentions a certification outside the confirmed list (see AGENTS.md)")
         if "3170 × 1176" in content:
@@ -131,6 +133,10 @@ def main() -> int:
     keys = [p for p in ROOT.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.stem)]
     if len(keys) != 1 or keys[0].read_text(encoding="utf-8").strip() != keys[0].stem:
         errors.append("IndexNow key file is missing or does not match its name")
+
+    lost = {path for path in dates if f"https://guide.bokangmachine.com{path}" not in sm_urls}
+    if lost:
+        errors.append(f"published pages would disappear (GitHub Pages cannot redirect them): {sorted(lost)}")
 
     if canonicals != sm_urls:
         errors.append(f"sitemap.xml mismatch vs canonicals: {canonicals ^ sm_urls}")
