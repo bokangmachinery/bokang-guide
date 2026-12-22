@@ -29,6 +29,7 @@ PUBLISH = {"发布", "确认发布", "可以发布", "上线", "确认上线", "
 CANCEL = {"取消", "不要了", "不用了", "作废"}
 RETRY = {"重试", "重新生成", "再试一次"}
 HOW = "**满意就回复“发布”**，几分钟后自动上线。{}不要了就回复“取消”。"
+ADDED, NOTES = "**这些说法是 AI 自己补充的，你没有写过，请确认是否属实：**", "**请留意：**"
 CHANGE_TEXT, CHANGE_FIGURE = "想改就直接回复，例如“第二句短一点”。", "数字不对就直接回复正确的，例如“15.12 kW”。"
 
 
@@ -84,11 +85,19 @@ def draft_text(comment):
     return match[1] if match else ""
 
 
+def remarks_in(comment):
+    """The lists of things to check in a preview, so that “删掉补充的” can be understood."""
+    lists = re.findall(rf"(?s)(?:{re.escape(ADDED)}|{re.escape(NOTES)})\n\n((?:- [^\n]*\n?)+)", comment["body"].replace("\r\n", "\n"))
+    return "\n".join(part.strip() for part in lists)
+
+
 def draft_comment(draft, by_ai):
     name = next(d[2] for d in forms.definitions() if d[0] == draft.kind)
     parts = [MARK, f"### 预览：{name}（还没上线）", form_draft.preview(draft), "---"]
+    if draft.added:
+        parts.append(f"{ADDED}\n\n{bullets(draft.added)}\n\n不属实或不想要，就回复“把补充的都删掉”，或者说明删哪一句。")
     if draft.notes:
-        parts.append("**请留意：**\n\n" + bullets(draft.notes))
+        parts.append(f"{NOTES}\n\n{bullets(draft.notes)}")
     if draft.changed:
         parts.append(f"上线后会更新 {len(draft.changed)} 个页面（中英文合计）。")
     if draft.blocked:
@@ -148,7 +157,7 @@ def write(form, fresh=False):
         wishes = form.replies[-1]["body"] if form.replies else ""
     elif fresh:
         wishes = ""
-    draft = form_draft.write(form.kind, form.form, draft_text(last) if last else "", said, wishes)
+    draft = form_draft.write(form.kind, form.form, draft_text(last) if last else "", said, wishes, remarks_in(last) if last else "")
     form.say(draft_comment(draft, form_draft.needs_ai(form.kind, form.form)))
 
 

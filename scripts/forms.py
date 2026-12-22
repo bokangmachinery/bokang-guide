@@ -14,7 +14,7 @@ ANY_GROUP = "让 AI 判断"
 UNKNOWN = "不清楚或不适用"
 BY_AI = "（只写中文，英文由 AI 写）"
 NOTICE = "> **填写的内容所有人都能看到。** 不要写报价、客户资料或其他内部信息。只有公司账号提交的表单会被处理。"
-SITE_NOTE = "提交后等一两分钟，预览会出现在同一个页面，GitHub 也会发邮件提醒。**回复“发布”才会上线。**"
+SITE_NOTE = "提交后等{}，预览会出现在同一个页面，GitHub 也会发邮件提醒。**回复“发布”才会上线。**"
 
 
 def spec_choices():
@@ -74,8 +74,9 @@ def yaml(value, indent=0):
     )
 
 
-def template(name, summary, title, intro, fields):
-    body = [{"type": "markdown", "attributes": {"value": f"{intro}\n\n{SITE_NOTE}\n\n{NOTICE}"}}]
+def template(kind, name, summary, title, intro, fields):
+    note = SITE_NOTE.format("五分钟左右" if kind == "article" else "一两分钟")
+    body = [{"type": "markdown", "attributes": {"value": f"{intro}\n\n{note}\n\n{NOTICE}"}}]
     for style, key, label, note, extra, required in fields:
         attributes = {"label": label}
         if note:
@@ -95,8 +96,8 @@ def template(name, summary, title, intro, fields):
 def write_templates():
     FOLDER.mkdir(parents=True, exist_ok=True)
     head = "# Written by scripts/forms.py on every build; do not edit.\n"
-    for _, file, name, summary, title, intro, fields in definitions():
-        (FOLDER / file).write_text(head + template(name, summary, title, intro, fields), encoding="utf-8")
+    for kind, file, name, summary, title, intro, fields in definitions():
+        (FOLDER / file).write_text(head + template(kind, name, summary, title, intro, fields), encoding="utf-8")
     (FOLDER / "config.yml").write_text(head + yaml({"blank_issues_enabled": False}), encoding="utf-8")
 
 

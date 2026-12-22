@@ -129,7 +129,7 @@ Rules for `content/` and references to it:
 - When a sentence says two machines are equal, write `[[CXJ400=CXJ600.克重误差上限]]`: publishing stops if they stop being equal. `[[CXJ400+SFJ400.功率]]` adds figures up.
 - An entry without its English half is skipped with a notice, not published in one language.
 - Messages for editors are in Chinese and name file and line. Anything an editor can get wrong should be caught there, before `verify_site.py`.
-- **Forms:** the AI may only use figures and certifications from the form, the replies or `[[...]]` references; `form_draft.unsupported()` enforces it, so keep it when changing the prompt. Only accounts with write access are answered. Issues, comments and logs are public: never print the key or a service's raw error about it.
+- **Forms:** the AI may only use figures and certifications from the form, the replies or `[[...]]` references; `form_draft.unsupported()` enforces it, so keep it when changing the prompt. Claims without figures are listed in the preview by a second AI call (`form_draft.additions()`). Only accounts with write access are answered. Issues, comments and logs are public: never print the key or a service's raw error about it.
 - An address that has been online must stay (GitHub Pages cannot redirect): never rename or delete an article file.
 
 Commit and push to `main`; GitHub Pages deploys from `main` / `/ (root)` automatically within ~30–60 seconds.
