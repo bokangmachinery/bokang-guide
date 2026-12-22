@@ -181,6 +181,7 @@ def render_footer():
           <li><a href="/equipment/coating-machines/">SFJ / NJJ / SXJ Coating</a></li>
           <li><a href="/equipment/frying-cooking/">BKL Continuous Fryers</a></li>
           <li><a href="/guides/how-to-choose-breading-machine/">Breading Machine Guide</a></li>
+          <li><a href="/guides/cxj400-vs-cxj600/">CXJ400 vs CXJ600</a></li>
           <li><a href="/guides/coating-pickup-rate-control/">Coating Pick-Up Control</a></li>
         </ul>
       </div>
@@ -288,7 +289,7 @@ def write_page(rel_path, title, description, body_html, json_lds, dark_header=Fa
 # =====================================================================
 SPECS = [
     ("forming", "CXJ100", "Automatic Forming Machine", "100 mm", "0.55 kW", "3–15 / ~35 pcs/min", "860 × 600 × 1400 mm", "30 L hopper; 6–40 mm thick; max Ø150 mm; 100 kg"),
-    ("forming", "CXJ400", "High-Pressure Forming Machine", "400 mm", "11 kW", "200–600 kg/h", "3700 × 1200 × 2700 mm", "Spiral feeding; 6–25 mm thick; max Ø135 mm; 15–55 strokes/min; air 6 bar / water 2 bar"),
+    ("forming", "CXJ400", "High-Pressure Forming Machine", "400 mm", "11 kW", "200–600 kg/h", "3700 × 1200 × 2700 mm", "Spiral feeding; 6–25 mm thick; max Ø135 mm; 3–15 MPa; weight error ≤ 1%; 15–55 strokes/min; air 6 bar / water 2 bar"),
     ("forming", "CXJ600", "Industrial Multi-Forming Machine", "600 mm", "15.12 kW", "500–1,000 kg/h", "3170 × 1176 × 2636 mm", "4-screw feeding; 6–40 mm thick; max Ø150 mm; 3–15 MPa; weight error ≤ 1%; 15–60 strokes/min"),
     ("predust", "SFJ200", "Flour Preduster", "200 mm", "1.4 kW", "Belt 8 m/min", "1680 × 450 × 1480 mm", "Bottom & top flour coat; excess flour blow-off"),
     ("predust", "SFJ300", "Flour Preduster", "300 mm", "1.4 kW", "Belt 3–15 m/min (VFD)", "1680 × 550 × 1480 mm", "Adjustable upper/lower flour layer thickness"),
@@ -523,6 +524,16 @@ home_body = f'''<section class="hero">
             <span>
               <span class="index-row-title">Coating Pick-Up Rate &amp; Yield Control</span>
               <span class="index-row-desc">How viscosity, air-knife pressure and recycling geometry govern flour, batter and oil consumption per ton.</span>
+            </span>
+            <span class="index-row-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="index-row" href="/guides/cxj400-vs-cxj600/">
+            <span class="index-row-code">GUIDE 03</span>
+            <span>
+              <span class="index-row-title">CXJ400 vs CXJ600 Forming Machines</span>
+              <span class="index-row-desc">Product size, output and line width compared, with a pieces-per-stroke estimate.</span>
             </span>
             <span class="index-row-arrow">→</span>
           </a>
@@ -854,7 +865,7 @@ patty_body = f'''<section class="page-hero">
           </thead>
           <tbody>
             <tr><td class="model-cell">CXJ100</td><td class="mono">100 mm</td><td>Compact hopper (30 L)</td><td class="mono">~35 pcs/min (~2,100 pcs/h)</td><td>0.55 kW · 6–40 mm thick · max Ø150 mm · 100 kg</td></tr>
-            <tr><td class="model-cell">CXJ400</td><td class="mono">400 mm</td><td>Spiral feeding</td><td class="mono">200–600 kg/h</td><td>11 kW · 6–25 mm thick · max Ø135 mm · 15–55 strokes/min · air 6 bar / water 2 bar</td></tr>
+            <tr><td class="model-cell">CXJ400</td><td class="mono">400 mm</td><td>Spiral feeding</td><td class="mono">200–600 kg/h</td><td>11 kW · 6–25 mm thick · max Ø135 mm · 3–15 MPa · weight error ≤1% · 15–55 strokes/min · air 6 bar / water 2 bar</td></tr>
             <tr><td class="model-cell">CXJ600</td><td class="mono">600 mm</td><td>4-screw feeding</td><td class="mono">500–1,000 kg/h</td><td>15.12 kW · 6–40 mm thick · max Ø150 mm · 3–15 MPa · weight error ≤1% · 15–60 strokes/min</td></tr>
           </tbody>
         </table>
@@ -1082,7 +1093,7 @@ form_body = f'''<section class="page-hero">
       <h2>Key engineering differences across models</h2>
       <ul>
         <li><strong>CXJ100 (Compact / Pilot):</strong> 30 L feed box, 0.55 kW drive, 100 kg net weight — built for test kitchens, restaurants, central kitchens and recipe development before scaling to 400/600 mm lines.</li>
-        <li><strong>CXJ400 (Mid-Scale Industrial):</strong> 400 mm belt width, 11 kW power, spiral feeding system and 15–55 strokes/min rated at 200–600 kg/h reference output, for products 6–25 mm thick and up to 135 mm in diameter. Requires 6 bar air and 2 bar water utilities.</li>
+        <li><strong>CXJ400 (Mid-Scale Industrial):</strong> 400 mm belt width, 11 kW power, spiral feeding system and 15–55 strokes/min rated at 200–600 kg/h reference output, for products 6–25 mm thick and up to 135 mm in diameter. Filling pressure is 3–15 MPa and published weight error ≤ 1%. Requires 6 bar air and 2 bar water utilities.</li>
         <li><strong>CXJ600 (High-Capacity Industrial):</strong> 600 mm belt width, 15.12 kW power, 4-screw feeding system (reduces mechanical cutting of raw fibers), 3–15 MPa filling pressure and published weight error ≤ 1% at 500–1,000 kg/h reference output.</li>
       </ul>
 
@@ -1113,7 +1124,7 @@ write_page(
                 {"@type": "PropertyValue", "name": "Belt Width Options", "value": "100 / 400 / 600 mm"},
                 {"@type": "PropertyValue", "name": "Product Thickness Range", "value": "6–40 mm (CXJ400: 6–25 mm)"},
                 {"@type": "PropertyValue", "name": "Max Patty Diameter", "value": "150 mm (CXJ400: 135 mm)"},
-                {"@type": "PropertyValue", "name": "CXJ600 Weight Error", "value": "≤ 1%"},
+                {"@type": "PropertyValue", "name": "Weight Error (CXJ400 / CXJ600)", "value": "≤ 1%"},
             ],
         },
     ],
@@ -1294,7 +1305,7 @@ guides_body = f'''<section class="page-hero">
 
 <section class="section">
   <div class="container">
-    <div class="grid-2">
+    <div class="grid-3">
       <a class="card" href="/guides/how-to-choose-breading-machine/" data-reveal>
         <div class="card-index"><span>GUIDE 01</span><span class="card-tag">Selection</span></div>
         <h2 class="card-title">How to Choose an Industrial Breading Machine</h2>
@@ -1307,6 +1318,12 @@ guides_body = f'''<section class="page-hero">
         <p>Diagnose flaking, bald spots, excess oil absorption and rising flour costs across predust, batter, breading and fryer transitions.</p>
         <div class="card-foot"><span>Read guide · 5 min</span><span class="go">→</span></div>
       </a>
+      <a class="card" href="/guides/cxj400-vs-cxj600/" data-reveal data-delay="160">
+        <div class="card-index"><span>GUIDE 03</span><span class="card-tag">Comparison</span></div>
+        <h2 class="card-title">CXJ400 vs CXJ600: Which Former Fits?</h2>
+        <p>Compare output, thickness, diameter and line width, then estimate how many pieces per stroke your product needs.</p>
+        <div class="card-foot"><span>Read guide · 4 min</span><span class="go">→</span></div>
+      </a>
     </div>
   </div>
 </section>
@@ -1315,7 +1332,7 @@ guides_body = f'''<section class="page-hero">
 write_page(
     "/guides/",
     "Engineering & Selection Guides for Coated Food Lines — BKT",
-    "Practical engineering guides on selecting industrial breading machines and controlling coating pick-up rate on continuous food processing lines.",
+    "Practical guides on choosing a forming or breading machine and controlling coating pick-up rate on continuous food processing lines.",
     guides_body,
     [breadcrumb_ld(guides_bc)],
 )
@@ -1468,7 +1485,136 @@ write_page(
 
 
 # =====================================================================
-# PAGE 13: /faq/
+# PAGE 13: /guides/cxj400-vs-cxj600/
+# =====================================================================
+g3_bc = [("Home", "/"), ("Guides", "/guides/"), ("CXJ400 vs CXJ600", "/guides/cxj400-vs-cxj600/")]
+G3_FAQ = [
+    ("Is the CXJ600 more accurate than the CXJ400?",
+     "No. Both publish a weight error of 1% or less. Real portion weight also depends on raw-material temperature and mold fill, so test with your own mix."),
+    ("Can the CXJ400 make a 150 mm burger patty?",
+     "No. The CXJ400 is limited to 135 mm in diameter and 25 mm in thickness. The CXJ600 forms patties up to 150 mm in diameter and 40 mm thick."),
+    ("Can I start with a CXJ400 and move to a CXJ600 later?",
+     "Yes, but plan for the whole line. The CXJ600 discharges onto a 600 mm belt, so 400 mm predusting, battering and breading machines would have to be replaced or fed through a transfer conveyor."),
+    ("What if I need less than 200 kg/h?",
+     "Look at the CXJ100 instead: 100 mm belt, about 35 pieces per minute, 0.55 kW and patties up to 150 mm. It suits test kitchens, restaurants and small plants."),
+]
+g3_faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in G3_FAQ)
+g3_body = f'''<section class="page-hero">
+  <div class="container">
+    {render_breadcrumbs(g3_bc)}
+    <span class="eyebrow">Selection Guide 03</span>
+    <h1>CXJ400 vs CXJ600: <em>which former fits?</em></h1>
+    <p class="lead">Both machines fill, form and discharge automatically, and both publish the same portion accuracy. What separates them is product size, hourly output and the belt width of the line behind them.</p>
+    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Reading Time: 4 min</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="prose" style="margin-inline:auto;">
+      <div class="answer-lead">
+        <strong>Direct answer:</strong> Choose the <strong>CXJ400</strong> for 200–600 kg/h when every product is at most 25 mm thick and 135 mm in diameter. Choose the <strong>CXJ600</strong> for 500–1,000 kg/h, or whenever a product is up to 40 mm thick or 150 mm in diameter. Accuracy does not separate them: <strong>both publish a weight error of ≤1%</strong>.
+      </div>
+
+      <h2>Side-by-side specifications</h2>
+      <div class="table-wrap">
+        <table class="spec-table spec-table--compare">
+          <thead><tr><th>Item</th><th>CXJ400</th><th>CXJ600</th></tr></thead>
+          <tbody>
+            <tr class="group-row"><th colspan="3" scope="colgroup">Where they differ</th></tr>
+            <tr><td class="model-cell">Belt width</td><td>400 mm</td><td>600 mm</td></tr>
+            <tr><td class="model-cell">Reference output</td><td>200–600 kg/h</td><td>500–1,000 kg/h</td></tr>
+            <tr><td class="model-cell">Product thickness</td><td>6–25 mm</td><td>6–40 mm</td></tr>
+            <tr><td class="model-cell">Max. diameter</td><td>135 mm</td><td>150 mm</td></tr>
+            <tr><td class="model-cell">Feeding system</td><td>Spiral</td><td>Four-screw, with less shearing of the raw material</td></tr>
+            <tr><td class="model-cell">Speed</td><td>15–55 strokes/min</td><td>15–60 strokes/min</td></tr>
+            <tr><td class="model-cell">Power</td><td>11 kW</td><td>15.12 kW</td></tr>
+            <tr><td class="model-cell">Dimensions (L × W × H)</td><td>3700 × 1200 × 2700 mm</td><td>3170 × 1176 × 2636 mm</td></tr>
+            <tr class="group-row"><th colspan="3" scope="colgroup">The same on both</th></tr>
+            <tr><td class="model-cell">Weight error</td><td>≤1%</td><td>≤1%</td></tr>
+            <tr><td class="model-cell">Filling pressure</td><td>3–15 MPa</td><td>3–15 MPa</td></tr>
+            <tr><td class="model-cell">Air / water supply</td><td>6 bar / 2 bar</td><td>6 bar / 2 bar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Reference values from the official <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj400-forming-machine/" rel="noopener">CXJ400</a> and <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj600-forming-machine/" rel="noopener">CXJ600</a> pages, checked on 22 December 2026. Confirm the nameplate and layout drawing before ordering.</p>
+
+      <h2>Decide in this order</h2>
+      <ol>
+        <li><strong>Product size:</strong> Anything thicker than 25 mm or wider than 135 mm rules out the CXJ400, whatever the output.</li>
+        <li><strong>Hourly output:</strong> Below 500 kg/h, the CXJ400 covers the range. Above 600 kg/h, you need the CXJ600.</li>
+        <li><strong>The 500–600 kg/h overlap:</strong> Both can do it. Let expected growth, texture and the belt width of your existing machines decide. Four-screw feeding shears the raw material less, which helps keep a natural bite.</li>
+      </ol>
+      <div class="fit-grid">
+        <div class="fit-box fit-box--yes">
+          <h3>Choose the CXJ400 if</h3>
+          <ul>
+            <li>You make nuggets, hash browns or patties up to 135 mm</li>
+            <li>Your target is 200–500 kg/h</li>
+            <li>The rest of your line runs on a 400 mm belt</li>
+          </ul>
+        </div>
+        <div class="fit-box fit-box--no">
+          <h3>Choose the CXJ600 if</h3>
+          <ul>
+            <li>You make thick or large patties, up to 40 mm and 150 mm</li>
+            <li>Your target is above 600 kg/h, or will be soon</li>
+            <li>You are planning a new 600 mm line</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>How many pieces per stroke do you need?</h2>
+      <p>Rated output only means something once you know the piece weight. This estimate shows how many pieces the mold must release per stroke:</p>
+      <p><strong>Pieces per stroke = kg/h × 1,000 ÷ piece weight (g) ÷ 60 ÷ strokes per minute</strong></p>
+      <div class="table-wrap">
+        <table class="spec-table spec-table--compare">
+          <thead><tr><th>Example at 50 strokes/min</th><th>Pieces per minute</th><th>Pieces per stroke</th></tr></thead>
+          <tbody>
+            <tr><td class="model-cell">20 g nugget, 400 kg/h</td><td>333</td><td>7</td></tr>
+            <tr><td class="model-cell">100 g patty, 600 kg/h</td><td>100</td><td>2</td></tr>
+            <tr><td class="model-cell">25 g nugget, 800 kg/h</td><td>533</td><td>11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Calculated estimates, rounded up, without stops or rejects. They are not machine ratings. The mold drawing for your product sets the real number of cavities.</p>
+
+      <h2>The former sets the belt width of the line</h2>
+      <p>A CXJ400 feeds SFJ400, NJJ400 and SXJ400 coating machines. A CXJ600 feeds SFJ600, NJJ600 and SXJ600-I. The reference power of those four machines adds up to <strong>18.55 kW</strong> on 400 mm and <strong>25.92 kW</strong> on 600 mm, before the fryer and conveyors.</p>
+      <p>Changing the former later usually means changing the machines behind it, so size it for the output you expect in two or three years. Floor space rarely decides: the CXJ600 is the shorter machine. Both stand about 2.7 m tall, so check your ceiling height.</p>
+
+      <h2>Common questions</h2>
+      {g3_faq_html}
+    </div>
+  </div>
+</section>
+{cta_band("Not sure which former fits your product?", "your product", "Send your product drawing or photo, piece weight, target output (kg/h) and plant voltage. We can test your raw material in Zhucheng and share the video.")}'''
+
+write_page(
+    "/guides/cxj400-vs-cxj600/",
+    "CXJ400 vs CXJ600: Which Food Forming Machine to Choose — BKT",
+    "CXJ400 or CXJ600? Compare output, thickness, diameter, power and matching line width, with a pieces-per-stroke estimate for your product.",
+    g3_body,
+    [
+        breadcrumb_ld(g3_bc),
+        {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            "headline": "CXJ400 vs CXJ600: Which Food Forming Machine to Choose",
+            "author": {"@id": f"{MAIN_SITE}/#organization"},
+            "publisher": {"@id": f"{MAIN_SITE}/#organization"},
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in G3_FAQ],
+        },
+    ],
+)
+
+
+# =====================================================================
+# PAGE 14: /faq/
 # =====================================================================
 FAQS = [
     ("Company & Identity", [
@@ -1483,7 +1629,7 @@ FAQS = [
         ("What belt widths do BKT coating lines support?",
          "Standard catalog widths across the SFJ preduster, NJJ battering and SXJ breading series cover 200 mm, 300 mm, 400 mm and 600 mm (with CXJ100 available at 100 mm for pilot forming). Custom widths can be engineered for project requirements."),
         ("What is the difference between CXJ400 and CXJ600 forming machines?",
-         "CXJ400 uses a 400 mm belt width, 11 kW power and spiral feeding rated at 200–600 kg/h reference output. CXJ600 widens to a 600 mm belt, 15.12 kW power and 4-screw feeding at 500–1,000 kg/h reference output with published weight error ≤1%."),
+         "CXJ400 uses a 400 mm belt width, 11 kW power and spiral feeding rated at 200–600 kg/h reference output. CXJ600 widens to a 600 mm belt, 15.12 kW power and 4-screw feeding at 500–1,000 kg/h reference output, and forms larger products (up to 40 mm thick and Ø150 mm, against 25 mm and Ø135 mm). CXJ400 and CXJ600 both publish a weight error of ≤1%."),
         ("Can BKT supply a single standalone machine instead of a full production line?",
          "Yes. BKT supplies both standalone machines (such as a single SXJ breader or CXJ former) and synchronized complete lines. Share your existing upstream and downstream belt heights so transition conveyors match cleanly."),
         ("What foods can BKT forming and coating lines process?",
@@ -1573,7 +1719,7 @@ write_page(
 
 
 # =====================================================================
-# PAGE 14: /company/
+# PAGE 15: /company/
 # =====================================================================
 comp_bc = [("Home", "/"), ("Company Facts", "/company/")]
 comp_body = f'''<section class="page-hero">
@@ -1645,7 +1791,7 @@ write_page(
 
 
 # =====================================================================
-# PAGE 15: /contact/
+# PAGE 16: /contact/
 # =====================================================================
 cnt_bc = [("Home", "/"), ("Contact & Sample Trial", "/contact/")]
 cnt_body = f'''<section class="page-hero">
@@ -1723,7 +1869,7 @@ llms_txt = f"""# BKT · Zhucheng Bokang Machinery Co., Ltd. — Technical Guide 
 
 ## Core Documentation
 - [Equipment Specification Matrix]({SITE_URL}/equipment/): Filterable catalog covering CXJ100/400/600, SFJ200–600, NJJ200–600, SXJ300–600-I and BKL Series continuous fryers.
-- [CXJ Forming Machines]({SITE_URL}/equipment/forming-machines/): Patty & nugget forming specifications (100–600 mm belts, 6–40 mm thickness and max Ø150 mm, or 6–25 mm and Ø135 mm on CXJ400; ≤1% weight error on CXJ600).
+- [CXJ Forming Machines]({SITE_URL}/equipment/forming-machines/): Patty & nugget forming specifications (100–600 mm belts, 6–40 mm thickness and max Ø150 mm, or 6–25 mm and Ø135 mm on CXJ400; ≤1% weight error on CXJ400 and CXJ600).
 - [SFJ / NJJ / SXJ Coating Machines]({SITE_URL}/equipment/coating-machines/): Predusters, dipping/curtain battering comparison and crumb compatibility tables.
 - [BKL Continuous Fryers]({SITE_URL}/equipment/frying-cooking/): Oil-water separation, automatic slag scraping, 15 s–15 min dwell control and heating options.
 
@@ -1736,6 +1882,7 @@ llms_txt = f"""# BKT · Zhucheng Bokang Machinery Co., Ltd. — Technical Guide 
 ## Engineering Guides & FAQ
 - [How to Choose an Industrial Breading Machine]({SITE_URL}/guides/how-to-choose-breading-machine/)
 - [Coating Pick-Up Rate Control]({SITE_URL}/guides/coating-pickup-rate-control/)
+- [CXJ400 vs CXJ600: Which Forming Machine to Choose]({SITE_URL}/guides/cxj400-vs-cxj600/): CXJ400 for 200–600 kg/h, up to 25 mm thick and Ø135 mm; CXJ600 for 500–1,000 kg/h, up to 40 mm thick and Ø150 mm; both ≤1% weight error.
 - [Engineering & Buyer FAQ (18 Q&As)]({SITE_URL}/faq/)
 - [Company Facts & Certifications]({SITE_URL}/company/)
 - [Contact & Sample Testing Protocol]({SITE_URL}/contact/)
@@ -1786,6 +1933,14 @@ Primary official website: {MAIN_SITE}/
 
 {chr(10).join(spec_md_lines)}
 
+## Choosing between CXJ400 and CXJ600
+- Choose CXJ400 for 200–600 kg/h when every product is at most 25 mm thick and 135 mm in diameter.
+- Choose CXJ600 for 500–1,000 kg/h, or whenever a product is up to 40 mm thick or 150 mm in diameter.
+- Identical on both: weight error ≤1%, filling pressure 3–15 MPa, 6 bar air and 2 bar water.
+- Pieces per stroke = kg/h × 1,000 ÷ piece weight (g) ÷ 60 ÷ strokes per minute (estimate; the mold drawing sets the real cavity count).
+- Matching coating machines: SFJ400 / NJJ400 / SXJ400 behind a CXJ400, SFJ600 / NJJ600 / SXJ600-I behind a CXJ600.
+- Full comparison: {SITE_URL}/guides/cxj400-vs-cxj600/
+
 ## Engineering & Buyer FAQ
 {chr(10).join(faq_md_lines)}
 """
@@ -1829,4 +1984,4 @@ write_page(
 (OUT / "llms.txt").write_text(llms_txt, encoding="utf-8")
 (OUT / "llms-full.txt").write_text(llms_full, encoding="utf-8")
 
-print("Generated 15 HTML pages + 404.html + llms.txt + llms-full.txt successfully.")
+print("Generated 16 HTML pages + 404.html + llms.txt + llms-full.txt successfully.")

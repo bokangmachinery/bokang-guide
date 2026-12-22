@@ -56,4 +56,35 @@ Disallow: /scripts/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
+# Explicitly welcome verified Chinese search & AI retrieval crawlers
+User-agent: Bytespider
+Allow: /
+Disallow: /scripts/
+Disallow: /AGENTS.md
+Disallow: /README.md
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /scripts/
+Disallow: /AGENTS.md
+Disallow: /README.md
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /scripts/
+Disallow: /AGENTS.md
+Disallow: /README.md
+
+User-agent: YisouSpider
+Allow: /
+Disallow: /scripts/
+Disallow: /AGENTS.md
+Disallow: /README.md
+
+User-agent: 360Spider
+Allow: /
+Disallow: /scripts/
+Disallow: /AGENTS.md
+Disallow: /README.md
+
 Sitemap: https://guide.bokangmachine.com/sitemap.xml

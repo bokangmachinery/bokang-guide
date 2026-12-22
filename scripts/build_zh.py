@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate all 15 native Chinese (/zh/) pages + /zh/llms.txt + /zh/llms-full.txt + bilingual sitemap.xml."""
+"""Generate all 16 native Chinese (/zh/) pages + /zh/llms.txt + /zh/llms-full.txt + bilingual sitemap.xml."""
 
 import json
 from pathlib import Path
@@ -158,6 +158,7 @@ def render_footer():
           <li><a href="/zh/equipment/coating-machines/">SFJ / NJJ / SXJ 裹涂</a></li>
           <li><a href="/zh/equipment/frying-cooking/">BKL 连续油炸机</a></li>
           <li><a href="/zh/guides/how-to-choose-breading-machine/">上糠机选型指南</a></li>
+          <li><a href="/zh/guides/cxj400-vs-cxj600/">CXJ400 与 CXJ600 对比</a></li>
           <li><a href="/zh/guides/coating-pickup-rate-control/">裹涂率控制指南</a></li>
         </ul>
       </div>
@@ -182,7 +183,7 @@ def render_footer():
 
 
 def cta(title="正在规划新的裹涂产线？", accent="裹涂产线", desc="发送原料说明、目标时产（kg/h）及工厂电压制式，即可申请布局草图或预约诸城实验室免费视频试机。"):
-    h = title.replace(accent, f"<em>{accent}</em>")
+    h = title.replace(accent, f"<wbr><em>{accent}</em>")
     return f'''<section class="section section--cta">
   <div class="container">
     <div class="cta-band" data-reveal>
@@ -256,7 +257,7 @@ def write_zh(en_path, title, description, body_html, json_lds):
 
 SPECS_ZH = [
     ("forming", "CXJ100", "小型自动成型机", "100 mm", "0.55 kW", "约 35 片/分钟（~2,100 片/小时）", "860 × 600 × 1400 mm", "30 L 料斗；厚度 6–40 mm；最大直径 Ø150 mm；净重 100 kg"),
-    ("forming", "CXJ400", "高压自动成型机", "400 mm", "11 kW", "200–600 kg/h", "3700 × 1200 × 2700 mm", "螺旋送料；厚度 6–25 mm；最大直径 Ø135 mm；15–55 次/分钟；气源 6 bar / 水压 2 bar"),
+    ("forming", "CXJ400", "高压自动成型机", "400 mm", "11 kW", "200–600 kg/h", "3700 × 1200 × 2700 mm", "螺旋送料；厚度 6–25 mm；最大直径 Ø135 mm；压力 3–15 MPa；克重误差 ≤1%；15–55 次/分钟；气源 6 bar / 水压 2 bar"),
     ("forming", "CXJ600", "工业多用成型机", "600 mm", "15.12 kW", "500–1,000 kg/h", "3170 × 1176 × 2636 mm", "四螺杆送料；厚度 6–40 mm；最大直径 Ø150 mm；压力 3–15 MPa；克重误差 ≤1%；15–60 次/分钟"),
     ("predust", "SFJ200", "预粉机", "200 mm", "1.4 kW", "网带 8 m/min", "1680 × 450 × 1480 mm", "上下双面均匀裹粉；带多余粉吹除装置"),
     ("predust", "SFJ300", "预粉机", "300 mm", "1.4 kW", "网带 3–15 m/min（变频）", "1680 × 550 × 1480 mm", "上下粉层厚度可调"),
@@ -401,6 +402,7 @@ write_zh(
         <li><a class="index-row" href="/zh/lines/breaded-shrimp-seafood-line/"><span class="index-row-code">产线 03</span><span><span class="index-row-title">裹粉虾与海鲜调理线</span><span class="index-row-desc">针对蝴蝶虾、鱼排、鱿鱼圈等易碎原料优化过渡落差与日式粗糠防碎循环。</span></span><span class="index-row-arrow">→</span></a></li>
         <li><a class="index-row" href="/zh/guides/how-to-choose-breading-machine/"><span class="index-row-code">指南 01</span><span><span class="index-row-title">如何选择工业上糠/裹粉机</span><span class="index-row-desc">从细粉、干型 Panko 到高水分鲜糠的选型逻辑、常见误区与询价清单。</span></span><span class="index-row-arrow">→</span></a></li>
         <li><a class="index-row" href="/zh/guides/coating-pickup-rate-control/"><span class="index-row-code">指南 02</span><span><span class="index-row-title">裹涂率控制与降本排障指南</span><span class="index-row-desc">梳理掉粉、浆液变稠、结块与碎糠增多的关键排查参数及试机称重流程。</span></span><span class="index-row-arrow">→</span></a></li>
+        <li><a class="index-row" href="/zh/guides/cxj400-vs-cxj600/"><span class="index-row-code">指南 03</span><span><span class="index-row-title">CXJ400 与 CXJ600 成型机怎么选</span><span class="index-row-desc">对比产品尺寸、产量与产线宽度，附每冲次片数估算方法。</span></span><span class="index-row-arrow">→</span></a></li>
       </ul>
     </div>
   </div>
@@ -526,7 +528,7 @@ write_zh(
   <h2>肉饼成型机型对比</h2>
   <div class="table-wrap"><table class="spec-table"><thead><tr><th>型号</th><th>网带宽度</th><th>送料方式</th><th>参考产能</th><th>关键参数</th></tr></thead><tbody>
     <tr><td class="model-cell">CXJ100</td><td class="mono nowrap">100 mm</td><td>紧凑料斗（30 L）</td><td class="mono">约 35 片/分钟（~2,100 片/小时）</td><td>0.55 kW · 6–40 mm · Ø150 mm · 100 kg</td></tr>
-    <tr><td class="model-cell">CXJ400</td><td class="mono nowrap">400 mm</td><td>螺旋送料</td><td class="mono">200–600 kg/h</td><td>11 kW · 6–25 mm · Ø135 mm · 15–55 次/分钟 · 气 6 bar / 水 2 bar</td></tr>
+    <tr><td class="model-cell">CXJ400</td><td class="mono nowrap">400 mm</td><td>螺旋送料</td><td class="mono">200–600 kg/h</td><td>11 kW · 6–25 mm · Ø135 mm · 3–15 MPa · 误差 ≤1% · 15–55 次/分钟 · 气 6 bar / 水 2 bar</td></tr>
     <tr><td class="model-cell">CXJ600</td><td class="mono nowrap">600 mm</td><td>四螺杆送料</td><td class="mono">500–1,000 kg/h</td><td>15.12 kW · 6–40 mm · Ø150 mm · 3–15 MPa · 误差 ≤1% · 15–60 次/分钟</td></tr>
   </tbody></table></div>
   <h2>植物基与替代蛋白工艺提醒</h2>
@@ -607,14 +609,14 @@ write_zh(
     <h2>三款型号的核心工程差异</h2>
     <ul>
       <li><strong>CXJ100（小型/打样）：</strong>30 L 料斗、0.55 kW 动力、净重 100 kg，适用于实验室打样、餐饮中央厨房及小规模新品试产。</li>
-      <li><strong>CXJ400（中型主力）：</strong>400 mm 网带、11 kW 功率、螺旋送料、15–55 次/分钟，参考产能 200–600 kg/h，适用厚度 6–25 mm、最大直径 135 mm，需 6 bar 气源与 2 bar 水源。</li>
+      <li><strong>CXJ400（中型主力）：</strong>400 mm 网带、11 kW 功率、螺旋送料、15–55 次/分钟，参考产能 200–600 kg/h，适用厚度 6–25 mm、最大直径 135 mm，填充压力 3–15 MPa、克重误差 ≤1%，需 6 bar 气源与 2 bar 水源。</li>
       <li><strong>CXJ600（高产能多用）：</strong>600 mm 网带、15.12 kW 功率、四螺杆送料（减少原料剪切）、填充压力 3–15 MPa、克重误差 ≤1%，参考产能 500–1,000 kg/h。</li>
     </ul>
     <h2>模盘定制与清洗维护</h2>
     <p>可根据需求加工圆形、椭圆、方形、鸡块、星形或环形模盘；换产清洗时应确保料斗、压料及模盘组件便于快拆，防止不同蛋白与过敏原残留交叉。</p>
   </div>
 </div></section>{cta("提交形状图纸评估定制模盘", "定制模盘")}''',
-    [breadcrumb_ld(fm_bc), {"@context": "https://schema.org", "@type": "Product", "name": "BKT CXJ 系列自动食品成型机", "brand": {"@type": "Brand", "name": "BKT"}, "manufacturer": {"@id": f"{MAIN_SITE}/#organization"}, "category": "工业食品成型机", "material": "SUS304 stainless steel", "description": "自动肉饼与鸡块成型机，网带宽度 100、400、600 mm（CXJ100、CXJ400、CXJ600）。", "additionalProperty": [{"@type": "PropertyValue", "name": "网带宽度", "value": "100 / 400 / 600 mm"}, {"@type": "PropertyValue", "name": "成型厚度", "value": "6–40 mm（CXJ400：6–25 mm）"}, {"@type": "PropertyValue", "name": "最大直径", "value": "150 mm（CXJ400：135 mm）"}, {"@type": "PropertyValue", "name": "CXJ600 克重误差", "value": "≤ 1%"}]}],
+    [breadcrumb_ld(fm_bc), {"@context": "https://schema.org", "@type": "Product", "name": "BKT CXJ 系列自动食品成型机", "brand": {"@type": "Brand", "name": "BKT"}, "manufacturer": {"@id": f"{MAIN_SITE}/#organization"}, "category": "工业食品成型机", "material": "SUS304 stainless steel", "description": "自动肉饼与鸡块成型机，网带宽度 100、400、600 mm（CXJ100、CXJ400、CXJ600）。", "additionalProperty": [{"@type": "PropertyValue", "name": "网带宽度", "value": "100 / 400 / 600 mm"}, {"@type": "PropertyValue", "name": "成型厚度", "value": "6–40 mm（CXJ400：6–25 mm）"}, {"@type": "PropertyValue", "name": "最大直径", "value": "150 mm（CXJ400：135 mm）"}, {"@type": "PropertyValue", "name": "克重误差（CXJ400 / CXJ600）", "value": "≤ 1%"}]}],
 )
 
 # 8. /zh/equipment/coating-machines/
@@ -687,11 +689,12 @@ gd_bc = [("首页", "/zh/"), ("选型指南", "/zh/guides/")]
 write_zh(
     "/guides/",
     "裹涂调理设备选型与工艺指南 — BKT 博康机械",
-    "面向食品工厂经理、研发与采购工程师的实用技术文章：上糠机选型避坑与裹涂率控制指南。",
+    "面向食品工厂经理、研发与采购工程师的实用技术文章：成型机与上糠机选型、裹涂率控制与降本排障。",
     f'''<section class="page-hero"><div class="container">{render_bc(gd_bc)}<span class="eyebrow">工程知识库</span><h1>选型与工艺<em>专题指南。</em></h1><p class="lead">聚焦真实产线高频痛点的工程参考文章，帮助采购与技术团队在下单前避开常见选型与损耗陷阱。</p></div></section>
-<section class="section"><div class="container"><div class="grid-2">
+<section class="section"><div class="container"><div class="grid-3">
   <a class="card" href="/zh/guides/how-to-choose-breading-machine/" data-reveal><div class="card-index"><span>指南 01</span><span class="card-tag">设备选型</span></div><h2 class="card-title">如何选择工业上糠/裹粉机</h2><p>从细粉、干型面包粉、日式针状 Panko 到鲜糠的颗粒特性出发，理清网带匹配与询价清单。</p><div class="card-foot"><span>阅读指南 · 5 分钟</span><span class="go">→</span></div></a>
   <a class="card" href="/zh/guides/coating-pickup-rate-control/" data-reveal data-delay="80"><div class="card-index"><span>指南 02</span><span class="card-tag">工艺收率</span></div><h2 class="card-title">裹涂率控制与降本排障</h2><p>定位掉粉、挂浆变稠、糠床结块与碎糠过多的根因，并提供标准化试机称重步骤。</p><div class="card-foot"><span>阅读指南 · 5 分钟</span><span class="go">→</span></div></a>
+  <a class="card" href="/zh/guides/cxj400-vs-cxj600/" data-reveal data-delay="160"><div class="card-index"><span>指南 03</span><span class="card-tag">机型对比</span></div><h2 class="card-title">CXJ400 与 CXJ600 怎么选</h2><p>对比产能、厚度、直径和产线宽度，并估算你的产品每冲次需要出几片。</p><div class="card-foot"><span>阅读指南 · 4 分钟</span><span class="go">→</span></div></a>
 </div></div></section>{cta()}''',
     [breadcrumb_ld(gd_bc)],
 )
@@ -740,11 +743,73 @@ write_zh(
   </tbody></table></div>
   <h2>标准化试机称重 4 步法</h2>
   <ol><li>取 20–30 枚裸坯称重并记录核心温度。</li><li>记录网带速度（m/min）、浆温与粘度杯秒数。</li><li>在预粉后、上浆后、上糠后与预炸后分别称重计算增重比。</li><li>拍照记录底部覆盖率并切开观察截面贴合度。</li></ol>
-</div></div></section>{cta("在诸城实验室实测你的裹涂率", "裹涂率")}''',
+</div></div></section>{cta("在诸城实验室实测你的裹涂率", "你的裹涂率")}''',
     [breadcrumb_ld(g2_bc), {"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "zh-Hans", "headline": "裹涂率控制与降本排障指南", "dateModified": UPDATED, "author": {"@id": f"{MAIN_SITE}/#organization"}, "publisher": {"@id": f"{MAIN_SITE}/#organization"}}],
 )
 
-# 13. /zh/faq/
+# 13. /zh/guides/cxj400-vs-cxj600/
+g3_bc = [("首页", "/zh/"), ("选型指南", "/zh/guides/"), ("CXJ400 与 CXJ600 对比", "/zh/guides/cxj400-vs-cxj600/")]
+G3_FAQ = [
+    ("CXJ600 的克重精度比 CXJ400 更高吗？", "不是。两款公开的克重误差都是 ≤1%。实际单片克重还受原料温度和模腔填充影响，建议用自己的原料试机。"),
+    ("CXJ400 能做 150 mm 的汉堡肉饼吗？", "不能。CXJ400 最大直径 135 mm，最大厚度 25 mm。CXJ600 最大可做直径 150 mm、厚度 40 mm。"),
+    ("先买 CXJ400，以后能换 CXJ600 吗？", "可以，但要按整条线来规划。CXJ600 出料到 600 mm 网带，后面的 400 mm 预粉、上浆和上糠设备需要更换，或加过渡输送机衔接。"),
+    ("产量不到 200 kg/h 怎么选？", "可以看 CXJ100：100 mm 网带，约 35 片/分钟，功率 0.55 kW，肉饼最大直径 150 mm，适合实验室打样、餐饮后厨和小型工厂。"),
+]
+g3_faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in G3_FAQ)
+write_zh(
+    "/guides/cxj400-vs-cxj600/",
+    "CXJ400 与 CXJ600 成型机怎么选 — BKT 博康机械",
+    "对比 CXJ400 与 CXJ600 成型机的产能、成型厚度、最大直径、功率和配套网带宽度，并附每冲次片数估算方法。",
+    f'''<section class="page-hero"><div class="container">{render_bc(g3_bc)}<span class="eyebrow">选型指南 03</span><h1>CXJ400 与 CXJ600 <em>怎么选？</em></h1><p class="lead">两款都能自动完成填充、成型和出料，公开的克重精度也一样。真正的区别是产品尺寸、每小时产量，以及后面整条线的网带宽度。</p><div class="page-meta"><span>更新：{seo_parts.PAGE_DATE}</span><span>阅读约 4 分钟</span></div></div></section>
+<section class="section"><div class="container"><div class="prose" style="margin-inline:auto;">
+  <div class="answer-lead"><strong>直接结论：</strong>产量 200–600 kg/h，且所有产品厚度不超过 25 mm、直径不超过 135 mm，选 <strong>CXJ400</strong>。产量 500–1,000 kg/h，或产品最厚到 40 mm、最大到直径 150 mm，选 <strong>CXJ600</strong>。精度不是选型依据：<strong>两款公开的克重误差都是 ≤1%</strong>。</div>
+  <h2>参数逐项对比</h2>
+  <div class="table-wrap"><table class="spec-table spec-table--compare"><thead><tr><th>项目</th><th>CXJ400</th><th>CXJ600</th></tr></thead><tbody>
+    <tr class="group-row"><th colspan="3" scope="colgroup">不同之处</th></tr>
+    <tr><td class="model-cell">网带宽度</td><td>400 mm</td><td>600 mm</td></tr>
+    <tr><td class="model-cell">参考产能</td><td>200–600 kg/h</td><td>500–1,000 kg/h</td></tr>
+    <tr><td class="model-cell">成型厚度</td><td>6–25 mm</td><td>6–40 mm</td></tr>
+    <tr><td class="model-cell">最大直径</td><td>135 mm</td><td>150 mm</td></tr>
+    <tr><td class="model-cell">送料方式</td><td>螺旋送料</td><td>四螺杆送料，对原料剪切更少</td></tr>
+    <tr><td class="model-cell">冲次</td><td>15–55 次/分钟</td><td>15–60 次/分钟</td></tr>
+    <tr><td class="model-cell">功率</td><td>11 kW</td><td>15.12 kW</td></tr>
+    <tr><td class="model-cell">外形尺寸（长 × 宽 × 高）</td><td>3700 × 1200 × 2700 mm</td><td>3170 × 1176 × 2636 mm</td></tr>
+    <tr class="group-row"><th colspan="3" scope="colgroup">两款相同</th></tr>
+    <tr><td class="model-cell">克重误差</td><td>≤1%</td><td>≤1%</td></tr>
+    <tr><td class="model-cell">填充压力</td><td>3–15 MPa</td><td>3–15 MPa</td></tr>
+    <tr><td class="model-cell">气源 / 水压</td><td>6 bar / 2 bar</td><td>6 bar / 2 bar</td></tr>
+  </tbody></table></div>
+  <p class="small">参考值来自官网 <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj400-forming-machine/" rel="noopener">CXJ400</a> 与 <a class="inline-link" href="{MAIN_SITE}/products/forming-machines/cxj600-forming-machine/" rel="noopener">CXJ600</a> 产品页（英文），核对日期 2026 年 12 月 22 日。下单前请以设备铭牌和布局图为准。</p>
+  <h2>按这个顺序判断</h2>
+  <ol>
+    <li><strong>先看产品尺寸：</strong>只要有一款产品厚度超过 25 mm 或直径超过 135 mm，无论产量多少，都不能选 CXJ400。</li>
+    <li><strong>再看每小时产量：</strong>低于 500 kg/h，CXJ400 就能满足；高于 600 kg/h，需要 CXJ600。</li>
+    <li><strong>产量在 500–600 kg/h 之间：</strong>两款都能做，再看未来增量、口感要求和现有设备的网带宽度。四螺杆送料对原料剪切更少，有助于保留肉的自然口感。</li>
+  </ol>
+  <div class="fit-grid"><div class="fit-box fit-box--yes"><h3>适合选 CXJ400</h3><ul><li>生产鸡块、薯饼，或直径 135 mm 以内的肉饼</li><li>目标产量 200–500 kg/h</li><li>后面的设备都是 400 mm 网带</li></ul></div><div class="fit-box fit-box--no"><h3>适合选 CXJ600</h3><ul><li>生产厚肉饼或大肉饼，最厚 40 mm、最大直径 150 mm</li><li>目标产量超过 600 kg/h，或很快会超过</li><li>正在规划新的 600 mm 产线</li></ul></div></div>
+  <h2>每冲次需要出几片？</h2>
+  <p>只看标称产能不够，还要结合单片克重。用下面的公式，可以估算模具每冲次需要出多少片：</p>
+  <p><strong>每冲次片数 = 时产（kg/h）× 1,000 ÷ 单片克重（g）÷ 60 ÷ 每分钟冲次</strong></p>
+  <div class="table-wrap"><table class="spec-table spec-table--compare"><thead><tr><th>示例（按 50 次/分钟）</th><th>每分钟片数</th><th>每冲次片数</th></tr></thead><tbody>
+    <tr><td class="model-cell">20 g 鸡块，400 kg/h</td><td>333</td><td>7</td></tr>
+    <tr><td class="model-cell">100 g 肉饼，600 kg/h</td><td>100</td><td>2</td></tr>
+    <tr><td class="model-cell">25 g 鸡块，800 kg/h</td><td>533</td><td>11</td></tr>
+  </tbody></table></div>
+  <p class="small">以上是计算估值，结果向上取整，未计停机和次品，不是设备标称值。实际模腔数以你的产品模具图为准。</p>
+  <h2>成型机决定整条线的网带宽度</h2>
+  <p>CXJ400 后面配 SFJ400、NJJ400、SXJ400；CXJ600 后面配 SFJ600、NJJ600、SXJ600-I。四台设备的参考功率合计，400 mm 线为 <strong>18.55 kW</strong>，600 mm 线为 <strong>25.92 kW</strong>，不含油炸机和输送设备。</p>
+  <p>以后换成型机，后面的设备通常也要跟着换，所以建议按两三年后的产量来选。占地通常不是决定因素，CXJ600 的机身反而更短。两款都高约 2.7 m，请提前核对厂房层高。</p>
+  <h2>常见问题</h2>
+  {g3_faq_html}
+</div></div></section>{cta("不确定哪款适合你的产品？", "你的产品", "发来产品图纸或照片、单片克重、目标时产（kg/h）和工厂电压，我们可以在诸城用你的原料试机，并把视频发给你。")}''',
+    [
+        breadcrumb_ld(g3_bc),
+        {"@context": "https://schema.org", "@type": "TechArticle", "headline": "CXJ400 与 CXJ600 成型机怎么选", "author": {"@id": f"{MAIN_SITE}/#organization"}, "publisher": {"@id": f"{MAIN_SITE}/#organization"}},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in G3_FAQ]},
+    ],
+)
+
+# 14. /zh/faq/
 FAQS_ZH = [
     ("企业与品牌信息", [
         ("诸城市博康机械有限公司（BKT）是什么公司？", "诸城市博康机械有限公司（品牌简称 BKT）位于山东省诸城市舜昌路 2666 号。业务最初创始于 2010 年，2013 年正式注册成立有限公司，厂房面积约 50,000 m²，专注成型、预粉、上浆、裹粉上糠及连续油炸设备与成套产线，出口 30 多个国家与地区。"),
@@ -753,7 +818,7 @@ FAQS_ZH = [
     ]),
     ("设备选型与能力", [
         ("BKT 裹涂系列有哪些标准网带宽度？", "SFJ 预粉机、NJJ 上浆机和 SXJ 裹粉/上糠机标准网带覆盖 200、300、400、600 mm（小型 CXJ100 成型机为 100 mm），也可按项目定制非标宽度。"),
-        ("CXJ400 与 CXJ600 成型机主要区别是什么？", "CXJ400 为 400 mm 网带、11 kW、螺旋送料，参考产能 200–600 kg/h；CXJ600 为 600 mm 网带、15.12 kW、四螺杆送料，参考产能 500–1,000 kg/h，标称克重误差 ≤1%。"),
+        ("CXJ400 与 CXJ600 成型机主要区别是什么？", "CXJ400 为 400 mm 网带、11 kW、螺旋送料，参考产能 200–600 kg/h；CXJ600 为 600 mm 网带、15.12 kW、四螺杆送料，参考产能 500–1,000 kg/h，可做更厚更大的产品（厚 40 mm、直径 150 mm，CXJ400 为 25 mm、135 mm）。CXJ400 与 CXJ600 的标称克重误差均为 ≤1%。"),
         ("可以只采购单台设备而不买整线吗？", "可以。BKT 同时供应单机与成套线，只需提供前后衔接设备的网带宽度与中心高度即可匹配。"),
         ("主要适配哪些食品品类？", "常用于鸡块、汉堡肉饼、植物基素肉饼、鱼排、裹粉蝴蝶虾、鱿鱼圈、洋葱圈、薯饼等调理及速冻休闲食品。"),
         ("SXJ 上糠机能否兼顾细粉与日式面包糠？", "干型自由流面包粉与干型日式 Panko 均可适配（须合理设定回料速度防碎）；如为高水分鲜糠，请提前向工程团队确认专用防结块结构。"),
@@ -797,7 +862,7 @@ write_zh(
     [breadcrumb_ld(faq_bc), {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_ld}],
 )
 
-# 14. /zh/company/
+# 15. /zh/company/
 cp_bc = [("首页", "/zh/"), ("企业信息", "/zh/company/")]
 write_zh(
     "/company/",
@@ -838,7 +903,7 @@ write_zh(
     [breadcrumb_ld(cp_bc), ORG_LD],
 )
 
-# 15. /zh/contact/
+# 16. /zh/contact/
 cn_bc = [("首页", "/zh/"), ("联系试机", "/zh/contact/")]
 write_zh(
     "/contact/",
@@ -892,6 +957,7 @@ zh_llms = f"""# BKT · 诸城市博康机械有限公司 — 中文技术参数�
 - [裹粉虾与海鲜线]({SITE_URL}/zh/lines/breaded-shrimp-seafood-line/)
 - [如何选择工业上糠机]({SITE_URL}/zh/guides/how-to-choose-breading-machine/)
 - [裹涂率控制指南]({SITE_URL}/zh/guides/coating-pickup-rate-control/)
+- [CXJ400 与 CXJ600 成型机怎么选]({SITE_URL}/zh/guides/cxj400-vs-cxj600/)：CXJ400 适合 200–600 kg/h、厚度 ≤25 mm、直径 ≤135 mm；CXJ600 适合 500–1,000 kg/h、厚度 ≤40 mm、直径 ≤150 mm；两款克重误差均 ≤1%。
 - [工程与采购 FAQ（18 条）]({SITE_URL}/zh/faq/)
 - [企业事实与资质]({SITE_URL}/zh/company/)
 - [联系与免费试机流程]({SITE_URL}/zh/contact/)
@@ -925,6 +991,14 @@ zh_llms_full = f"""# BKT · 诸城市博康机械有限公司 — 中文完整�
 ## 设备参考参数表（摘自 bokangmachine.com 与 bokangm.com）
 {chr(10).join(spec_md)}
 
+## CXJ400 与 CXJ600 怎么选
+- 产量 200–600 kg/h，且所有产品厚度不超过 25 mm、直径不超过 135 mm，选 CXJ400。
+- 产量 500–1,000 kg/h，或产品最厚到 40 mm、最大到直径 150 mm，选 CXJ600。
+- 两款相同：克重误差 ≤1%、填充压力 3–15 MPa、气源 6 bar、水压 2 bar。
+- 每冲次片数 = 时产（kg/h）× 1,000 ÷ 单片克重（g）÷ 60 ÷ 每分钟冲次（估算值，实际模腔数以模具图为准）。
+- 配套裹涂设备：CXJ400 配 SFJ400 / NJJ400 / SXJ400；CXJ600 配 SFJ600 / NJJ600 / SXJ600-I。
+- 完整对比：{SITE_URL}/zh/guides/cxj400-vs-cxj600/
+
 ## 工程与采购 FAQ
 {chr(10).join(faq_md)}
 """
@@ -932,7 +1006,7 @@ zh_llms_full = f"""# BKT · 诸城市博康机械有限公司 — 中文完整�
 (OUT / "zh/llms.txt").write_text(zh_llms, encoding="utf-8")
 (OUT / "zh/llms-full.txt").write_text(zh_llms_full, encoding="utf-8")
 
-# Bilingual sitemap.xml (30 URLs with xhtml:link hreflang alternates)
+# Bilingual sitemap.xml (32 URLs with xhtml:link hreflang alternates)
 ALL_PATHS = [
     ("/", "1.0"),
     ("/lines/", "0.9"),
@@ -946,6 +1020,7 @@ ALL_PATHS = [
     ("/guides/", "0.8"),
     ("/guides/how-to-choose-breading-machine/", "0.85"),
     ("/guides/coating-pickup-rate-control/", "0.85"),
+    ("/guides/cxj400-vs-cxj600/", "0.85"),
     ("/faq/", "0.9"),
     ("/company/", "0.85"),
     ("/contact/", "0.8"),
@@ -973,4 +1048,4 @@ for p, prio in ALL_PATHS:
 sm_lines.append("</urlset>\n")
 (OUT / "sitemap.xml").write_text("\n".join(sm_lines), encoding="utf-8")
 
-print("Generated 15 Chinese pages + /zh/llms.txt + /zh/llms-full.txt + 30-URL bilingual sitemap.xml!")
+print("Generated 16 Chinese pages + /zh/llms.txt + /zh/llms-full.txt + 32-URL bilingual sitemap.xml!")

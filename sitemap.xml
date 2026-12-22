@@ -194,6 +194,22 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://guide.bokangmachine.com/guides/cxj400-vs-cxj600/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://guide.bokangmachine.com/guides/cxj400-vs-cxj600/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://guide.bokangmachine.com/zh/guides/cxj400-vs-cxj600/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://guide.bokangmachine.com/guides/cxj400-vs-cxj600/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://guide.bokangmachine.com/zh/guides/cxj400-vs-cxj600/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://guide.bokangmachine.com/guides/cxj400-vs-cxj600/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://guide.bokangmachine.com/zh/guides/cxj400-vs-cxj600/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://guide.bokangmachine.com/guides/cxj400-vs-cxj600/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://guide.bokangmachine.com/faq/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://guide.bokangmachine.com/faq/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://guide.bokangmachine.com/zh/faq/"/>

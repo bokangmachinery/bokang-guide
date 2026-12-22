@@ -12,6 +12,7 @@ PAGE_DATE = "@@PAGE_DATE@@"  # replaced with the page's own modified date when i
 FORMING, COATING, FRYING = "/equipment/forming-machines/", "/equipment/coating-machines/", "/equipment/frying-cooking/"
 NUGGET, BURGER, SHRIMP = "/lines/chicken-nugget-line/", "/lines/burger-patty-line/", "/lines/breaded-shrimp-seafood-line/"
 BREADING_GUIDE, PICKUP_GUIDE = "/guides/how-to-choose-breading-machine/", "/guides/coating-pickup-rate-control/"
+FORMER_GUIDE = "/guides/cxj400-vs-cxj600/"
 
 SERIES_PAGE = {
     "CXJ": FORMING,
@@ -24,6 +25,7 @@ SERIES_PAGE = {
 # The first mention of each topic in running text becomes a link. Each rule is a target and its patterns, best wording first.
 LINK_RULES = {
     "en": [
+        (FORMER_GUIDE, r"CXJ400 (?:and|or|vs|/) CXJ600"),
         (NUGGET, r"chicken nugget (?:production )?lines?|nugget lines?|chicken nuggets?"),
         (SHRIMP, r"(?:breaded )?shrimp (?:and|&amp;) seafood lines?|seafood lines?|breaded shrimp|fish fillets?"),
         (BURGER, r"burger patt(?:y|ies)|patty lines?|plant-based patt(?:y|ies)"),
@@ -32,6 +34,7 @@ LINK_RULES = {
         ("/contact/", r"(?:free |live )?sample (?:trials?|testing|tests?)|(?:live |raw-material )trials?"),
     ],
     "zh": [
+        (FORMER_GUIDE, r"CXJ400 ?(?:与|和|或|/) ?CXJ600"),
         (NUGGET, r"鸡块(?:(?:成套)?(?:生产|产)?线)?"),
         (SHRIMP, r"(?:裹粉虾[/与])?海鲜(?:调理)?(?:生产|产)?线|裹粉虾|鱼排"),
         (BURGER, r"汉堡肉饼|肉饼(?:生产|产)?线|植物基素?肉饼"),
@@ -66,17 +69,18 @@ for _lang, _rules in LINK_RULES.items():
     _rules += [(target, [series + _SUFFIX[_lang], _STEP_NAMES[_lang][series]]) for series, target in SERIES_PAGE.items()]
 
 MAX_LINKS_PER_PAGE = 10
-MAX_LINKS_PER_BLOCK = 2
+MAX_LINKS_PER_BLOCK = 3
 
 RELATED = {
-    NUGGET: [FORMING, COATING, PICKUP_GUIDE],
-    BURGER: [FORMING, FRYING, NUGGET],
+    NUGGET: [FORMER_GUIDE, COATING, PICKUP_GUIDE],
+    BURGER: [FORMER_GUIDE, FRYING, NUGGET],
     SHRIMP: [COATING, BREADING_GUIDE, FRYING],
-    FORMING: [BURGER, NUGGET, COATING],
+    FORMING: [FORMER_GUIDE, NUGGET, BURGER],
     COATING: [BREADING_GUIDE, PICKUP_GUIDE, SHRIMP],
     FRYING: [NUGGET, SHRIMP, "/equipment/"],
     BREADING_GUIDE: [COATING, PICKUP_GUIDE, SHRIMP],
     PICKUP_GUIDE: [COATING, BREADING_GUIDE, NUGGET],
+    FORMER_GUIDE: [FORMING, NUGGET, BURGER],
     "/faq/": ["/equipment/", "/lines/", "/company/"],
     "/company/": ["/equipment/", "/faq/", "/contact/"],
 }
@@ -92,6 +96,7 @@ SUMMARIES = {
         SHRIMP: ("Breaded shrimp and seafood line", "Recommended sequence for shrimp, fillets and other fragile pieces."),
         BREADING_GUIDE: ("How to choose a breading machine", "Start from crumb type, then match belt width and recycling."),
         PICKUP_GUIDE: ("Coating pick-up rate control", "Symptom, root cause and adjustment in one diagnostic table."),
+        FORMER_GUIDE: ("CXJ400 vs CXJ600", "Which former fits your product size, output and line width."),
         "/equipment/": ("Equipment specification matrix", "All 15 published models in one filterable table."),
         "/lines/": ("Complete production lines", "Which former, preduster, batter and breading models pair by belt width."),
         "/faq/": ("Engineering and buyer FAQ", "18 direct answers on models, voltage, certification and trials."),
@@ -108,6 +113,7 @@ SUMMARIES = {
         SHRIMP: ("裹粉虾与海鲜线", "虾、鱼排等易碎产品的推荐工序。"),
         BREADING_GUIDE: ("如何选择上糠机", "先看裹料类型，再定网带宽度与回糠结构。"),
         PICKUP_GUIDE: ("裹涂率控制与排障", "现象、原因、调整方法一表对照。"),
+        FORMER_GUIDE: ("CXJ400 与 CXJ600 怎么选", "按产品尺寸、产量和产线宽度判断选哪款成型机。"),
         "/equipment/": ("设备参数总表", "15 个已公开机型，可按类别筛选。"),
         "/lines/": ("成套产线总览", "按网带宽度查看成型、预粉、上浆、上糠机型搭配。"),
         "/faq/": ("工程与采购问答", "18 条直接答案：机型、电压、认证与试机。"),

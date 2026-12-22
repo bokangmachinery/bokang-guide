@@ -1489,6 +1489,15 @@ table.spec-table--wide { min-width: 1080px; }
 }
 
 .spec-table td.nowrap { white-space: nowrap; }
+
+/* Side-by-side comparison: all columns must stay visible together on a phone */
+.spec-table .group-row th { padding-block: 0.6rem; background: var(--bg-soft); color: var(--accent); }
+@media (max-width: 600px) {
+  table.spec-table--compare { min-width: 0; table-layout: fixed; }
+  .spec-table--compare tr > * { padding: 0.7rem 0.6rem; font-size: 0.84rem; overflow-wrap: break-word; }
+  .spec-table--compare td:first-child { max-width: none; min-width: 0; }
+  .spec-table--compare thead th { letter-spacing: 0.02em; font-size: 0.75rem; white-space: normal; }
+}
 .spec-table tr.is-hidden { display: none; }
 
 /* Cert Pills */
@@ -1970,6 +1979,10 @@ html[lang="zh-Hans"] .filter-btn {
   font-size: 0.82rem;
   letter-spacing: 0.02em;
 }
+
+/* Break these headings between phrases, not inside a word */
+html[lang="zh-Hans"] .cta-band h2,
+html[lang="zh-Hans"] .prose h3 { word-break: keep-all; overflow-wrap: anywhere; }
 
 html[lang="zh-Hans"] .spec-table th {
   font-family: var(--font-sans-zh);

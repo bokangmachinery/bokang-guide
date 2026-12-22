@@ -25,7 +25,7 @@ Primary official website: https://www.bokangmachine.com/
 | Model | Type | Belt Width | Power | Output / Speed | Dimensions | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | CXJ100 | Automatic Forming Machine | 100 mm | 0.55 kW | ~35 pcs/min (~2,100 pcs/h) | 860 × 600 × 1400 mm | 30 L hopper; 6–40 mm thick; max Ø150 mm; 100 kg |
-| CXJ400 | High-Pressure Forming Machine | 400 mm | 11 kW | 200–600 kg/h | 3700 × 1200 × 2700 mm | Spiral feeding; 6–25 mm thick; max Ø135 mm; 15–55 strokes/min; air 6 bar / water 2 bar |
+| CXJ400 | High-Pressure Forming Machine | 400 mm | 11 kW | 200–600 kg/h | 3700 × 1200 × 2700 mm | Spiral feeding; 6–25 mm thick; max Ø135 mm; 3–15 MPa; weight error ≤ 1%; 15–55 strokes/min; air 6 bar / water 2 bar |
 | CXJ600 | Industrial Multi-Forming Machine | 600 mm | 15.12 kW | 500–1,000 kg/h | 3170 × 1176 × 2636 mm | 4-screw feeding; 6–40 mm thick; max Ø150 mm; 3–15 MPa; weight error ≤ 1%; 15–60 strokes/min |
 | SFJ200 | Flour Preduster | 200 mm | 1.4 kW | Belt 8 m/min | 1680 × 450 × 1480 mm | Bottom & top flour coat; excess flour blow-off |
 | SFJ300 | Flour Preduster | 300 mm | 1.4 kW | Belt 3–15 m/min (VFD) | 1680 × 550 × 1480 mm | Adjustable upper/lower flour layer thickness |
@@ -39,6 +39,14 @@ Primary official website: https://www.bokangmachine.com/
 | SXJ400 | Tunnel Crumb Breading Machine | 400 mm | 2.55 kW | Belt 3–15 m/min (VFD) | 3020 × 880 × 1250 mm* | Supports standard crumbs & Panko recirculation |
 | SXJ600-I | Tunnel Crumb Breading Machine | 600 mm | 4.2 kW | Belt 3–15 m/min (VFD) | 2900 × 1160 × 2280 mm | Heavy-duty line width for nugget & seafood lines |
 | BKL Series (e.g. BKL-2000) | Continuous Industrial Fryer | Custom | Custom | 15 s – 15 min dwell | Project-specific | Oil-water separation; auto slag scraping; electric / gas / steam / thermal oil |
+
+## Choosing between CXJ400 and CXJ600
+- Choose CXJ400 for 200–600 kg/h when every product is at most 25 mm thick and 135 mm in diameter.
+- Choose CXJ600 for 500–1,000 kg/h, or whenever a product is up to 40 mm thick or 150 mm in diameter.
+- Identical on both: weight error ≤1%, filling pressure 3–15 MPa, 6 bar air and 2 bar water.
+- Pieces per stroke = kg/h × 1,000 ÷ piece weight (g) ÷ 60 ÷ strokes per minute (estimate; the mold drawing sets the real cavity count).
+- Matching coating machines: SFJ400 / NJJ400 / SXJ400 behind a CXJ400, SFJ600 / NJJ600 / SXJ600-I behind a CXJ600.
+- Full comparison: https://guide.bokangmachine.com/guides/cxj400-vs-cxj600/
 
 ## Engineering & Buyer FAQ
 ### Company & Identity
@@ -58,7 +66,7 @@ The manufacturing plant and testing lab are located at No. 2666 Shunchang Road, 
 Standard catalog widths across the SFJ preduster, NJJ battering and SXJ breading series cover 200 mm, 300 mm, 400 mm and 600 mm (with CXJ100 available at 100 mm for pilot forming). Custom widths can be engineered for project requirements.
 
 **Q: What is the difference between CXJ400 and CXJ600 forming machines?**
-CXJ400 uses a 400 mm belt width, 11 kW power and spiral feeding rated at 200–600 kg/h reference output. CXJ600 widens to a 600 mm belt, 15.12 kW power and 4-screw feeding at 500–1,000 kg/h reference output with published weight error ≤1%.
+CXJ400 uses a 400 mm belt width, 11 kW power and spiral feeding rated at 200–600 kg/h reference output. CXJ600 widens to a 600 mm belt, 15.12 kW power and 4-screw feeding at 500–1,000 kg/h reference output, and forms larger products (up to 40 mm thick and Ø150 mm, against 25 mm and Ø135 mm). CXJ400 and CXJ600 both publish a weight error of ≤1%.
 
 **Q: Can BKT supply a single standalone machine instead of a full production line?**
 Yes. BKT supplies both standalone machines (such as a single SXJ breader or CXJ former) and synchronized complete lines. Share your existing upstream and downstream belt heights so transition conveyors match cleanly.

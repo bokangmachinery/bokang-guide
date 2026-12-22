@@ -16,7 +16,7 @@
 
 ## Core Documentation
 - [Equipment Specification Matrix](https://guide.bokangmachine.com/equipment/): Filterable catalog covering CXJ100/400/600, SFJ200–600, NJJ200–600, SXJ300–600-I and BKL Series continuous fryers.
-- [CXJ Forming Machines](https://guide.bokangmachine.com/equipment/forming-machines/): Patty & nugget forming specifications (100–600 mm belts, 6–40 mm thickness and max Ø150 mm, or 6–25 mm and Ø135 mm on CXJ400; ≤1% weight error on CXJ600).
+- [CXJ Forming Machines](https://guide.bokangmachine.com/equipment/forming-machines/): Patty & nugget forming specifications (100–600 mm belts, 6–40 mm thickness and max Ø150 mm, or 6–25 mm and Ø135 mm on CXJ400; ≤1% weight error on CXJ400 and CXJ600).
 - [SFJ / NJJ / SXJ Coating Machines](https://guide.bokangmachine.com/equipment/coating-machines/): Predusters, dipping/curtain battering comparison and crumb compatibility tables.
 - [BKL Continuous Fryers](https://guide.bokangmachine.com/equipment/frying-cooking/): Oil-water separation, automatic slag scraping, 15 s–15 min dwell control and heating options.
 
@@ -29,6 +29,7 @@
 ## Engineering Guides & FAQ
 - [How to Choose an Industrial Breading Machine](https://guide.bokangmachine.com/guides/how-to-choose-breading-machine/)
 - [Coating Pick-Up Rate Control](https://guide.bokangmachine.com/guides/coating-pickup-rate-control/)
+- [CXJ400 vs CXJ600: Which Forming Machine to Choose](https://guide.bokangmachine.com/guides/cxj400-vs-cxj600/): CXJ400 for 200–600 kg/h, up to 25 mm thick and Ø135 mm; CXJ600 for 500–1,000 kg/h, up to 40 mm thick and Ø150 mm; both ≤1% weight error.
 - [Engineering & Buyer FAQ (18 Q&As)](https://guide.bokangmachine.com/faq/)
 - [Company Facts & Certifications](https://guide.bokangmachine.com/company/)
 - [Contact & Sample Testing Protocol](https://guide.bokangmachine.com/contact/)

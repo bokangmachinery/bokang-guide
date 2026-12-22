@@ -25,6 +25,7 @@
 - [裹粉虾与海鲜线](https://guide.bokangmachine.com/zh/lines/breaded-shrimp-seafood-line/)
 - [如何选择工业上糠机](https://guide.bokangmachine.com/zh/guides/how-to-choose-breading-machine/)
 - [裹涂率控制指南](https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/)
+- [CXJ400 与 CXJ600 成型机怎么选](https://guide.bokangmachine.com/zh/guides/cxj400-vs-cxj600/)：CXJ400 适合 200–600 kg/h、厚度 ≤25 mm、直径 ≤135 mm；CXJ600 适合 500–1,000 kg/h、厚度 ≤40 mm、直径 ≤150 mm；两款克重误差均 ≤1%。
 - [工程与采购 FAQ（18 条）](https://guide.bokangmachine.com/zh/faq/)
 - [企业事实与资质](https://guide.bokangmachine.com/zh/company/)
 - [联系与免费试机流程](https://guide.bokangmachine.com/zh/contact/)
