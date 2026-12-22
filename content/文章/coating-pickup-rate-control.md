@@ -19,7 +19,6 @@
 延伸说明：现象、原因、调整方法一表对照。
 行动标题：在诸城实验室实测*你的裹涂率*
 AI 标题：裹涂率控制指南
-AI 说明：无
 AI 要点：无
 
 正文：
@@ -57,7 +56,6 @@ AI 要点：无
 页脚名称：Coating Pick-Up Control
 行动标题：Verify pick-up rate in our *Zhucheng trial lab*
 AI 标题：Coating Pick-Up Rate Control
-AI 说明：无
 AI 要点：无
 
 正文：

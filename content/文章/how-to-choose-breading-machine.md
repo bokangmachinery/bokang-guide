@@ -19,7 +19,6 @@
 页脚名称：上糠机选型指南
 行动标题：对比 *SXJ300 / 400 / 600-I* 方案
 AI 标题：如何选择工业上糠机
-AI 说明：无
 AI 要点：无
 
 正文：
@@ -63,7 +62,6 @@ AI 要点：无
 延伸说明：Start from crumb type, then match belt width and recycling.
 页脚名称：Breading Machine Guide
 行动标题：Ready to compare *SXJ300 / 400 / 600-I*?
-AI 说明：无
 AI 要点：无
 
 正文：
