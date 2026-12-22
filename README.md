@@ -9,7 +9,7 @@ Bilingual (English + `/zh/`) static technical specification and selection hub fo
 ## Highlights
 - **30 static pages** (15 EN + 15 `/zh/` mirror) with reciprocal `hreflang` (`en`, `zh-Hans`, `x-default`)
 - **Light-default + Dark toggle** theme using the official **BKT** emblem (`assets/bkt-mark.png`, `assets/bkt-logo.png`, `assets/og-card.png`)
-- **Native CJK typography** on `/zh/` (`Noto Serif SC` upright + `Noto Sans SC`, dedicated Chinese 5-stage SVG blueprint)
+- **Native CJK typography** on `/zh/` (`Noto Serif SC` upright headings + system Chinese sans body, dedicated Chinese 5-stage SVG blueprint)
 - **GEO / Search assets:** `robots.txt`, 30-URL bilingual `sitemap.xml`, `llms.txt`, `llms-full.txt`, `zh/llms.txt`, `zh/llms-full.txt`, and `JSON-LD` (`Organization`, `WebSite`, `Product`, `TechArticle`, `FAQPage`, `BreadcrumbList`)
 - **Zero-dependency deployment:** pure static HTML/CSS/JS with `.nojekyll` and `CNAME`
 

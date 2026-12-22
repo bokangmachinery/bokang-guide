@@ -6,6 +6,7 @@ from pathlib import Path
 
 import line_diagram
 import page_parts
+import seo_parts
 
 OUT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://guide.bokangmachine.com"
@@ -235,6 +236,9 @@ def write_page(rel_path, title, description, body_html, json_lds, dark_header=Fa
   <link rel="alternate" hreflang="zh-Hans" href="{SITE_URL}/zh{rel_path}">
   <link rel="alternate" hreflang="x-default" href="{canonical}">'''
         og_url = f'\n  <meta property="og:url" content="{canonical}">'
+        dates = seo_parts.page_dates(rel_path, body_html, UPDATED)
+        json_lds = seo_parts.complete_ld(json_lds, canonical, "en", description, dates, SITE_URL, ORG_JSONLD)
+        body_html = seo_parts.enrich(body_html, rel_path, "en", dates)
     ld_scripts = "\n  ".join(
         f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
         for obj in json_lds
@@ -309,7 +313,7 @@ def spec_rows_html(filter_cats=None):
         cap_show = "~35 pcs/min (~2,100 pcs/h)" if model == "CXJ100" else cap
         rows.append(
             f'<tr data-category="{cat}">'
-            f'<td class="model-cell">{model}</td>'
+            f'<td class="model-cell">{model if filter_cats else seo_parts.model_link(model, "en")}</td>'
             f'<td>{name}</td>'
             f'<td class="mono nowrap">{belt}</td>'
             f'<td class="mono nowrap">{power}</td>'
@@ -352,7 +356,7 @@ home_body = f'''<section class="hero">
       <aside class="hero-meta-card hero-animate-delay" aria-label="Verified entity facts">
         <div class="hero-meta-title">
           <span>Reference Dossier</span>
-          <span>Updated {UPDATED}</span>
+          <span>Updated {seo_parts.PAGE_DATE}</span>
         </div>
         <dl class="hero-meta-list">
           <div class="hero-meta-row"><dt>Legal Entity</dt><dd>Zhucheng Bokang Machinery Co., Ltd.</dd></div>
@@ -604,7 +608,7 @@ lines_body = f'''<section class="page-hero">
     <h1>Complete coated food <em>production lines.</em></h1>
     <p class="lead">Every BKT line pairs matching mesh-belt widths (200, 300, 400 or 600 mm) from forming through continuous frying so line speed stays synchronized without product piling or batter pooling.</p>
     <div class="page-meta">
-      <span>Reference Hub · Updated {UPDATED}</span>
+      <span>Reference Hub · Updated {seo_parts.PAGE_DATE}</span>
       <span>Main Catalog: bokangmachine.com</span>
     </div>
   </div>
@@ -714,7 +718,7 @@ nugget_body = f'''<section class="page-hero">
     <span class="eyebrow">Line Guide 01</span>
     <h1>Chicken nugget <em>production line.</em></h1>
     <p class="lead">A continuous industrial chicken nugget line links five core thermal and coating stages: automatic forming (CXJ), flour predusting (SFJ), liquid battering (NJJ), crumb breading (SXJ) and pre-frying or full frying (BKL).</p>
-    <div class="page-meta"><span>Updated {UPDATED}</span><span>Belt Widths: 200 / 300 / 400 / 600 mm</span><span>Material: SUS304</span></div>
+    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Belt Widths: 200 / 300 / 400 / 600 mm</span><span>Material: SUS304</span></div>
   </div>
 </section>
 
@@ -825,7 +829,7 @@ patty_body = f'''<section class="page-hero">
     <span class="eyebrow">Line Guide 02</span>
     <h1>Burger &amp; plant-based <em>patty line.</em></h1>
     <p class="lead">Automated patty lines prioritize shape integrity, fiber preservation and tight piece-weight control across beef, chicken, fish and plant-based mixes.</p>
-    <div class="page-meta"><span>Updated {UPDATED}</span><span>Max Diameter: 150 mm (CXJ400: 135 mm)</span><span>Thickness: 6–40 mm (CXJ400: 6–25 mm)</span></div>
+    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Max Diameter: 150 mm (CXJ400: 135 mm)</span><span>Thickness: 6–40 mm (CXJ400: 6–25 mm)</span></div>
   </div>
 </section>
 
@@ -911,7 +915,7 @@ seafood_body = f'''<section class="page-hero">
     <span class="eyebrow">Line Guide 03</span>
     <h1>Breaded shrimp &amp; <em>seafood line.</em></h1>
     <p class="lead">Seafood coating lines require gentler transfer drops, lower air-knife pressure and crumb-handling geometry that protects delicate tails and coarse Panko flakes from breaking.</p>
-    <div class="page-meta"><span>Updated {UPDATED}</span><span>Tempura &amp; Panko Ready</span><span>SUS304 Washdown</span></div>
+    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Tempura &amp; Panko Ready</span><span>SUS304 Washdown</span></div>
   </div>
 </section>
 
@@ -979,7 +983,7 @@ eq_body = f'''<section class="page-hero">
     <span class="eyebrow">Reference Spec Matrix</span>
     <h1>Standalone equipment <em>specifications.</em></h1>
     <p class="lead">Filterable master table of BKT forming, predusting, battering, breading and frying series compiled from published specifications. Values use metric SI units and tabular numerals for quick engineering comparison.</p>
-    <div class="page-meta"><span>Source Reference: bokangm.com</span><span>Updated {UPDATED}</span><span>SUS304 Food-Grade Steel</span></div>
+    <div class="page-meta"><span>Source Reference: bokangm.com</span><span>Updated {seo_parts.PAGE_DATE}</span><span>SUS304 Food-Grade Steel</span></div>
   </div>
 </section>
 
@@ -1327,7 +1331,7 @@ g1_body = f'''<section class="page-hero">
     <span class="eyebrow">Selection Guide 01</span>
     <h1>How to choose an industrial <em>breading machine.</em></h1>
     <p class="lead">Selecting a breader by belt width alone is the most common mistake in coated-food capex. Start with crumb particle behavior, then lock in belt width, upstream line speed and washdown access.</p>
-    <div class="page-meta"><span>Updated {UPDATED}</span><span>Reading Time: 5 min</span></div>
+    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Reading Time: 5 min</span></div>
   </div>
 </section>
 
@@ -1408,7 +1412,7 @@ g2_body = f'''<section class="page-hero">
     <span class="eyebrow">Process Guide 02</span>
     <h1>Coating pick-up rate <em>control &amp; yield.</em></h1>
     <p class="lead">Small swings in flour, batter or crumb pick-up quickly erode margins on high-volume nugget and seafood lines. Here are the key mechanical and recipe levers to stabilize yield.</p>
-    <div class="page-meta"><span>Updated {UPDATED}</span><span>Reading Time: 5 min</span></div>
+    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>Reading Time: 5 min</span></div>
   </div>
 </section>
 
@@ -1545,7 +1549,7 @@ faq_body = f'''<section class="page-hero">
     <span class="eyebrow">Engineering &amp; Procurement FAQ</span>
     <h1>Straight answers to <em>18 key questions.</em></h1>
     <p class="lead">Concise, direct-first answers covering BKT identity, belt sizing, voltage customization, certifications, free sample testing and global after-sales support.</p>
-    <div class="page-meta"><span>Updated {UPDATED}</span><span>18 Verified Entries</span></div>
+    <div class="page-meta"><span>Updated {seo_parts.PAGE_DATE}</span><span>18 Verified Entries</span></div>
   </div>
 </section>
 
@@ -1578,7 +1582,7 @@ comp_body = f'''<section class="page-hero">
     <span class="eyebrow">Verified Entity Profile</span>
     <h1>Zhucheng Bokang <em>Machinery Co., Ltd.</em></h1>
     <p class="lead">Canonical corporate profile and channel directory published to keep product documentation, global trade listings and AI search citations consistent around one verified manufacturer entity.</p>
-    <div class="page-meta"><span>Brand Mark: BKT</span><span>Updated {UPDATED}</span></div>
+    <div class="page-meta"><span>Brand Mark: BKT</span><span>Updated {seo_parts.PAGE_DATE}</span></div>
   </div>
 </section>
 

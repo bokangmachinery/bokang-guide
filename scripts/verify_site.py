@@ -107,6 +107,29 @@ def main() -> int:
                 if f'id="{parsed.fragment}"' not in tf.read_text(encoding="utf-8"):
                     errors.append(f"{rel}: missing target anchor {val}")
 
+    # Search signals: every page has a dated entry, articles and sitemap show that date, the IndexNow key is intact
+    dates = json.loads((ROOT / "scripts/page_dates.json").read_text(encoding="utf-8"))
+    lastmod = {u.find("sm:loc", ns).text: u.find("sm:lastmod", ns).text for u in sm.findall("sm:url", ns)}
+    for url in sorted(canonicals):
+        path = urlparse(url).path
+        page = (ROOT / path.strip("/") / "index.html").read_text(encoding="utf-8")
+        modified = dates.get(path, {}).get("modified")
+        if not modified or lastmod.get(url) != modified:
+            errors.append(f"{path}: sitemap lastmod {lastmod.get(url)} differs from page_dates.json {modified}")
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+            data = json.loads(block)
+            if data["@type"] == "TechArticle":
+                missing = [k for k in ("description", "image", "inLanguage", "datePublished", "dateModified", "mainEntityOfPage") if not data.get(k)]
+                if missing:
+                    errors.append(f"{path}: TechArticle lacks {missing}")
+                if data.get("dateModified") != modified or modified not in re.sub(r"<script.*?</script>", "", page, flags=re.S):
+                    errors.append(f"{path}: dateModified is not the date shown on the page")
+        if "@@" in page:
+            errors.append(f"{path}: unreplaced placeholder")
+    keys = [p for p in ROOT.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.stem)]
+    if len(keys) != 1 or keys[0].read_text(encoding="utf-8").strip() != keys[0].stem:
+        errors.append("IndexNow key file is missing or does not match its name")
+
     if canonicals != sm_urls:
         errors.append(f"sitemap.xml mismatch vs canonicals: {canonicals ^ sm_urls}")
 

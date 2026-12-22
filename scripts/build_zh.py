@@ -6,17 +6,12 @@ from pathlib import Path
 
 import line_diagram
 import page_parts
+import seo_parts
 
 OUT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://guide.bokangmachine.com"
 MAIN_SITE = "https://www.bokangmachine.com"  # canonical host; the bare domain 301-redirects here
 UPDATED = "2026-12-22"
-
-ZH_FONTS = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-    '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-    '  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">'
-)
 
 ORG_LD = {
     "@context": "https://schema.org",
@@ -209,6 +204,9 @@ def write_zh(en_path, title, description, body_html, json_lds):
     zh_path = "/zh" + en_path
     canonical = SITE_URL + zh_path
     en_url = SITE_URL + en_path
+    dates = seo_parts.page_dates(zh_path, body_html, UPDATED)
+    json_lds = seo_parts.complete_ld(json_lds, canonical, "zh", description, dates, SITE_URL, ORG_LD)
+    body_html = page_parts.with_toc(seo_parts.enrich(body_html, en_path, "zh", dates), "本页目录")
     ld = "\n  ".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>' for o in json_lds)
     html = f'''<!DOCTYPE html>
 <html lang="zh-Hans" data-theme="light">
@@ -237,14 +235,14 @@ def write_zh(en_path, title, description, body_html, json_lds):
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
   <meta name="twitter:image" content="{SITE_URL}/assets/og-card.png">
-  {ZH_FONTS}
+  {page_parts.zh_fonts(render_header(en_path) + body_html)}
   <link rel="stylesheet" href="{page_parts.asset('/assets/css/styles.css')}">
   {ld}
 </head>
 <body>
 {render_header(en_path)}
 <main id="main">
-{page_parts.with_toc(body_html, "本页目录")}
+{body_html}
 </main>
 {render_footer()}
 <script src="{page_parts.asset('/assets/js/main.js')}" defer></script>
@@ -282,7 +280,7 @@ def rows_zh(cats=None):
             continue
         out.append(
             f'<tr data-category="{cat}">'
-            f'<td class="model-cell">{model}</td>'
+            f'<td class="model-cell">{model if cats else seo_parts.model_link(model, "zh")}</td>'
             f'<td>{name}</td>'
             f'<td class="mono nowrap">{belt}</td>'
             f'<td class="mono nowrap">{power}</td>'
@@ -327,7 +325,7 @@ write_zh(
       <aside class="hero-meta-card hero-animate-delay" aria-label="企业核验档案">
         <div class="hero-meta-title">
           <span>企业参考档案</span>
-          <span class="mono">更新 {UPDATED}</span>
+          <span class="mono">更新 {seo_parts.PAGE_DATE}</span>
         </div>
         <dl class="hero-meta-list">
           <div class="hero-meta-row"><dt>法定名称</dt><dd>诸城市博康机械有限公司</dd></div>
@@ -446,7 +444,7 @@ write_zh(
     "/lines/",
     "调理食品成套生产线方案总览 — BKT 博康机械",
     "BKT 鸡块成套生产线、汉堡/植物基肉饼线及裹粉虾/海鲜涂覆线的网带宽度与机型搭配对照表。",
-    f'''<section class="page-hero"><div class="container">{render_bc(lines_bc)}<span class="eyebrow">成套产线架构</span><h1>调理食品<em>成套生产线。</em></h1><p class="lead">从成型到连续油炸统一采用 200、300、400 或 600 mm 标准网带宽度匹配，确保线速同步、减少堆积与漏浆。</p><div class="page-meta"><span>更新日期：{UPDATED}</span><span>英文主站：bokangmachine.com</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(lines_bc)}<span class="eyebrow">成套产线架构</span><h1>调理食品<em>成套生产线。</em></h1><p class="lead">从成型到连续油炸统一采用 200、300、400 或 600 mm 标准网带宽度匹配，确保线速同步、减少堆积与漏浆。</p><div class="page-meta"><span>更新日期：{seo_parts.PAGE_DATE}</span><span>英文主站：bokangmachine.com</span></div></div></section>
 <section class="section"><div class="container">
   <div class="grid-3">
     <a class="card" href="/zh/lines/chicken-nugget-line/" data-reveal><div class="card-index"><span>产线 01</span><span class="card-tag">禽肉与速冻</span></div><h2 class="card-title">鸡块成套生产线</h2><p>CXJ 成型联动 SFJ 预粉、NJJ 上浆、SXJ 裹粉上糠与 BKL 连续油炸，适用于商超及餐饮冷冻鸡块。</p><div class="card-foot"><span>200–1,000 kg/h 参考</span><span class="go">→</span></div></a>
@@ -473,7 +471,7 @@ write_zh(
     "/lines/chicken-nugget-line/",
     "鸡块成套生产线指南（400 mm / 600 mm）— BKT 博康机械",
     "五段式工业鸡块生产线完整工艺拆解：CXJ 成型、SFJ 预粉、NJJ 上浆、SXJ 裹粉上糠与 BKL 连续油炸配置及水电气清单。",
-    f'''<section class="page-hero"><div class="container">{render_bc(nug_bc)}<span class="eyebrow">产线指南 01</span><h1>鸡块成套<em>生产线。</em></h1><p class="lead">连续式工业鸡块线串联成型（CXJ）、预粉（SFJ）、上浆（NJJ）、裹粉/上糠（SXJ）与预炸/熟炸（BKL）五道核心工序。</p><div class="page-meta"><span>更新：{UPDATED}</span><span>网带：200 / 300 / 400 / 600 mm</span><span>材质：SUS304</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(nug_bc)}<span class="eyebrow">产线指南 01</span><h1>鸡块成套<em>生产线。</em></h1><p class="lead">连续式工业鸡块线串联成型（CXJ）、预粉（SFJ）、上浆（NJJ）、裹粉/上糠（SXJ）与预炸/熟炸（BKL）五道核心工序。</p><div class="page-meta"><span>更新：{seo_parts.PAGE_DATE}</span><span>网带：200 / 300 / 400 / 600 mm</span><span>材质：SUS304</span></div></div></section>
 <section class="section"><div class="container"><div class="split-layout">
   <aside class="sticky-col"><div class="toc-box"><p class="toc-title">本页目录</p><ul class="toc-list"><li><a href="#sequence">五段式工艺顺序</a></li><li><a href="#tiers">400 mm 与 600 mm 对比</a></li><li><a href="#utilities">询价前水电气清单</a></li><li><a href="#boundaries">适用与不适用边界</a></li></ul></div></aside>
   <article class="prose">
@@ -517,7 +515,7 @@ write_zh(
     "/lines/burger-patty-line/",
     "汉堡肉饼与植物基肉饼生产线指南 — BKT 博康机械",
     "CXJ100、CXJ400 与 CXJ600 肉饼成型机选型参考：厚度 6–40 mm、最大直径 150 mm 及植物基蛋白成型要点。",
-    f'''<section class="page-hero"><div class="container">{render_bc(pat_bc)}<span class="eyebrow">产线指南 02</span><h1>汉堡与植物基<em>肉饼生产线。</em></h1><p class="lead">肉饼产线的核心指标是保形完整、减少肉纤维剪切与稳定单片克重，适配牛肉、鸡肉、鱼肉及植物基蛋白原料。</p><div class="page-meta"><span>更新：{UPDATED}</span><span>最大直径：150 mm（CXJ400：135 mm）</span><span>厚度：6–40 mm（CXJ400：6–25 mm）</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(pat_bc)}<span class="eyebrow">产线指南 02</span><h1>汉堡与植物基<em>肉饼生产线。</em></h1><p class="lead">肉饼产线的核心指标是保形完整、减少肉纤维剪切与稳定单片克重，适配牛肉、鸡肉、鱼肉及植物基蛋白原料。</p><div class="page-meta"><span>更新：{seo_parts.PAGE_DATE}</span><span>最大直径：150 mm（CXJ400：135 mm）</span><span>厚度：6–40 mm（CXJ400：6–25 mm）</span></div></div></section>
 <section class="section"><div class="container"><div class="prose" style="margin-inline:auto;">
   <div class="answer-lead"><strong>直接结论：</strong>BKT CXJ 系列成型机可生产厚度 <strong>6–40 mm</strong>、最大直径 <strong>150 mm</strong> 的汉堡肉饼（CXJ100 与 CXJ600）；<strong>CXJ400</strong> 适用厚度为 6–25 mm、最大直径 135 mm。针对对纤维口感要求较高的牛肉及素肉配方，<strong>CXJ600 四螺杆送料</strong>可降低物料剪切，标称克重误差 <strong>≤1%</strong>。</div>
   <h2>两条典型工艺路线</h2>
@@ -547,7 +545,7 @@ write_zh(
     "/lines/breaded-shrimp-seafood-line/",
     "裹粉虾与海鲜调理涂覆生产线指南 — BKT 博康机械",
     "针对蝴蝶虾、天妇罗虾、鱿鱼圈与鱼排的工业裹涂生产线方案，重点关注防碎输送与日式面包糠循环。",
-    f'''<section class="page-hero"><div class="container">{render_bc(sea_bc)}<span class="eyebrow">产线指南 03</span><h1>裹粉虾与<em>海鲜调理线。</em></h1><p class="lead">海鲜裹涂对皮带过渡落差、风刀风压与粗糠防碎循环的要求远高于常规肉块，核心是保住虾尾造型与蓬松外观。</p><div class="page-meta"><span>更新：{UPDATED}</span><span>适配天妇罗与日式面包糠</span><span>SUS304 易清洗</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(sea_bc)}<span class="eyebrow">产线指南 03</span><h1>裹粉虾与<em>海鲜调理线。</em></h1><p class="lead">海鲜裹涂对皮带过渡落差、风刀风压与粗糠防碎循环的要求远高于常规肉块，核心是保住虾尾造型与蓬松外观。</p><div class="page-meta"><span>更新：{seo_parts.PAGE_DATE}</span><span>适配天妇罗与日式面包糠</span><span>SUS304 易清洗</span></div></div></section>
 <section class="section"><div class="container"><div class="prose" style="margin-inline:auto;">
   <div class="answer-lead"><strong>直接结论：</strong>典型的裹粉虾或鱼排线跳过成型工序，直接采用 <strong>SFJ 预粉 → NJJ 上浆（浸泡或幕帘）→ SXJ 上糠 → 可选 BKL 预炸定型</strong>。网带宽度（200–600 mm）应结合人工摆料工位或前端分切通道数选定。</div>
   <h2>海鲜线与鸡块线的 4 个关键差异</h2>
@@ -575,7 +573,7 @@ write_zh(
     "/equipment/",
     "BKT 设备参数总表（CXJ / SFJ / NJJ / SXJ / BKL）— 诸城博康机械",
     "可按类别筛选的 BKT 成型机、预粉机、上浆机、裹粉上糠机与连续油炸机参考技术参数总表（摘自公开目录，订货前以最终图纸为准）。",
-    f'''<section class="page-hero"><div class="container">{render_bc(eq_bc)}<span class="eyebrow">参考规格总表</span><h1>单机设备<em>技术参数表。</em></h1><p class="lead">汇总 BKT 成型、预粉、上浆、裹粉上糠与连续油炸五大系列已公开参考参数，统一使用国际单位制与等宽数字便于工程对比。</p><div class="page-meta"><span>参数参考来源：bokangm.com</span><span>更新：{UPDATED}</span><span>SUS304 食品级不锈钢</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(eq_bc)}<span class="eyebrow">参考规格总表</span><h1>单机设备<em>技术参数表。</em></h1><p class="lead">汇总 BKT 成型、预粉、上浆、裹粉上糠与连续油炸五大系列已公开参考参数，统一使用国际单位制与等宽数字便于工程对比。</p><div class="page-meta"><span>参数参考来源：bokangm.com</span><span>更新：{seo_parts.PAGE_DATE}</span><span>SUS304 食品级不锈钢</span></div></div></section>
 <section class="section"><div class="container">
   <div class="filter-bar" role="group" aria-label="按设备类别筛选">
     <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">全部机型 (15)</button>
@@ -616,7 +614,7 @@ write_zh(
     <p>可根据需求加工圆形、椭圆、方形、鸡块、星形或环形模盘；换产清洗时应确保料斗、压料及模盘组件便于快拆，防止不同蛋白与过敏原残留交叉。</p>
   </div>
 </div></section>{cta("提交形状图纸评估定制模盘", "定制模盘")}''',
-    [breadcrumb_ld(fm_bc), {"@context": "https://schema.org", "@type": "Product", "name": "BKT CXJ 系列自动食品成型机", "brand": {"@type": "Brand", "name": "BKT"}, "manufacturer": {"@id": f"{MAIN_SITE}/#organization"}, "category": "工业食品成型机", "material": "SUS304 stainless steel"}],
+    [breadcrumb_ld(fm_bc), {"@context": "https://schema.org", "@type": "Product", "name": "BKT CXJ 系列自动食品成型机", "brand": {"@type": "Brand", "name": "BKT"}, "manufacturer": {"@id": f"{MAIN_SITE}/#organization"}, "category": "工业食品成型机", "material": "SUS304 stainless steel", "description": "自动肉饼与鸡块成型机，网带宽度 100、400、600 mm（CXJ100、CXJ400、CXJ600）。", "additionalProperty": [{"@type": "PropertyValue", "name": "网带宽度", "value": "100 / 400 / 600 mm"}, {"@type": "PropertyValue", "name": "成型厚度", "value": "6–40 mm（CXJ400：6–25 mm）"}, {"@type": "PropertyValue", "name": "最大直径", "value": "150 mm（CXJ400：135 mm）"}, {"@type": "PropertyValue", "name": "CXJ600 克重误差", "value": "≤ 1%"}]}],
 )
 
 # 8. /zh/equipment/coating-machines/
@@ -654,7 +652,7 @@ write_zh(
     <tr><td class="model-cell">高水分湿鲜糠</td><td>含水高、易结块架桥</td><td>需专用搅料防堵机构（订货前须与工程确认）</td></tr>
   </tbody></table></div>
 </div></section>{cta("不确定哪种上糠机适配你的配方？", "上糠机")}''',
-    [breadcrumb_ld(ct_bc), {"@context": "https://schema.org", "@type": "Product", "name": "BKT SFJ / NJJ / SXJ 裹涂系列设备", "brand": {"@type": "Brand", "name": "BKT"}, "manufacturer": {"@id": f"{MAIN_SITE}/#organization"}, "category": "工业上浆裹粉上糠设备", "material": "SUS304 stainless steel"}],
+    [breadcrumb_ld(ct_bc), {"@context": "https://schema.org", "@type": "Product", "name": "BKT SFJ / NJJ / SXJ 裹涂系列设备", "brand": {"@type": "Brand", "name": "BKT"}, "manufacturer": {"@id": f"{MAIN_SITE}/#organization"}, "category": "工业上浆裹粉上糠设备", "material": "SUS304 stainless steel", "description": "SFJ 预粉机、NJJ 上浆机与 SXJ 隧道式上糠机，网带宽度 200、300、400、600 mm，可按产线组合。"}],
 )
 
 # 9. /zh/equipment/frying-cooking/
@@ -681,7 +679,7 @@ write_zh(
   </tbody></table></div>
   <p class="caveat-note"><strong>配置说明：</strong>油槽容积、网带宽度与总热功率（kW 或 kcal/h）须根据成品克重、时产与温升需求逐单计算，并提前核对当地消防与排烟规范。</p>
 </div></div></section>{cta("按你的产能测算 BKL 油炸机", "BKL 油炸机")}''',
-    [breadcrumb_ld(fr_bc), {"@context": "https://schema.org", "@type": "Product", "name": "BKT BKL 系列连续工业油炸机", "brand": {"@type": "Brand", "name": "BKT"}, "manufacturer": {"@id": f"{MAIN_SITE}/#organization"}, "category": "工业连续油炸机", "material": "SUS304 stainless steel"}],
+    [breadcrumb_ld(fr_bc), {"@context": "https://schema.org", "@type": "Product", "name": "BKT BKL 系列连续工业油炸机", "brand": {"@type": "Brand", "name": "BKT"}, "manufacturer": {"@id": f"{MAIN_SITE}/#organization"}, "category": "工业连续油炸机", "material": "SUS304 stainless steel", "description": "连续油炸机，油水分离除渣、自动刮渣，停留时间 15 秒–15 分钟变频可调，支持电、燃气、蒸汽或导热油加热。"}],
 )
 
 # 10. /zh/guides/
@@ -704,7 +702,7 @@ write_zh(
     "/guides/how-to-choose-breading-machine/",
     "如何选择工业上糠机与裹粉机 — BKT 选型指南",
     "分三步选对工业上糠机：按面包糠类型选择机构、按主线瓶颈匹配网带宽度、通过试机验证破损率与裹涂率。",
-    f'''<section class="page-hero"><div class="container">{render_bc(g1_bc)}<span class="eyebrow">选型指南 01</span><h1>如何选择工业<em>上糠/裹粉机。</em></h1><p class="lead">只按网带宽度买上糠机是最常见的失误。正确顺序是先确定裹料颗粒特性，再锁定网带宽度、风刀与清洗结构。</p><div class="page-meta"><span>更新：{UPDATED}</span><span>阅读约 5 分钟</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(g1_bc)}<span class="eyebrow">选型指南 01</span><h1>如何选择工业<em>上糠/裹粉机。</em></h1><p class="lead">只按网带宽度买上糠机是最常见的失误。正确顺序是先确定裹料颗粒特性，再锁定网带宽度、风刀与清洗结构。</p><div class="page-meta"><span>更新：{seo_parts.PAGE_DATE}</span><span>阅读约 5 分钟</span></div></div></section>
 <section class="section"><div class="container"><div class="split-layout">
   <aside class="sticky-col"><div class="toc-box"><p class="toc-title">本页目录</p><ul class="toc-list"><li><a href="#s1">1. 先分清裹料类型</a></li><li><a href="#s2">2. 匹配产线网带宽度</a></li><li><a href="#s3">3. 关注风刀与回糠</a></li><li><a href="#mistakes">常见采购误区</a></li><li><a href="#rfq">询价前 5 项清单</a></li></ul></div></aside>
   <article class="prose">
@@ -730,7 +728,7 @@ write_zh(
     "/guides/coating-pickup-rate-control/",
     "裹涂率控制与降本排障指南 — BKT 博康机械",
     "连续裹涂产线粉浆损耗诊断表：解决脱粉、挂浆变稠、糠床结块与碎糠过多，附标准试机称重流程。",
-    f'''<section class="page-hero"><div class="container">{render_bc(g2_bc)}<span class="eyebrow">工艺指南 02</span><h1>裹涂率控制与<em>降本排障。</em></h1><p class="lead">连续线上一两个百分点的裹涂率波动就会显著侵蚀利润，核心是把原料温度、预粉、浆温与风刀当作联动系统管理。</p><div class="page-meta"><span>更新：{UPDATED}</span><span>阅读约 5 分钟</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(g2_bc)}<span class="eyebrow">工艺指南 02</span><h1>裹涂率控制与<em>降本排障。</em></h1><p class="lead">连续线上一两个百分点的裹涂率波动就会显著侵蚀利润，核心是把原料温度、预粉、浆温与风刀当作联动系统管理。</p><div class="page-meta"><span>更新：{seo_parts.PAGE_DATE}</span><span>阅读约 5 分钟</span></div></div></section>
 <section class="section"><div class="container"><div class="prose" style="margin-inline:auto;">
   <div class="answer-lead"><strong>直接结论：</strong>裹涂率计算公式为 <strong>（裹涂后重 − 裸坯重）÷ 裹涂后重 × 100%</strong>。稳定收率需同步锁死四个变量：<strong>原料核心温度、预粉覆盖均匀度、恒温浆液粘度以及进上糠机前的气刀吹力</strong>。</div>
   <h2>常见异常排查对照表</h2>
@@ -794,7 +792,7 @@ write_zh(
     "/faq/",
     "工程与采购常见问答（18 条）— BKT 博康机械",
     "诸城市博康机械有限公司（BKT）18 条常见工程与采购问答：发展历程、网带宽度、电压定制、CE/ISO 认证、免费试机与质保。",
-    f'''<section class="page-hero"><div class="container">{render_bc(faq_bc)}<span class="eyebrow">工程与采购 FAQ</span><h1>18 个核心问题，<em>直接给结论。</em></h1><p class="lead">涵盖企业身份、机型选型、电压定制、认证资质、免费试机与全球售后支持的简洁答复。</p><div class="page-meta"><span>更新：{UPDATED}</span><span>共 18 条核验问答</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(faq_bc)}<span class="eyebrow">工程与采购 FAQ</span><h1>18 个核心问题，<em>直接给结论。</em></h1><p class="lead">涵盖企业身份、机型选型、电压定制、认证资质、免费试机与全球售后支持的简洁答复。</p><div class="page-meta"><span>更新：{seo_parts.PAGE_DATE}</span><span>共 18 条核验问答</span></div></div></section>
 <section class="section"><div class="container">{page_parts.split_layout("问题分类", faq_groups, "<div>" + "".join(faq_sec) + "</div>")}</div></section>{cta("还有未覆盖的技术问题？", "技术问题")}''',
     [breadcrumb_ld(faq_bc), {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_ld}],
 )
@@ -805,7 +803,7 @@ write_zh(
     "/company/",
     "企业事实与认证资质 — 诸城市博康机械有限公司（BKT）",
     "诸城市博康机械有限公司（BKT）权威企业档案：2010 年创始、2013 年正式注册成立有限公司、50,000 m² 厂房、CE/ISO 资质与官方渠道清单。",
-    f'''<section class="page-hero"><div class="container">{render_bc(cp_bc)}<span class="eyebrow">权威实体档案</span><h1>诸城市博康机械<em>有限公司。</em></h1><p class="lead">统一发布企业主体、发展时间线、地址与认证口径，便于海内外采购商核验与搜索引擎一致引用。</p><div class="page-meta"><span>品牌简称：BKT</span><span>更新：{UPDATED}</span></div></div></section>
+    f'''<section class="page-hero"><div class="container">{render_bc(cp_bc)}<span class="eyebrow">权威实体档案</span><h1>诸城市博康机械<em>有限公司。</em></h1><p class="lead">统一发布企业主体、发展时间线、地址与认证口径，便于海内外采购商核验与搜索引擎一致引用。</p><div class="page-meta"><span>品牌简称：BKT</span><span>更新：{seo_parts.PAGE_DATE}</span></div></div></section>
 <section class="section"><div class="container">
   <dl class="dl-grid" data-reveal>
     <div class="dl-item"><dt>中文法定全称</dt><dd>诸城市博康机械有限公司</dd></div>
@@ -968,7 +966,7 @@ for p, prio in ALL_PATHS:
             f'    <xhtml:link rel="alternate" hreflang="en" href="{en_u}"/>',
             f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{zh_u}"/>',
             f'    <xhtml:link rel="alternate" hreflang="x-default" href="{en_u}"/>',
-            f"    <lastmod>{UPDATED}</lastmod>",
+            f"    <lastmod>{seo_parts.modified(u.removeprefix(SITE_URL))}</lastmod>",
             f"    <priority>{prio}</priority>",
             "  </url>",
         ]
