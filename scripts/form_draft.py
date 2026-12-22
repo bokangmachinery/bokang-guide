@@ -3,6 +3,7 @@
 A draft is plain text in the format of the file it belongs to. The bot shows it in a comment and, after “发布”,
 reads the same text back from there, so what was approved is what goes online. Nothing here talks to GitHub.
 """
+import html
 import json
 import os
 import re
@@ -632,6 +633,12 @@ def quiet(text):
     return re.sub(r"(?<![\w.])@(?=\w)", "@\u200b", text)
 
 
+def small_photos(text):
+    """Photos in a preview at a glanceable size, with the caption that will stand below them on the page."""
+    return re.sub(r"!\[([^\]]*)\]\((https://[^)\s]+)\)",
+                  lambda m: f'<img src="{m[2]}" alt="{html.escape(html.unescape(m[1]))}" width="320"><br><sub>图片说明：{m[1]}</sub>', text)
+
+
 def article_preview(text, lang):
     fields, _, body = re.sub(r"(?m)^:::.*$", "", text).partition("正文：")
     f = read_fields(fields, (*articles.REQUIRED, *articles.OPTIONAL))
@@ -667,7 +674,7 @@ def preview(draft):
             out = f"**{first}**\n\n| 参数 | 现在 | 改成 |\n| --- | --- | --- |\n" + "\n".join(table)
         else:
             out = f"**{first}**\n\n| 参数 | 内容 |\n| --- | --- |\n" + "\n".join(f"| {k} | {cell(v)} |" for k, v in rows)
-    return quiet(out)
+    return quiet(small_photos(out))
 
 
 def links(kind, draft):

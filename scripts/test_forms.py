@@ -512,7 +512,8 @@ def edited_guide():
     asked = case.asked[0]["messages"][-1]["content"]
     has(asked, f"{zh}｜{lines[zh - 1]}", "换料现场的照片：\n［图片A］", "![照片说明](图片A)")
     lacks(asked, PHOTO)
-    has(case.last, READY, "只改下面这些地方", "换了标题", "New heading", f"![换料现场]({PHOTO})")
+    has(case.last, READY, "只改下面这些地方", "换了标题", "New heading", f'<img src="{PHOTO}" alt="换料现场" width="320">', "图片说明：Changing crumbs")
+    lacks(case.last.split("<details>")[0], "![")
     lacks(case.last.split("<details>")[0], lines[-1][:60])
     case.reply("改成 26 分钟")
     has(case.asked[1]["messages"][-1]["content"], f"{zh + 1}｜新加一段，等 25 分钟。", "改成 26 分钟", "![换料现场](图片A)")
@@ -551,7 +552,7 @@ def photos_in_a_new_guide():
     form = {**ARTICLE, "points": f"{ARTICLE['points']}\n排油阀：![IMG_1]({PHOTO})\n网带：![IMG_2]({SECOND_PHOTO})"}
     case = Case([with_photo.replace("![Drain valve](图片A)", ""), with_photo, with_photo.replace("(图片A)", "(图片B)")]).submit("article", **form)
     has(case.asked[1]["messages"][-1]["content"], "同样的照片")
-    has(case.last, READY, f"![排油阀]({PHOTO})", "没有放进去：图片B")
+    has(case.last, READY, f'<img src="{PHOTO}" alt="排油阀" width="320">', "没有放进去：图片B")
     case.reply(f"换成这张 ![IMG_3]({SECOND_PHOTO})\nhttps://github.com/user-attachments/assets/{'c' * 8}-6113-4992-aef5-5022b3a13d82")
     has(case.asked[2]["messages"][-1]["content"], "换成这张 ［图片B］")
     has(case.last, f"![排油阀]({SECOND_PHOTO})", "YouTube")
