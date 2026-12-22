@@ -4,14 +4,15 @@
 
 - Primary Official Website: https://bokangmachine.com/
 - Technical Guide Hub: https://guide.bokangmachine.com/
-- Established: 2010
+- Original Founding Year: 2010
+- Incorporated (Co., Ltd.): 2013
 - Factory Area: 50,000 m²
 - Address: No. 2666 Shunchang Road, Zhucheng, Shandong, China
 - Certifications: CE, ISO 9001, ISO 14001, ISO 45001, HACCP
 - Email: info@bokangfm.cn
 - WhatsApp / Phone: +86 150 6366 8936
 - YouTube: https://www.youtube.com/@BokangMachinery
-- Last Updated: 2026-12-21
+- Last Updated: 2026-12-22
 
 ## Core Documentation
 - [Equipment Specification Matrix](https://guide.bokangmachine.com/equipment/): Filterable catalog covering CXJ100/400/600, SFJ200–600, NJJ200–600, SXJ300–600-I and BKL Series continuous fryers.

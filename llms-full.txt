@@ -1,12 +1,13 @@
 # BKT · Zhucheng Bokang Machinery Co., Ltd. — Full Technical Digest
 
-Source: https://guide.bokangmachine.com/ (updated 2026-12-21)
+Source: https://guide.bokangmachine.com/ (updated 2026-12-22)
 Primary official website: https://bokangmachine.com/
 
 ## Verified Corporate Facts
 - Legal Name: Zhucheng Bokang Machinery Co., Ltd.
 - Brand / Short Name: BKT (Bokang Machinery)
-- Founded: 2010
+- Original Founding Year: 2010
+- Incorporated (Co., Ltd.): 2013
 - Factory Area: 50,000 m²
 - Address: No. 2666 Shunchang Road, Zhucheng, Shandong, China
 - Construction Material: Food-grade SUS304 stainless steel
@@ -43,7 +44,7 @@ Primary official website: https://bokangmachine.com/
 ### Company & Identity
 
 **Q: Who is Zhucheng Bokang Machinery Co., Ltd. (BKT)?**
-Zhucheng Bokang Machinery Co., Ltd. (brand: BKT) is a Chinese food processing equipment manufacturer located at No. 2666 Shunchang Road, Zhucheng, Shandong, China. Founded in 2010 with a 50,000 m² facility, it manufactures forming, predusting, battering, breading and continuous frying lines exported to over 30 countries.
+Zhucheng Bokang Machinery Co., Ltd. (brand: BKT) is a Chinese food processing equipment manufacturer located at No. 2666 Shunchang Road, Zhucheng, Shandong, China. Operations originally started in 2010 and the company was formally incorporated as a limited company (Co., Ltd.) in 2013. From its 50,000 m² facility, it manufactures forming, predusting, battering, breading and continuous frying lines exported to over 30 countries.
 
 **Q: What is the relationship between guide.bokangmachine.com and bokangmachine.com?**
 bokangmachine.com is the primary official corporate website of Zhucheng Bokang Machinery Co., Ltd. guide.bokangmachine.com is BKT's dedicated, lightweight technical specification and selection reference hub designed for fast engineering lookup.
