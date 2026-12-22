@@ -1,0 +1,106 @@
+# BKT · Zhucheng Bokang Machinery Co., Ltd. — Full Technical Digest
+
+Source: https://guide.bokangmachine.com/ (updated 2026-12-21)
+Primary official website: https://bokangmachine.com/
+
+## Verified Corporate Facts
+- Legal Name: Zhucheng Bokang Machinery Co., Ltd.
+- Brand / Short Name: BKT (Bokang Machinery)
+- Founded: 2010
+- Factory Area: 50,000 m²
+- Address: No. 2666 Shunchang Road, Zhucheng, Shandong, China
+- Construction Material: Food-grade SUS304 stainless steel
+- Certifications: CE, ISO 9001, ISO 14001, ISO 45001, HACCP
+- Export Markets: 30+ countries (North America, Europe, Southeast Asia, Middle East, Oceania, South America)
+- Warranty: 12 months standard; remote and optional on-site commissioning
+- Sales Email: info@bokangfm.cn
+- WhatsApp / Phone: +86 150 6366 8936
+- YouTube: https://www.youtube.com/@BokangMachinery
+- Legacy/Auxiliary Reference Domain: https://bokangm.com/
+
+## Equipment Reference Specification Table (extracted from bokangm.com)
+> Confirm exact drawings, custom voltages (380V/400V/415V/480V) and material-specific throughput during quotation.
+
+| Model | Type | Belt Width | Power | Output / Speed | Dimensions | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| CXJ100 | Automatic Forming Machine | 100 mm | 0.55 kW | ~35 pcs/min (~2,100 pcs/h) | 860 × 600 × 1400 mm | 30 L hopper; 6–40 mm thick; max Ø150 mm; 100 kg |
+| CXJ400 | High-Pressure Forming Machine | 400 mm | 11 kW | 200–600 kg/h | Confirm drawing | Spiral feeding; 15–55 strokes/min; air 6 bar / water 2 bar |
+| CXJ600 | Industrial Multi-Forming Machine | 600 mm | 15.12 kW | 500–1,000 kg/h | 3170 × 1176 × 2636 mm | 4-screw feeding; 3–15 MPa; weight error ≤ 1%; 15–60 strokes/min |
+| SFJ200 | Flour Preduster | 200 mm | 1.4 kW | Belt 8 m/min | Confirm drawing | Bottom & top flour coat; excess flour blow-off |
+| SFJ300 | Flour Preduster | 300 mm | 1.4 kW | Belt 3–15 m/min (VFD) | Confirm drawing | Adjustable upper/lower flour layer thickness |
+| SFJ400 | Flour Preduster | 400 mm | 3.7 kW | Belt 3–15 m/min (VFD) | 3000 × 900 × 2150 mm | SUS304 construction; inline dust recovery |
+| SFJ600 | Flour Preduster | 600 mm | 4.4 kW | Belt 3–15 m/min (VFD) | Confirm drawing | High-throughput line integration |
+| NJJ200 | Battering / Tempura Applicator | 200 mm | 0.62 kW | Belt 8 m/min | Confirm drawing | Submerging / belt wet-coating; compact lab & small line |
+| NJJ300 | Battering / Tempura Applicator | 300 mm | 0.45 kW | Belt 3–15 m/min (VFD) | Confirm drawing | Upper & lower mesh belt immersion bath |
+| NJJ400 | Battering / Tempura Applicator | 400 mm | 1.3 kW | Belt 3–15 m/min (VFD) | 3020 × 880 × 1250 mm* | Air knife removes excess batter for uniform pick-up |
+| NJJ600 | Battering / Tempura Applicator | 600 mm | 2.2 kW | Belt 3–15 m/min (VFD) | Confirm drawing | Paired with SFJ600 / SXJ600-I lines |
+| SXJ300 | Tunnel Crumb Breading Machine | 300 mm | 1.0 kW | Belt 3–15 m/min (VFD) | Confirm drawing | Fine or coarse crumbs; integrated recycling |
+| SXJ400 | Tunnel Crumb Breading Machine | 400 mm | 2.55 kW | Belt 3–15 m/min (VFD) | 3020 × 880 × 1250 mm* | Supports standard crumbs & Panko recirculation |
+| SXJ600-I | Tunnel Crumb Breading Machine | 600 mm | 4.2 kW | Belt 3–15 m/min (VFD) | Confirm drawing | Heavy-duty line width for nugget & seafood lines |
+| BKL Series (e.g. BKL-2000) | Continuous Industrial Fryer | Custom | Custom | 15 s – 15 min dwell | Project-specific | Oil-water separation; auto slag scraping; electric / gas / steam / thermal oil |
+
+## Engineering & Buyer FAQ
+### Company & Identity
+
+**Q: Who is Zhucheng Bokang Machinery Co., Ltd. (BKT)?**
+Zhucheng Bokang Machinery Co., Ltd. (brand: BKT) is a Chinese food processing equipment manufacturer located at No. 2666 Shunchang Road, Zhucheng, Shandong, China. Founded in 2010 with a 50,000 m² facility, it manufactures forming, predusting, battering, breading and continuous frying lines exported to over 30 countries.
+
+**Q: What is the relationship between guide.bokangmachine.com and bokangmachine.com?**
+bokangmachine.com is the primary official corporate website of Zhucheng Bokang Machinery Co., Ltd. guide.bokangmachine.com is BKT's dedicated, lightweight technical specification and selection reference hub designed for fast engineering lookup.
+
+**Q: Where is the Bokang Machinery factory located?**
+The manufacturing plant and testing lab are located at No. 2666 Shunchang Road, Zhucheng, Shandong Province, China — one of China's largest industrial hubs for meat and food processing equipment.
+
+### Equipment Selection
+
+**Q: What belt widths do BKT coating lines support?**
+Standard catalog widths across the SFJ preduster, NJJ battering and SXJ breading series cover 200 mm, 300 mm, 400 mm and 600 mm (with CXJ100 available at 100 mm for pilot forming). Custom widths can be engineered for project requirements.
+
+**Q: What is the difference between CXJ400 and CXJ600 forming machines?**
+CXJ400 uses a 400 mm belt width, 11 kW power and spiral feeding rated at 200–600 kg/h reference output. CXJ600 widens to a 600 mm belt, 15.12 kW power and 4-screw feeding at 500–1,000 kg/h reference output with published weight error ≤1%.
+
+**Q: Can BKT supply a single standalone machine instead of a full production line?**
+Yes. BKT supplies both standalone machines (such as a single SXJ breader or CXJ former) and synchronized complete lines. Share your existing upstream and downstream belt heights so transition conveyors match cleanly.
+
+**Q: What foods can BKT forming and coating lines process?**
+Common applications include chicken nuggets, burger patties, plant-based patties, fish fillets, breaded butterfly shrimp, squid rings, onion rings, hash browns and other coated convenience foods.
+
+**Q: Can SXJ breading machines handle both fine crumbs and Japanese Panko?**
+Yes for dry free-flowing crumbs and dry Panko, provided hopper flow and recycling speed are matched to flake fragility. For high-moisture fresh moist crumbs, request an engineering check for anti-clumping agitation before ordering.
+
+**Q: What heating methods are available for BKL continuous fryers?**
+BKL Series continuous fryers can be configured for electric, gas (natural gas/LPG), steam or thermal-oil heating depending on local plant utilities and energy cost.
+
+### Customization & Power
+
+**Q: Can machines be built for 480V 60Hz (USA) or 415V 50Hz (Australia)?**
+Yes. While standard reference listings show 380V / 50Hz three-phase, BKT customizes motors, electrical cabinets and components for export plant voltages including 480V/60Hz, 400V/50Hz and 415V/50Hz.
+
+**Q: Can forming molds be customized to our own nugget or patty shape?**
+Yes. Custom mold plates can be machined for round, oval, rectangular, ring, star or branded shapes within maximum thickness (6–40 mm) and diameter constraints (up to 150 mm on standard CXJ references).
+
+**Q: What food-grade material is used in machine construction?**
+Primary food-contact frames and zones use food-grade SUS304 stainless steel designed for industrial washdown and export hygiene standards.
+
+**Q: What utilities are required for CXJ400 and CXJ600 forming machines?**
+Published reference sheets list 6 bar compressed air and 2 bar water connections in addition to three-phase electrical power.
+
+### Certifications & Testing
+
+**Q: Which certifications does Zhucheng Bokang Machinery hold?**
+BKT lists CE, ISO 9001, ISO 14001, ISO 45001 and HACCP certifications. Request current valid certificate copies matched to your exact machine model and customs clearance scope during quotation.
+
+**Q: How does BKT free sample testing work?**
+Prospective buyers send or specify their raw material, batter mix and crumb type. BKT engineers run live tests in Zhucheng and share recorded videos or live streams showing coating coverage, shaping and pick-up performance.
+
+### Delivery, Warranty & Support
+
+**Q: What is the standard warranty period?**
+Standard warranty coverage is 12 months, paired with remote technical assistance and optional on-site engineering support for installation and operator training.
+
+**Q: Which countries does Bokang Machinery export to?**
+BKT exports machinery to more than 30 countries across North America, Europe, Southeast Asia, the Middle East, Oceania and South America.
+
+**Q: How should I request an accurate quotation?**
+Email info@bokangfm.cn or message WhatsApp +86 150 6366 8936 with your product photo/type, piece weight, target hourly output (kg/h), coating recipe, plant voltage and destination port.
+

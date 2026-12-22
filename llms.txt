@@ -1,0 +1,36 @@
+# BKT · Zhucheng Bokang Machinery Co., Ltd. — Technical Guide Hub
+
+> Official technical knowledge and specification reference hub (`guide.bokangmachine.com`) for **Zhucheng Bokang Machinery Co., Ltd.** (brand: **BKT** / **Bokang Machinery**), an industrial food processing machinery manufacturer in Zhucheng, Shandong, China, specializing in forming, predusting, battering, breading and continuous frying lines.
+
+- Primary Official Website: https://bokangmachine.com/
+- Technical Guide Hub: https://guide.bokangmachine.com/
+- Established: 2010
+- Factory Area: 50,000 m²
+- Address: No. 2666 Shunchang Road, Zhucheng, Shandong, China
+- Certifications: CE, ISO 9001, ISO 14001, ISO 45001, HACCP
+- Email: info@bokangfm.cn
+- WhatsApp / Phone: +86 150 6366 8936
+- YouTube: https://www.youtube.com/@BokangMachinery
+- Last Updated: 2026-12-21
+
+## Core Documentation
+- [Equipment Specification Matrix](https://guide.bokangmachine.com/equipment/): Filterable catalog covering CXJ100/400/600, SFJ200–600, NJJ200–600, SXJ300–600-I and BKL Series continuous fryers.
+- [CXJ Forming Machines](https://guide.bokangmachine.com/equipment/forming-machines/): Patty & nugget forming specifications (100–600 mm belts, 6–40 mm thickness, max Ø150 mm, ≤1% weight error on CXJ600).
+- [SFJ / NJJ / SXJ Coating Machines](https://guide.bokangmachine.com/equipment/coating-machines/): Predusters, dipping/curtain battering comparison and crumb compatibility tables.
+- [BKL Continuous Fryers](https://guide.bokangmachine.com/equipment/frying-cooking/): Oil-water separation, automatic slag scraping, 15 s–15 min dwell control and heating options.
+
+## Production Line Guides
+- [All Complete Production Lines](https://guide.bokangmachine.com/lines/): Belt-width pairing matrix (100–600 mm).
+- [Chicken Nugget Production Line](https://guide.bokangmachine.com/lines/chicken-nugget-line/): 5-stage line layout and utility checklist.
+- [Burger & Plant-Based Patty Line](https://guide.bokangmachine.com/lines/burger-patty-line/): Forming tolerances and plant-based considerations.
+- [Breaded Shrimp & Seafood Line](https://guide.bokangmachine.com/lines/breaded-shrimp-seafood-line/): Fragile handling, tempura and Panko setups.
+
+## Engineering Guides & FAQ
+- [How to Choose an Industrial Breading Machine](https://guide.bokangmachine.com/guides/how-to-choose-breading-machine/)
+- [Coating Pick-Up Rate Control](https://guide.bokangmachine.com/guides/coating-pickup-rate-control/)
+- [Engineering & Buyer FAQ (18 Q&As)](https://guide.bokangmachine.com/faq/)
+- [Company Facts & Certifications](https://guide.bokangmachine.com/company/)
+- [Contact & Sample Testing Protocol](https://guide.bokangmachine.com/contact/)
+
+## Extended Digest
+- [Full Markdown Reference Digest](https://guide.bokangmachine.com/llms-full.txt)

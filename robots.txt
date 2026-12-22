@@ -1,0 +1,32 @@
+# Robots policy for guide.bokangmachine.com
+# Technical Knowledge & Specification Hub — Zhucheng Bokang Machinery Co., Ltd. (BKT)
+
+User-agent: *
+Allow: /
+
+# Explicitly welcome traditional and AI search indexing crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://guide.bokangmachine.com/sitemap.xml
