@@ -64,7 +64,7 @@ Q: Can machines be built for 480V 60Hz (USA) or 415V 50Hz (Australia)?
 A: Yes. While standard reference listings show 380V / 50Hz three-phase, BKT customizes motors, electrical cabinets and components for export plant voltages including 480V/60Hz, 400V/50Hz and 415V/50Hz.
 数字已核对：400
 
-问：成型模盘能否按产品造型定制？
+问：成型模具能否按产品造型定制？
 答：可以，支持圆形、椭圆、方形、环形、星形等定制造型，CXJ100 与 CXJ600 参考厚度 [[CXJ100=CXJ600.厚度]]、最大直径 [[CXJ100=CXJ600.最大直径]]，CXJ400 为 [[CXJ400.厚度]]、最大直径 [[CXJ400.最大直径]]。
 Q: Can forming molds be customized to our own nugget or patty shape?
 A: Yes. Custom mold plates can be machined for round, oval, rectangular, ring, star or branded shapes within each model's limits: [[CXJ100=CXJ600.厚度]] thickness and up to [[CXJ100=CXJ600.最大直径]] diameter on CXJ100 and CXJ600, or [[CXJ400.厚度]] and up to [[CXJ400.最大直径]] on CXJ400.
