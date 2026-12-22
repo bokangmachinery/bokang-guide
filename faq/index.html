@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('bkt-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <title>Engineering & Buyer FAQ (18 Questions) — BKT Bokang Machinery</title>
   <meta name="description" content="Frequently asked questions about Zhucheng Bokang Machinery Co., Ltd. (BKT): CXJ/SFJ/NJJ/SXJ/BKL specs, voltage customization, CE/ISO/HACCP certifications, sample testing and warranty.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://guide.bokangmachine.com/faq/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BKT · Bokang Machinery Technical Guide">
   <meta property="og:title" content="Engineering & Buyer FAQ (18 Questions) — BKT Bokang Machinery">
   <meta property="og:description" content="Frequently asked questions about Zhucheng Bokang Machinery Co., Ltd. (BKT): CXJ/SFJ/NJJ/SXJ/BKL specs, voltage customization, CE/ISO/HACCP certifications, sample testing and warranty.">
   <meta property="og:url" content="https://guide.bokangmachine.com/faq/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://guide.bokangmachine.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Engineering & Buyer FAQ (18 Questions) — BKT Bokang Machinery">
   <meta name="twitter:description" content="Frequently asked questions about Zhucheng Bokang Machinery Co., Ltd. (BKT): CXJ/SFJ/NJJ/SXJ/BKL specs, voltage customization, CE/ISO/HACCP certifications, sample testing and warranty.">
+  <meta name="twitter:image" content="https://guide.bokangmachine.com/assets/og-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,7 +33,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
-      <span class="brand-mark" aria-hidden="true">BKT</span>
+      <span class="brand-logo-wrap"><img class="brand-logo" src="/assets/bkt-mark.png" alt="BKT logo" width="42" height="30"></span>
       <span class="brand-text">
         <span class="brand-title">Bokang Machinery</span>
         <span class="brand-sub">Technical Guide Hub</span>
@@ -39,6 +43,10 @@
       <ul class="nav-links"><li><a href="/lines/">Lines</a></li><li><a href="/equipment/">Equipment</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/" aria-current="page">FAQ</a></li><li><a href="/company/">Company</a></li><li><a href="/contact/">Contact</a></li></ul>
     </nav>
     <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      </button>
       <a class="nav-ext" href="https://bokangmachine.com/" rel="noopener">Main Site ↗</a>
       <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
         <span></span><span></span>
@@ -47,8 +55,8 @@
   </div>
 </header>
 <nav class="mobile-nav" aria-label="Mobile navigation">
-  <ul><li><a href="/lines/"><span>Lines</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li><li><a href="/equipment/"><span>Equipment</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li><li><a href="/guides/"><span>Guides</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li><li><a href="/faq/" aria-current="page"><span>FAQ</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li><li><a href="/company/"><span>Company</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li><li><a href="/contact/"><span>Contact</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li></ul>
-  <a class="btn btn--primary" href="https://bokangmachine.com/" rel="noopener" style="width:100%;justify-content:center;">Visit Official Website bokangmachine.com <span class="arrow">↗</span></a>
+  <ul><li><a href="/lines/"><span>Lines</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/equipment/"><span>Equipment</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/guides/"><span>Guides</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/faq/" aria-current="page"><span>FAQ</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/company/"><span>Company</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/contact/"><span>Contact</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li></ul>
+  <a class="btn btn--primary" href="https://bokangmachine.com/" rel="noopener" style="width:100%;justify-content:center;">Visit bokangmachine.com <span class="arrow">↗</span></a>
 </nav>
 <main id="main">
 <section class="page-hero">
@@ -66,7 +74,7 @@
     <div style="margin-bottom:2.8rem;" data-reveal><span class="eyebrow">Company & Identity</span><div class="faq-list" style="margin-top:0.85rem;"><details class="faq-item"><summary>Who is Zhucheng Bokang Machinery Co., Ltd. (BKT)?</summary><div class="faq-answer"><p>Zhucheng Bokang Machinery Co., Ltd. (brand: BKT) is a Chinese food processing equipment manufacturer located at No. 2666 Shunchang Road, Zhucheng, Shandong, China. Operations originally started in 2010 and the company was formally incorporated as a limited company (Co., Ltd.) in 2013. From its 50,000 m² facility, it manufactures forming, predusting, battering, breading and continuous frying lines exported to over 30 countries.</p></div></details><details class="faq-item"><summary>What is the relationship between guide.bokangmachine.com and bokangmachine.com?</summary><div class="faq-answer"><p>bokangmachine.com is the primary official corporate website of Zhucheng Bokang Machinery Co., Ltd. guide.bokangmachine.com is BKT's dedicated, lightweight technical specification and selection reference hub designed for fast engineering lookup.</p></div></details><details class="faq-item"><summary>Where is the Bokang Machinery factory located?</summary><div class="faq-answer"><p>The manufacturing plant and testing lab are located at No. 2666 Shunchang Road, Zhucheng, Shandong Province, China — one of China's largest industrial hubs for meat and food processing equipment.</p></div></details></div></div><div style="margin-bottom:2.8rem;" data-reveal><span class="eyebrow">Equipment Selection</span><div class="faq-list" style="margin-top:0.85rem;"><details class="faq-item"><summary>What belt widths do BKT coating lines support?</summary><div class="faq-answer"><p>Standard catalog widths across the SFJ preduster, NJJ battering and SXJ breading series cover 200 mm, 300 mm, 400 mm and 600 mm (with CXJ100 available at 100 mm for pilot forming). Custom widths can be engineered for project requirements.</p></div></details><details class="faq-item"><summary>What is the difference between CXJ400 and CXJ600 forming machines?</summary><div class="faq-answer"><p>CXJ400 uses a 400 mm belt width, 11 kW power and spiral feeding rated at 200–600 kg/h reference output. CXJ600 widens to a 600 mm belt, 15.12 kW power and 4-screw feeding at 500–1,000 kg/h reference output with published weight error ≤1%.</p></div></details><details class="faq-item"><summary>Can BKT supply a single standalone machine instead of a full production line?</summary><div class="faq-answer"><p>Yes. BKT supplies both standalone machines (such as a single SXJ breader or CXJ former) and synchronized complete lines. Share your existing upstream and downstream belt heights so transition conveyors match cleanly.</p></div></details><details class="faq-item"><summary>What foods can BKT forming and coating lines process?</summary><div class="faq-answer"><p>Common applications include chicken nuggets, burger patties, plant-based patties, fish fillets, breaded butterfly shrimp, squid rings, onion rings, hash browns and other coated convenience foods.</p></div></details><details class="faq-item"><summary>Can SXJ breading machines handle both fine crumbs and Japanese Panko?</summary><div class="faq-answer"><p>Yes for dry free-flowing crumbs and dry Panko, provided hopper flow and recycling speed are matched to flake fragility. For high-moisture fresh moist crumbs, request an engineering check for anti-clumping agitation before ordering.</p></div></details><details class="faq-item"><summary>What heating methods are available for BKL continuous fryers?</summary><div class="faq-answer"><p>BKL Series continuous fryers can be configured for electric, gas (natural gas/LPG), steam or thermal-oil heating depending on local plant utilities and energy cost.</p></div></details></div></div><div style="margin-bottom:2.8rem;" data-reveal><span class="eyebrow">Customization & Power</span><div class="faq-list" style="margin-top:0.85rem;"><details class="faq-item"><summary>Can machines be built for 480V 60Hz (USA) or 415V 50Hz (Australia)?</summary><div class="faq-answer"><p>Yes. While standard reference listings show 380V / 50Hz three-phase, BKT customizes motors, electrical cabinets and components for export plant voltages including 480V/60Hz, 400V/50Hz and 415V/50Hz.</p></div></details><details class="faq-item"><summary>Can forming molds be customized to our own nugget or patty shape?</summary><div class="faq-answer"><p>Yes. Custom mold plates can be machined for round, oval, rectangular, ring, star or branded shapes within maximum thickness (6–40 mm) and diameter constraints (up to 150 mm on standard CXJ references).</p></div></details><details class="faq-item"><summary>What food-grade material is used in machine construction?</summary><div class="faq-answer"><p>Primary food-contact frames and zones use food-grade SUS304 stainless steel designed for industrial washdown and export hygiene standards.</p></div></details><details class="faq-item"><summary>What utilities are required for CXJ400 and CXJ600 forming machines?</summary><div class="faq-answer"><p>Published reference sheets list 6 bar compressed air and 2 bar water connections in addition to three-phase electrical power.</p></div></details></div></div><div style="margin-bottom:2.8rem;" data-reveal><span class="eyebrow">Certifications & Testing</span><div class="faq-list" style="margin-top:0.85rem;"><details class="faq-item"><summary>Which certifications does Zhucheng Bokang Machinery hold?</summary><div class="faq-answer"><p>BKT lists CE, ISO 9001, ISO 14001, ISO 45001 and HACCP certifications. Request current valid certificate copies matched to your exact machine model and customs clearance scope during quotation.</p></div></details><details class="faq-item"><summary>How does BKT free sample testing work?</summary><div class="faq-answer"><p>Prospective buyers send or specify their raw material, batter mix and crumb type. BKT engineers run live tests in Zhucheng and share recorded videos or live streams showing coating coverage, shaping and pick-up performance.</p></div></details></div></div><div style="margin-bottom:2.8rem;" data-reveal><span class="eyebrow">Delivery, Warranty & Support</span><div class="faq-list" style="margin-top:0.85rem;"><details class="faq-item"><summary>What is the standard warranty period?</summary><div class="faq-answer"><p>Standard warranty coverage is 12 months, paired with remote technical assistance and optional on-site engineering support for installation and operator training.</p></div></details><details class="faq-item"><summary>Which countries does Bokang Machinery export to?</summary><div class="faq-answer"><p>BKT exports machinery to more than 30 countries across North America, Europe, Southeast Asia, the Middle East, Oceania and South America.</p></div></details><details class="faq-item"><summary>How should I request an accurate quotation?</summary><div class="faq-answer"><p>Email info@bokangfm.cn or message WhatsApp +86 150 6366 8936 with your product photo/type, piece weight, target hourly output (kg/h), coating recipe, plant voltage and destination port.</p></div></details></div></div>
   </div>
 </section>
-<section class="section section--dark">
+<section class="section section--cta">
   <div class="container">
     <div class="cta-band" data-reveal>
       <div>
@@ -76,7 +84,7 @@
       </div>
       <div class="btn-row" style="margin-top:0;">
         <a class="btn btn--primary" href="/contact/">Contact &amp; Trial Protocol <span class="arrow">→</span></a>
-        <a class="btn btn--ghost-dark" href="https://bokangmachine.com/" rel="noopener">Visit bokangmachine.com <span class="arrow">↗</span></a>
+        <a class="btn btn--ghost" href="https://bokangmachine.com/" rel="noopener">Visit bokangmachine.com <span class="arrow">↗</span></a>
       </div>
     </div>
   </div>
@@ -86,20 +94,20 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/" style="color:var(--dark-ink);">
-          <span class="brand-mark" style="background:#1b2129;">BKT</span>
+        <a class="brand" href="/">
+          <span class="brand-logo-wrap"><img class="brand-logo" src="/assets/bkt-mark.png" alt="BKT logo" width="42" height="30"></span>
           <span class="brand-text">
             <span class="brand-title">Zhucheng Bokang Machinery</span>
-            <span class="brand-sub" style="color:rgba(244,242,236,0.58);">Co., Ltd. · Origin 2010 · Inc. 2013</span>
+            <span class="brand-sub">Co., Ltd. · Origin 2010 · Inc. 2013</span>
           </span>
         </a>
         <p>Independent technical specification and selection reference hub for coated food processing machinery — forming, predusting, battering, breading and continuous frying lines.</p>
-        <div class="cert-row" style="margin-top:1.1rem;">
-          <span class="cert-pill" style="background:rgba(244,242,236,0.05);border-color:rgba(244,242,236,0.14);color:rgba(244,242,236,0.82);">CE</span>
-          <span class="cert-pill" style="background:rgba(244,242,236,0.05);border-color:rgba(244,242,236,0.14);color:rgba(244,242,236,0.82);">ISO 9001</span>
-          <span class="cert-pill" style="background:rgba(244,242,236,0.05);border-color:rgba(244,242,236,0.14);color:rgba(244,242,236,0.82);">ISO 14001</span>
-          <span class="cert-pill" style="background:rgba(244,242,236,0.05);border-color:rgba(244,242,236,0.14);color:rgba(244,242,236,0.82);">ISO 45001</span>
-          <span class="cert-pill" style="background:rgba(244,242,236,0.05);border-color:rgba(244,242,236,0.14);color:rgba(244,242,236,0.82);">HACCP</span>
+        <div class="cert-row">
+          <span class="cert-pill">CE</span>
+          <span class="cert-pill">ISO 9001</span>
+          <span class="cert-pill">ISO 14001</span>
+          <span class="cert-pill">ISO 45001</span>
+          <span class="cert-pill">HACCP</span>
         </div>
       </div>
       <div class="footer-col">

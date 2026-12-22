@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('bkt-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <title>Coating Pick-Up Rate Control Guide for Industrial Lines — BKT</title>
   <meta name="description" content="Practical troubleshooting table and factory trial protocol to stabilize flour, batter and crumb pick-up rate on continuous food coating lines.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://guide.bokangmachine.com/guides/coating-pickup-rate-control/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BKT · Bokang Machinery Technical Guide">
   <meta property="og:title" content="Coating Pick-Up Rate Control Guide for Industrial Lines — BKT">
   <meta property="og:description" content="Practical troubleshooting table and factory trial protocol to stabilize flour, batter and crumb pick-up rate on continuous food coating lines.">
   <meta property="og:url" content="https://guide.bokangmachine.com/guides/coating-pickup-rate-control/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://guide.bokangmachine.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Coating Pick-Up Rate Control Guide for Industrial Lines — BKT">
   <meta name="twitter:description" content="Practical troubleshooting table and factory trial protocol to stabilize flour, batter and crumb pick-up rate on continuous food coating lines.">
+  <meta name="twitter:image" content="https://guide.bokangmachine.com/assets/og-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,7 +33,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
-      <span class="brand-mark" aria-hidden="true">BKT</span>
+      <span class="brand-logo-wrap"><img class="brand-logo" src="/assets/bkt-mark.png" alt="BKT logo" width="42" height="30"></span>
       <span class="brand-text">
         <span class="brand-title">Bokang Machinery</span>
         <span class="brand-sub">Technical Guide Hub</span>
@@ -39,6 +43,10 @@
       <ul class="nav-links"><li><a href="/lines/">Lines</a></li><li><a href="/equipment/">Equipment</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/company/">Company</a></li><li><a href="/contact/">Contact</a></li></ul>
     </nav>
     <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      </button>
       <a class="nav-ext" href="https://bokangmachine.com/" rel="noopener">Main Site ↗</a>
       <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
         <span></span><span></span>
@@ -47,8 +55,8 @@
   </div>
 </header>
 <nav class="mobile-nav" aria-label="Mobile navigation">
-  <ul><li><a href="/lines/"><span>Lines</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li><li><a href="/equipment/"><span>Equipment</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li><li><a href="/guides/" aria-current="page"><span>Guides</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li><li><a href="/faq/"><span>FAQ</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li><li><a href="/company/"><span>Company</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li><li><a href="/contact/"><span>Contact</span><span class="mono" style="font-size:0.85rem;color:#d5955d;">→</span></a></li></ul>
-  <a class="btn btn--primary" href="https://bokangmachine.com/" rel="noopener" style="width:100%;justify-content:center;">Visit Official Website bokangmachine.com <span class="arrow">↗</span></a>
+  <ul><li><a href="/lines/"><span>Lines</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/equipment/"><span>Equipment</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/guides/" aria-current="page"><span>Guides</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/faq/"><span>FAQ</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/company/"><span>Company</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li><li><a href="/contact/"><span>Contact</span><span class="mono" style="font-size:0.85rem;color:var(--accent);">→</span></a></li></ul>
+  <a class="btn btn--primary" href="https://bokangmachine.com/" rel="noopener" style="width:100%;justify-content:center;">Visit bokangmachine.com <span class="arrow">↗</span></a>
 </nav>
 <main id="main">
 <section class="page-hero">
@@ -91,7 +99,7 @@
     </div>
   </div>
 </section>
-<section class="section section--dark">
+<section class="section section--cta">
   <div class="container">
     <div class="cta-band" data-reveal>
       <div>
@@ -101,7 +109,7 @@
       </div>
       <div class="btn-row" style="margin-top:0;">
         <a class="btn btn--primary" href="/contact/">Contact &amp; Trial Protocol <span class="arrow">→</span></a>
-        <a class="btn btn--ghost-dark" href="https://bokangmachine.com/" rel="noopener">Visit bokangmachine.com <span class="arrow">↗</span></a>
+        <a class="btn btn--ghost" href="https://bokangmachine.com/" rel="noopener">Visit bokangmachine.com <span class="arrow">↗</span></a>
       </div>
     </div>
   </div>
@@ -111,20 +119,20 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/" style="color:var(--dark-ink);">
-          <span class="brand-mark" style="background:#1b2129;">BKT</span>
+        <a class="brand" href="/">
+          <span class="brand-logo-wrap"><img class="brand-logo" src="/assets/bkt-mark.png" alt="BKT logo" width="42" height="30"></span>
           <span class="brand-text">
             <span class="brand-title">Zhucheng Bokang Machinery</span>
-            <span class="brand-sub" style="color:rgba(244,242,236,0.58);">Co., Ltd. · Origin 2010 · Inc. 2013</span>
+            <span class="brand-sub">Co., Ltd. · Origin 2010 · Inc. 2013</span>
           </span>
         </a>
         <p>Independent technical specification and selection reference hub for coated food processing machinery — forming, predusting, battering, breading and continuous frying lines.</p>
-        <div class="cert-row" style="margin-top:1.1rem;">
-          <span class="cert-pill" style="background:rgba(244,242,236,0.05);border-color:rgba(244,242,236,0.14);color:rgba(244,242,236,0.82);">CE</span>
-          <span class="cert-pill" style="background:rgba(244,242,236,0.05);border-color:rgba(244,242,236,0.14);color:rgba(244,242,236,0.82);">ISO 9001</span>
-          <span class="cert-pill" style="background:rgba(244,242,236,0.05);border-color:rgba(244,242,236,0.14);color:rgba(244,242,236,0.82);">ISO 14001</span>
-          <span class="cert-pill" style="background:rgba(244,242,236,0.05);border-color:rgba(244,242,236,0.14);color:rgba(244,242,236,0.82);">ISO 45001</span>
-          <span class="cert-pill" style="background:rgba(244,242,236,0.05);border-color:rgba(244,242,236,0.14);color:rgba(244,242,236,0.82);">HACCP</span>
+        <div class="cert-row">
+          <span class="cert-pill">CE</span>
+          <span class="cert-pill">ISO 9001</span>
+          <span class="cert-pill">ISO 14001</span>
+          <span class="cert-pill">ISO 45001</span>
+          <span class="cert-pill">HACCP</span>
         </div>
       </div>
       <div class="footer-col">

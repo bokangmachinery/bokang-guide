@@ -8,6 +8,27 @@
   var root = document.documentElement;
   var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Theme toggle (light default, persists in localStorage)
+  var themeBtn = document.querySelector(".theme-toggle");
+  function syncThemeBtn(theme) {
+    if (!themeBtn) return;
+    var isDark = theme === "dark";
+    themeBtn.setAttribute("aria-pressed", String(isDark));
+    themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  syncThemeBtn(root.getAttribute("data-theme") || "light");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("bkt-theme", next);
+      } catch (e) {}
+      syncThemeBtn(next);
+    });
+  }
+
   // Header scroll state + reading progress bar
   var header = document.querySelector(".site-header");
   var progressBar = document.querySelector(".progress-bar");
