@@ -939,7 +939,6 @@ html[lang="zh-Hans"] .bp-series { font: 600 12.5px var(--font-sans-zh); }
 .bp-flour-line { stroke: var(--bp-stroke-muted); stroke-width: 1.2; }
 .bp-flour-lift { stroke: var(--bp-stroke-muted); stroke-width: 3; }
 .bp-batter-dots { fill: var(--bp-accent); }
-.bp-pour { stroke: var(--bp-accent); stroke-width: 2.4; opacity: 0.55; }
 .bp-liquid { fill: var(--bp-liquid); }
 .bp-liquid-line { stroke: var(--bp-accent); stroke-width: 1.2; }
 .bp-crumb-dots, .bp-slag { fill: var(--bp-bronze); }

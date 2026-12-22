@@ -32,8 +32,8 @@ BELT = [
 # Each coat exists only between two x positions, so a product changes exactly where the process happens.
 ZONES = [
     ("raw", DROP_X, CARD_X[1] + 74),
-    ("flour", CARD_X[1] + 74, BATTER_X + 54),
-    ("batter", BATTER_X + 54, CRUMB_X + 82),
+    ("flour", CARD_X[1] + 74, BATTER_X + 60),
+    ("batter", BATTER_X + 60, CRUMB_X + 82),
     ("crumb", CRUMB_X + 82, END_X),
 ]
 FRY_FROM, FRY_TO = FRY_X + 40, FRY_X + 150
@@ -207,10 +207,9 @@ def predust():
 
 
 def batter():
-    return f'''<path class="bp-thin" d="M58 152V112H118V152M20 171V118H54V127M27 180H30"/>
+    # NJJ is a pure immersion applicator: no pour pipe or circulation pump
+    return f'''<path class="bp-thin" d="M58 152V112H118V152"/>
 <path class="bp-solid-line" d="M80 98H96M88 98V152"/>
-{flow("bp-pour", "M54 127V156", 40, (9, 2))}
-<g transform="translate(20 180)"><circle class="bp-solid" r="8"/><g class="bp-fan" data-spin="-150"><path d="M0 -5.6V5.6M-5.6 0H5.6"/></g></g>
 {fan(166, 90)}<path class="bp-thin" d="M166 100V112"/>
 <path class="bp-solid" d="M160 112H172L168 125H164Z"/>
 <path class="bp-solid-line" d="M182 164L152 157"/><path class="bp-thin" d="M182 164V205M34 192V205M148 192V205"/>
