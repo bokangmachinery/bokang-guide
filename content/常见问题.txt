@@ -7,9 +7,9 @@
 分类：企业与品牌信息 / Company & Identity
 
 问：诸城市博康机械有限公司（BKT）是什么公司？
-答：诸城市博康机械有限公司（品牌简称 BKT）位于山东省诸城市[[公司.中文街道]]。业务最初创始于 2010 年，2013 年正式注册成立有限公司，厂房面积约 [[公司.厂房面积]] m²，专注成型、预粉、上浆、裹粉上糠及连续油炸设备与成套产线，出口 [[公司.出口国家数]] 多个国家与地区。
+答：诸城市博康机械有限公司（品牌简称 BKT）位于山东省诸城市[[公司.中文街道]]。公司成立于 2013 年，厂房面积约 [[公司.厂房面积]] m²，专注成型、预粉、上浆、裹粉上糠及连续油炸设备与成套产线，出口 [[公司.出口国家数]] 多个国家与地区。
 Q: Who is Zhucheng Bokang Machinery Co., Ltd. (BKT)?
-A: Zhucheng Bokang Machinery Co., Ltd. (brand: BKT) is a Chinese food processing equipment manufacturer located at [[公司.英文街道]], Zhucheng, Shandong, China. Operations originally started in 2010 and the company was formally incorporated as a limited company (Co., Ltd.) in 2013. From its [[公司.厂房面积]] m² facility, it manufactures forming, predusting, battering, breading and continuous frying lines exported to over [[公司.出口国家数]] countries.
+A: Zhucheng Bokang Machinery Co., Ltd. (brand: BKT) is a Chinese food processing equipment manufacturer located at [[公司.英文街道]], Zhucheng, Shandong, China. The company was established in 2013. From its [[公司.厂房面积]] m² facility, it manufactures forming, predusting, battering, breading and continuous frying lines exported to over [[公司.出口国家数]] countries.
 
 问：guide.bokangmachine.com 和 bokangmachine.com 是什么关系？
 答：bokangmachine.com 是诸城市博康机械有限公司的英文主官网；guide.bokangmachine.com 是专用于技术参数查询、产线选型与工程问答的轻量化静态知识百科站。
@@ -25,14 +25,14 @@ A: The manufacturing plant and testing lab are located at [[公司.英文街道]
 分类：设备选型与能力 / Equipment Selection
 
 问：BKT 裹涂系列有哪些标准网带宽度？
-答：SFJ 预粉机、NJJ 上浆机和 SXJ 裹粉/上糠机标准网带覆盖 200、300、400、600 mm（小型 CXJ100 成型机为 100 mm），也可按项目定制非标宽度。
+答：SFJ 预粉机、NJJ 上浆机和 SXJ 裹粉/上糠机标准网带覆盖 200、300、400、600 mm（小型 CXJ100 成型机为 140 mm），也可按项目定制非标宽度。
 Q: What belt widths do BKT coating lines support?
-A: Standard catalog widths across the SFJ preduster, NJJ battering and SXJ breading series cover 200 mm, 300 mm, 400 mm and 600 mm (with CXJ100 available at 100 mm for pilot forming). Custom widths can be engineered for project requirements.
+A: Standard catalog widths across the SFJ preduster, NJJ battering and SXJ breading series cover 200 mm, 300 mm, 400 mm and 600 mm (with CXJ100 available at 140 mm for pilot forming). Custom widths can be engineered for project requirements.
 
 问：CXJ400 与 CXJ600 成型机主要区别是什么？
-答：CXJ400 为 400 mm 网带、[[CXJ400.功率]]、螺旋送料，参考产能 [[CXJ400.产能]]；CXJ600 为 600 mm 网带、[[CXJ600.功率]]、四螺杆送料，参考产能 [[CXJ600.产能]]，可做更厚更大的产品（厚 [[CXJ600.厚度.上限]] mm、直径 [[CXJ600.最大直径]]，CXJ400 为 [[CXJ400.厚度.上限]] mm、[[CXJ400.最大直径]]）。CXJ400 与 CXJ600 的标称克重误差均为 ≤[[CXJ400=CXJ600.克重误差上限]]。
+答：CXJ400 为 400 mm 网带、[[CXJ400.功率]]、螺旋送料，参考产能 [[CXJ400.产能]]；CXJ600 为 600 mm 网带、[[CXJ600.功率]]、四螺杆送料，参考产能 [[CXJ600.产能]]，可做更厚更大的产品（厚 [[CXJ600.厚度.上限]] mm、直径 [[CXJ600.最大直径]]，CXJ400 为 [[CXJ400.厚度.上限]] mm、[[CXJ400.最大直径]]）。两款的克重误差参考值均为 ≤[[CXJ400=CXJ600.克重误差上限]]，实际结果受原料和温度影响。
 Q: What is the difference between CXJ400 and CXJ600 forming machines?
-A: CXJ400 uses a 400 mm belt width, [[CXJ400.功率]] power and spiral feeding rated at [[CXJ400.产能]] reference output. CXJ600 widens to a 600 mm belt, [[CXJ600.功率]] power and 4-screw feeding at [[CXJ600.产能]] reference output, and forms larger products (up to [[CXJ600.厚度.上限]] mm thick and Ø[[CXJ600.最大直径]], against [[CXJ400.厚度.上限]] mm and Ø[[CXJ400.最大直径]]). CXJ400 and CXJ600 both publish a weight error of ≤[[CXJ400=CXJ600.克重误差上限]].
+A: CXJ400 uses a 400 mm belt width, [[CXJ400.功率]] power and spiral feeding rated at [[CXJ400.产能]] reference output. CXJ600 widens to a 600 mm belt, [[CXJ600.功率]] power and 4-screw feeding at [[CXJ600.产能]] reference output, and forms larger products (up to [[CXJ600.厚度.上限]] mm thick and Ø[[CXJ600.最大直径]], against [[CXJ400.厚度.上限]] mm and Ø[[CXJ400.最大直径]]). Both have a reference weight error of ≤[[CXJ400=CXJ600.克重误差上限]]; the actual result depends on the raw material and its temperature.
 数字已核对：4
 
 问：可以只采购单台设备而不买整线吗？
@@ -51,23 +51,23 @@ Q: Can SXJ breading machines handle both fine crumbs and Japanese Panko?
 A: Yes for dry free-flowing crumbs and dry Panko, provided hopper flow and recycling speed are matched to flake fragility. For high-moisture fresh moist crumbs, request an engineering check for anti-clumping agitation before ordering.
 
 问：BKL 连续油炸机支持哪些加热方式？
-答：可按厂房条件定制电加热、燃气（天然气/LPG）、蒸汽或导热油加热。
+答：有电加热和导热油加热两种，按厂房条件选择。
 Q: What heating methods are available for BKL continuous fryers?
-A: BKL Series continuous fryers can be configured for electric, gas (natural gas/LPG), steam or thermal-oil heating depending on local plant utilities and energy cost.
+A: BKL Series continuous fryers are available with electric or thermal-oil heating, chosen to suit your plant utilities.
 
 
 分类：定制与合规 / Customization & Power
 
 问：能否按北美 480V/60Hz 或澳洲 415V/50Hz 定制？
-答：可以。目录标准参考为三相 380V / 50Hz，出口订单可按目的国电网制式定制电机与电控柜。
+答：可以，全部机型都能做。目录标准参考为三相 380V / 50Hz，出口订单可按目的国电网制式定制电机与电控柜。
 Q: Can machines be built for 480V 60Hz (USA) or 415V 50Hz (Australia)?
-A: Yes. While standard reference listings show 380V / 50Hz three-phase, BKT customizes motors, electrical cabinets and components for export plant voltages including 480V/60Hz, 400V/50Hz and 415V/50Hz.
+A: Yes, on every model. While standard reference listings show 380V / 50Hz three-phase, BKT customizes motors, electrical cabinets and components for export plant voltages including 480V/60Hz, 400V/50Hz and 415V/50Hz.
 数字已核对：400
 
 问：成型模具能否按产品造型定制？
-答：可以，支持圆形、椭圆、方形、环形、星形等定制造型，CXJ100 与 CXJ600 参考厚度 [[CXJ100=CXJ600.厚度]]、最大直径 [[CXJ100=CXJ600.最大直径]]，CXJ400 为 [[CXJ400.厚度]]、最大直径 [[CXJ400.最大直径]]。
+答：可以，支持圆形、椭圆、方形、环形、星形等定制造型，CXJ600 厚度 [[CXJ600.厚度]]、最大直径 [[CXJ600.最大直径]]；CXJ400 厚度 [[CXJ400.厚度]]、最大直径 [[CXJ400.最大直径]]；CXJ100 最大厚度 [[CXJ100.厚度]]（一次出两个时 17 mm）、最大直径 [[CXJ100.最大直径]]，推荐 110 mm 以内。
 Q: Can forming molds be customized to our own nugget or patty shape?
-A: Yes. Custom mold plates can be machined for round, oval, rectangular, ring, star or branded shapes within each model's limits: [[CXJ100=CXJ600.厚度]] thickness and up to [[CXJ100=CXJ600.最大直径]] diameter on CXJ100 and CXJ600, or [[CXJ400.厚度]] and up to [[CXJ400.最大直径]] on CXJ400.
+A: Yes. Custom mold plates can be machined for round, oval, rectangular, ring, star or branded shapes within each model's limits: [[CXJ600.厚度]] thick and up to [[CXJ600.最大直径]] in diameter on CXJ600; [[CXJ400.厚度]] and up to [[CXJ400.最大直径]] on CXJ400; up to [[CXJ100.厚度]] thick (17 mm with two pieces per stroke) and [[CXJ100.最大直径]] on CXJ100, with 110 mm or less recommended.
 
 问：整机接触食品部分是什么材质？
 答：主框架与食品接触区域采用食品级 SUS304 不锈钢，满足工业冲洗与出口卫生要求。
@@ -96,9 +96,9 @@ A: Prospective buyers send or specify their raw material, batter mix and crumb t
 分类：质保、出口与联系 / Delivery, Warranty & Support
 
 问：标准质保期是多久？
-答：标准整机质保 [[公司.质保月数]] 个月，并提供远程技术指导及可选海外上门安装培训。
+答：整机质保 [[公司.质保月数]] 个月，从发货之日起算，并提供远程技术指导。可派工程师到海外安装培训，费用由买方承担。
 Q: What is the standard warranty period?
-A: Standard warranty coverage is [[公司.质保月数]] months, paired with remote technical assistance and optional on-site engineering support for installation and operator training.
+A: The warranty is [[公司.质保月数]] months from the date of shipment, with remote technical assistance. Engineers can travel for installation and operator training at the buyer's cost.
 
 问：设备主要出口哪些地区？
 答：已出口至北美、欧洲、东南亚、中东、大洋洲、南美等 [[公司.出口国家数]] 多个国家与地区。

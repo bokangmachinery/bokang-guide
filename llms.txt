@@ -4,24 +4,24 @@
 
 - Primary Official Website: https://www.bokangmachine.com/
 - Technical Guide Hub: https://guide.bokangmachine.com/
-- Original Founding Year: 2010
-- Incorporated (Co., Ltd.): 2013
+- Established: 2013
 - Factory Area: 50,000 m²
 - Address: No. 2666 Shunchang Road, Zhucheng, Shandong, China
 - Certifications: CE, ISO 9001, ISO 14001
 - Email: info@bokangfm.cn
 - WhatsApp / Phone: +86 150 6366 8936
+- Office Telephone: +86-536-2518079
 - YouTube: https://www.youtube.com/@BokangMachinery
-- Last Updated: 2026-12-22
+- Last Updated: 2026-12-23
 
 ## Core Documentation
-- [Equipment Specification Matrix](https://guide.bokangmachine.com/equipment/): Filterable catalog covering CXJ100/400/600, SFJ200–600, NJJ200–600, SXJ300–600-I and BKL Series continuous fryers.
-- [CXJ Forming Machines](https://guide.bokangmachine.com/equipment/forming-machines/): Patty & nugget forming specifications (100–600 mm belts, 6–40 mm thickness and max Ø150 mm, or 6–25 mm and Ø135 mm on CXJ400; ≤1% weight error on CXJ400 and CXJ600).
+- [Equipment Specification Matrix](https://guide.bokangmachine.com/equipment/): Filterable catalog covering CXJ100/400/600, SFJ200–600, NJJ200–600, SXJ300–600 and BKL Series continuous fryers.
+- [CXJ Forming Machines](https://guide.bokangmachine.com/equipment/forming-machines/): Patty & nugget forming specifications (140–600 mm belts, 6–40 mm thick and max Ø150 mm on CXJ600, 6–25 mm and Ø135 mm on CXJ400, up to 25 mm and Ø120 mm on CXJ100).
 - [SFJ / NJJ / SXJ Coating Machines](https://guide.bokangmachine.com/equipment/coating-machines/): Predusters, dipping/curtain battering comparison and crumb compatibility tables.
 - [BKL Continuous Fryers](https://guide.bokangmachine.com/equipment/frying-cooking/): Oil-water separation, automatic slag scraping, 15 s–15 min dwell control and heating options.
 
 ## Production Line Guides
-- [All Complete Production Lines](https://guide.bokangmachine.com/lines/): Belt-width pairing matrix (100–600 mm).
+- [All Complete Production Lines](https://guide.bokangmachine.com/lines/): Belt-width pairing matrix (140–600 mm).
 - [Chicken Nugget Production Line](https://guide.bokangmachine.com/lines/chicken-nugget-line/): 5-stage line layout and utility checklist.
 - [Burger & Plant-Based Patty Line](https://guide.bokangmachine.com/lines/burger-patty-line/): Forming tolerances and plant-based considerations.
 - [Breaded Shrimp & Seafood Line](https://guide.bokangmachine.com/lines/breaded-shrimp-seafood-line/): Fragile handling, tempura and Panko setups.
@@ -29,7 +29,7 @@
 ## Engineering Guides & FAQ
 - [How to Choose an Industrial Breading Machine](https://guide.bokangmachine.com/guides/how-to-choose-breading-machine/): Buyer guide to choosing an industrial breading machine for fine crumbs, Panko or fresh moist crumbs, plus belt sizing and RFQ checklist.
 - [Coating Pick-Up Rate Control](https://guide.bokangmachine.com/guides/coating-pickup-rate-control/): Practical troubleshooting table and factory trial protocol to stabilize flour, batter and crumb pick-up rate on continuous food coating lines.
-- [CXJ400 vs CXJ600: Which Forming Machine to Choose](https://guide.bokangmachine.com/guides/cxj400-vs-cxj600/): CXJ400 for 200–600 kg/h, up to 25 mm thick and Ø135 mm; CXJ600 for 500–1,000 kg/h, up to 40 mm thick and Ø150 mm; both ≤1% weight error.
+- [CXJ400 vs CXJ600: Which Forming Machine to Choose](https://guide.bokangmachine.com/guides/cxj400-vs-cxj600/): CXJ400 for 200–600 kg/h, up to 25 mm thick and Ø135 mm; CXJ600 for 500–1,000 kg/h, up to 40 mm thick and Ø150 mm; both with a reference weight error of ≤1%, depending on raw material.
 - [Engineering & Buyer FAQ (18 Q&As)](https://guide.bokangmachine.com/faq/)
 - [Company Facts & Certifications](https://guide.bokangmachine.com/company/)
 - [Contact & Sample Testing Protocol](https://guide.bokangmachine.com/contact/)

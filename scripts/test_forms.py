@@ -413,7 +413,7 @@ def machine_publish():
     has(case.last, "2900 × 1060 × 2280 mm", "3–15 m/min", "净重 800 kg", READY)
     case.reply("发布")
     text = case.file(content.MACHINES_FILE)
-    assert text.index("型号：SXJ600-I") < text.index("型号：SXJ500") < text.index("型号：BKL"), "not placed with its category"
+    assert text.index("型号：SXJ600") < text.index("型号：SXJ500") < text.index("型号：BKL"), "not placed with its category"
     site = case.site()
     has((site / "zh/equipment/index.html").read_text(encoding="utf-8"), "SXJ500")
     has((site / ".github/ISSUE_TEMPLATE/2-spec.yml").read_text(encoding="utf-8"), '"SXJ500"')

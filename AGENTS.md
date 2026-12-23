@@ -92,16 +92,16 @@ This repository hosts the **bilingual (EN + `/zh/`) static Technical Knowledge &
 - **Legal Name (EN):** `Zhucheng Bokang Machinery Co., Ltd.` (never misspell `Machinery`)
 - **Legal Name (ZH):** `诸城市博康机械有限公司` *(confirm exact business-license wording if changed)*
 - **Brand / Short Name:** `BKT` (`Bokang Machinery`)
-- **History:** Originally founded in **2010**; formally incorporated as a limited company (`Co., Ltd.`) in **2013** (`foundingDate: "2013"` in JSON-LD, always clarifying the 2010 origin)
+- **Established:** `2013` only (decided by the owner, 2026-12-23); do not mention 2010
 - **Factory Area:** `50,000 m²`
 - **Address:** `No. 2666 Shunchang Road, Zhucheng, Shandong, China` (`山东省诸城市舜昌路 2666 号`)
-- **Public Contact:** `info@bokangfm.cn` · WhatsApp/Phone `+86 150 6366 8936`
+- **Public Contact:** `info@bokangfm.cn` · WhatsApp/Phone `+86 150 6366 8936` · Office telephone `+86-536-2518079`
 - **Export footprint:** `30+ countries` (confirmed by the company, 2026-12-22)
 - **Certifications listed:** `CE`, `ISO 9001`, `ISO 14001` only. Confirmed 2026-12-22. Do not list any other certification without a valid certificate on file; `content.py` and `verify_site.py` reject ISO 45001 and HACCP
-- **Verified `sameAs`:** `https://www.bokangmachine.com/`, `https://bokangm.com/`, `https://www.youtube.com/@BokangMachinery` *(do not invent unverified URLs such as LinkedIn)*
-- **Forming limits:** `CXJ100` / `CXJ600` 6–40 mm thick, max Ø150 mm; `CXJ400` 6–25 mm, max Ø135 mm. Never quote 6–40 mm for the whole CXJ series without the `CXJ400` exception.
+- **Verified `sameAs`:** `https://www.bokangmachine.com/`, `https://www.youtube.com/@BokangMachinery` *(do not invent unverified URLs such as LinkedIn; the old site `bokangm.com` was removed on 2026-12-23 and will be redirected)*
+- **Forming limits (owner, 2026-12-23):** `CXJ600` 6–40 mm thick, max Ø150 mm; `CXJ400` 6–25 mm, max Ø135 mm; `CXJ100` 140 mm belt, up to 25 mm thick with one piece per stroke or 17 mm with two, max Ø120 mm, Ø110 mm or less recommended. Never quote one range for the whole CXJ series.
 - **CXJ600 dimensions:** `3700 × 1400 × 2700 mm`, confirmed by the company on 2026-12-22. This replaces the older published `3170 × 1176 × 2636 mm`; do not change it back from other sources.
-- **Reference equipment specs:** Extracted from `bokangmachine.com` and `bokangm.com`; confirm nameplate/GA drawings before removing verification footnotes (especially `NJJ400`/`SXJ400` shared envelope `3020 × 880 × 1250 mm` and `NJJ200` `0.62 kW` vs `NJJ300` `0.45 kW`).
+- **Reference equipment specs:** Extracted from the published catalogs; confirm nameplate/GA drawings before removing verification footnotes (especially `NJJ400`/`SXJ400` shared envelope `3020 × 880 × 1250 mm` and `NJJ200` `0.62 kW` vs `NJJ300` `0.45 kW`).
 
 ## 4. Design & SEO Rules When Editing
 
@@ -180,6 +180,11 @@ Do not reopen these or “correct” them from other sources; the official websi
 - Export footprint is 30+ countries. Certifications are CE, ISO 9001 and ISO 14001 only.
 - `CXJ600` measures 3700 × 1400 × 2700 mm.
 - Going from `CXJ400` to `CXJ600` means replacing the 400 mm machines or adding a transfer conveyor. Every mold cavity discharges once per stroke, which is what the output formula in the comparison guide uses.
+- The 600 mm breader is called `SXJ600`, not `SXJ600-I` (2026-12-23).
+- `BKL` fryers are heated by electricity or thermal oil only, never gas or steam (2026-12-23).
+- The `≤1%` weight error of `CXJ400` / `CXJ600` is a reference value; always say that it depends on the raw material (2026-12-23).
+- Every model can be built for 480 V / 60 Hz. Warranty is 12 months from the date of shipment; on-site installation abroad is at the buyer's cost (2026-12-23).
+- Do not call this site “independent” or its content “verified”: it belongs to the manufacturer (2026-12-23).
 - In Chinese a forming mold is `模具`, never `模盘` (form in issue 4, 2026-12-22).
 - The wording about the curtain on the `NJJ` machines stays as it is.
 - The home animation shows forming (plate former) → preduster with recirculated flour → batter → tunnel breading → continuous fryer; its proportions were corrected by the owner.

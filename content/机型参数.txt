@@ -10,19 +10,19 @@
 类别：成型
 中文名称：小型自动成型机
 英文名称：Automatic Forming Machine
-网带宽度：100 mm
+网带宽度：140 mm
 功率：0.55 kW
 外形尺寸：860 × 600 × 1400 mm
 每分钟片数：35
 每小时片数：2,100
 中文产能：约 [[每分钟片数]] 片/分钟（~[[每小时片数]] 片/小时）
 英文产能：~[[每分钟片数]] pcs/min (~[[每小时片数]] pcs/h)
-厚度：6–40 mm
-最大直径：150 mm
+厚度：25 mm
+最大直径：120 mm
 料斗：30 L
 净重：100 kg
-中文说明：[[料斗]] 料斗；厚度 [[厚度]]；最大直径 Ø[[最大直径]]；净重 [[净重]]
-英文说明：[[料斗]] hopper; [[厚度]] thick; max Ø[[最大直径]]; [[净重]]
+中文说明：[[料斗]] 料斗；最大厚度 [[厚度]]（一次出两个时 17 mm）；最大直径 Ø[[最大直径]]，推荐 Ø110 mm 以内；净重 [[净重]]
+英文说明：[[料斗]] hopper; up to [[厚度]] thick (17 mm with two pieces per stroke); max Ø[[最大直径]], Ø110 mm or less recommended; [[净重]]
 
 型号：CXJ400
 类别：成型
@@ -39,8 +39,8 @@
 冲次：15–55
 气源：6 bar
 水压：2 bar
-中文说明：螺旋送料；厚度 [[厚度]]；最大直径 Ø[[最大直径]]；压力 [[填充压力]]；克重误差 ≤[[克重误差上限]]；[[冲次]] 次/分钟；气源 [[气源]] / 水压 [[水压]]
-英文说明：Spiral feeding; [[厚度]] thick; max Ø[[最大直径]]; [[填充压力]]; weight error ≤ [[克重误差上限]]; [[冲次]] strokes/min; air [[气源]] / water [[水压]]
+中文说明：螺旋送料；厚度 [[厚度]]；最大直径 Ø[[最大直径]]；压力 [[填充压力]]；克重误差参考值 ≤[[克重误差上限]]（受原料影响）；[[冲次]] 次/分钟；气源 [[气源]] / 水压 [[水压]]
+英文说明：Spiral feeding; [[厚度]] thick; max Ø[[最大直径]]; [[填充压力]]; reference weight error ≤ [[克重误差上限]] (varies with raw material); [[冲次]] strokes/min; air [[气源]] / water [[水压]]
 
 型号：CXJ600
 类别：成型
@@ -57,8 +57,8 @@
 冲次：15–60
 气源：6 bar
 水压：2 bar
-中文说明：四螺杆送料；厚度 [[厚度]]；最大直径 Ø[[最大直径]]；压力 [[填充压力]]；克重误差 ≤[[克重误差上限]]；[[冲次]] 次/分钟
-英文说明：4-screw feeding; [[厚度]] thick; max Ø[[最大直径]]; [[填充压力]]; weight error ≤ [[克重误差上限]]; [[冲次]] strokes/min
+中文说明：四螺杆送料；厚度 [[厚度]]；最大直径 Ø[[最大直径]]；压力 [[填充压力]]；克重误差参考值 ≤[[克重误差上限]]（受原料影响）；[[冲次]] 次/分钟
+英文说明：4-screw feeding; [[厚度]] thick; max Ø[[最大直径]]; [[填充压力]]; reference weight error ≤ [[克重误差上限]] (varies with raw material); [[冲次]] strokes/min
 数字已核对：4
 
 
@@ -161,8 +161,8 @@
 外形尺寸：3020 × 1080 × 1250 mm
 网带速度：3–15 m/min
 变频：是
-中文说明：配套 SFJ600 / SXJ600-I 产线
-英文说明：Paired with SFJ600 / SXJ600-I lines
+中文说明：配套 SFJ600 / SXJ600 产线
+英文说明：Paired with SFJ600 / SXJ600 lines
 
 
 # ==================== 上糠机 SXJ ====================
@@ -191,7 +191,7 @@
 中文说明：适配普通面包粉与干型日式面包糠循环
 英文说明：Supports standard crumbs & Panko recirculation
 
-型号：SXJ600-I
+型号：SXJ600
 类别：上糠
 中文名称：隧道式上糠/裹粉机
 英文名称：Tunnel Crumb Breading Machine
@@ -219,5 +219,5 @@
 最长停留分钟：15
 中文产能：停留 [[最短停留秒数]] 秒 – [[最长停留分钟]] 分钟
 英文产能：[[最短停留秒数]] s – [[最长停留分钟]] min dwell
-中文说明：油水分离除渣；自动刮渣；支持电/燃气/蒸汽/导热油加热
-英文说明：Oil-water separation; auto slag scraping; electric / gas / steam / thermal oil
+中文说明：油水分离除渣；自动刮渣；电加热或导热油加热
+英文说明：Oil-water separation; auto slag scraping; electric or thermal-oil heating

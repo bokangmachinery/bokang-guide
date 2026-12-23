@@ -1,13 +1,13 @@
 {
  "/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "abb8d36f4acecdf9"
+  "modified": "2026-12-23",
+  "text": "d940049d0eae2ffb"
  },
  "/company/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "d9b31772fb3d22a6"
+  "modified": "2026-12-23",
+  "text": "79c87fb1861e3cd8"
  },
  "/contact/": {
   "published": "2026-12-22",
@@ -16,28 +16,28 @@
  },
  "/equipment/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "2743573beeeb8028"
+  "modified": "2026-12-23",
+  "text": "d73e23f643acb02b"
  },
  "/equipment/coating-machines/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "a2f7a9340b82292b"
+  "modified": "2026-12-23",
+  "text": "8ab7a709aa79e594"
  },
  "/equipment/forming-machines/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "27c35852ceaff9ff"
+  "modified": "2026-12-23",
+  "text": "aa5aa2f6be671971"
  },
  "/equipment/frying-cooking/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "9d57575b9d2797d9"
+  "modified": "2026-12-23",
+  "text": "41bf377dfac2e1aa"
  },
  "/faq/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "15e976414fe4e962"
+  "modified": "2026-12-23",
+  "text": "0b5f6dff058b4c0c"
  },
  "/guides/": {
   "published": "2026-12-22",
@@ -51,18 +51,18 @@
  },
  "/guides/cxj400-vs-cxj600/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "cfb01b79f568b8e8"
+  "modified": "2026-12-23",
+  "text": "c393d1ced1f2fbb5"
  },
  "/guides/how-to-choose-breading-machine/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "dd03672d345719a2"
+  "modified": "2026-12-23",
+  "text": "d660ac37e83122f2"
  },
  "/lines/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "05964e8a5795e0bb"
+  "modified": "2026-12-23",
+  "text": "0be51ae91c0da974"
  },
  "/lines/breaded-shrimp-seafood-line/": {
   "published": "2026-12-22",
@@ -71,23 +71,23 @@
  },
  "/lines/burger-patty-line/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "3cfef8c3af9c8f01"
+  "modified": "2026-12-23",
+  "text": "3a5099af6c4bbcc1"
  },
  "/lines/chicken-nugget-line/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "98d6fcef03060e96"
+  "modified": "2026-12-23",
+  "text": "78dd07aae57542f8"
  },
  "/zh/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "5bf47969b99a97de"
+  "modified": "2026-12-23",
+  "text": "326db250f2f43edc"
  },
  "/zh/company/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "3e5506f0702b56bc"
+  "modified": "2026-12-23",
+  "text": "3d319b24b9267801"
  },
  "/zh/contact/": {
   "published": "2026-12-22",
@@ -96,28 +96,28 @@
  },
  "/zh/equipment/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "934f8af67a9ab770"
+  "modified": "2026-12-23",
+  "text": "1bddc8b13bfa02e2"
  },
  "/zh/equipment/coating-machines/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "8b28254ec4a91fdf"
+  "modified": "2026-12-23",
+  "text": "9072aafb206f1dbc"
  },
  "/zh/equipment/forming-machines/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "3e1ba50d9610bd36"
+  "modified": "2026-12-23",
+  "text": "6c5cf455e606f121"
  },
  "/zh/equipment/frying-cooking/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "7b5384ba917ed0d5"
+  "modified": "2026-12-23",
+  "text": "1d4ea2348ccb16ef"
  },
  "/zh/faq/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "da1f4962189e7df9"
+  "modified": "2026-12-23",
+  "text": "373cbf6d98493b7b"
  },
  "/zh/guides/": {
   "published": "2026-12-22",
@@ -131,8 +131,8 @@
  },
  "/zh/guides/cxj400-vs-cxj600/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "af8badc47f636093"
+  "modified": "2026-12-23",
+  "text": "cdeca526a9dc85aa"
  },
  "/zh/guides/how-to-choose-breading-machine/": {
   "published": "2026-12-22",
@@ -141,8 +141,8 @@
  },
  "/zh/lines/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "abde7fdf9096d2c4"
+  "modified": "2026-12-23",
+  "text": "aa7be6ae1a430795"
  },
  "/zh/lines/breaded-shrimp-seafood-line/": {
   "published": "2026-12-22",
@@ -151,12 +151,12 @@
  },
  "/zh/lines/burger-patty-line/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "ac641ad167f5f081"
+  "modified": "2026-12-23",
+  "text": "dd9fb2b2b40976a9"
  },
  "/zh/lines/chicken-nugget-line/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "f96c2b6622cb565a"
+  "modified": "2026-12-23",
+  "text": "8224f6cb219f5e25"
  }
 }

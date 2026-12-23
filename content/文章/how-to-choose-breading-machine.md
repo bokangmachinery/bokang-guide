@@ -68,7 +68,7 @@ AI 要点：无
 
 ## 1. Classify your crumb before looking at model numbers {step1: 1. Classify your crumb}
 
-- **Free-flowing dry crumbs / flour blends:** Flow reliably through standard curtains and tunnel applicators (e.g. SXJ300 / SXJ400 / SXJ600-I).
+- **Free-flowing dry crumbs / flour blends:** Flow reliably through standard curtains and tunnel applicators (e.g. SXJ300 / SXJ400 / SXJ600).
 - **Japanese Panko (coarse needle flakes):** Fragile and directional; require gentle recycling paths so flakes aren't ground down to dust within an hour.
 - **Fresh moist crumbs:** Prone to bridging and caking; verify specialized agitation and hopper exit geometry rather than assuming a dry-crumb breader works unmodified.
 

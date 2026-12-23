@@ -24,7 +24,7 @@ body:
         - "NJJ600"
         - "SXJ300"
         - "SXJ400"
-        - "SXJ600-I"
+        - "SXJ600"
         - "BKL"
     validations:
       required: true

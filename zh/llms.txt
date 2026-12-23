@@ -4,15 +4,16 @@
 
 - 中文法定名称：诸城市博康机械有限公司
 - 英文名称：Zhucheng Bokang Machinery Co., Ltd.（简称 BKT）
-- 发展历程：2010 年创始起步，2013 年正式注册成立有限公司
+- 成立时间：2013 年
 - 工厂面积：50,000 m²
 - 厂址：中国山东省诸城市舜昌路 2666 号（No. 2666 Shunchang Road, Zhucheng, Shandong, China）
 - 资质认证：CE、ISO 9001、ISO 14001
 - 联系邮箱：info@bokangfm.cn
 - WhatsApp / 电话：+86 150 6366 8936
+- 固定电话：+86-536-2518079
 - YouTube：https://www.youtube.com/@BokangMachinery
 - 英文版索引：https://guide.bokangmachine.com/llms.txt
-- 更新日期：2026-12-22
+- 更新日期：2026-12-23
 
 ## 核心技术页面
 - [设备参数总表](https://guide.bokangmachine.com/zh/equipment/)
@@ -25,7 +26,7 @@
 - [裹粉虾与海鲜线](https://guide.bokangmachine.com/zh/lines/breaded-shrimp-seafood-line/)
 - [如何选择工业上糠机](https://guide.bokangmachine.com/zh/guides/how-to-choose-breading-machine/)：分三步选对工业上糠机：按面包糠类型选择机构、按主线瓶颈匹配网带宽度、通过试机验证破损率与裹涂率。
 - [裹涂率控制指南](https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/)：连续裹涂产线粉浆损耗诊断表：解决脱粉、挂浆变稠、糠床结块与碎糠过多，附标准试机称重流程。
-- [CXJ400 与 CXJ600 成型机怎么选](https://guide.bokangmachine.com/zh/guides/cxj400-vs-cxj600/)：CXJ400 适合 200–600 kg/h、厚度 ≤25 mm、直径 ≤135 mm；CXJ600 适合 500–1,000 kg/h、厚度 ≤40 mm、直径 ≤150 mm；两款克重误差均 ≤1%。
+- [CXJ400 与 CXJ600 成型机怎么选](https://guide.bokangmachine.com/zh/guides/cxj400-vs-cxj600/)：CXJ400 适合 200–600 kg/h、厚度 ≤25 mm、直径 ≤135 mm；CXJ600 适合 500–1,000 kg/h、厚度 ≤40 mm、直径 ≤150 mm；两款克重误差参考值均 ≤1%，受原料影响。
 - [工程与采购 FAQ（18 条）](https://guide.bokangmachine.com/zh/faq/)
 - [企业事实与资质](https://guide.bokangmachine.com/zh/company/)
 - [联系与免费试机流程](https://guide.bokangmachine.com/zh/contact/)
