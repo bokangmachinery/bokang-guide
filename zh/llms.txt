@@ -11,9 +11,9 @@
 - 联系邮箱：info@bokangfm.cn
 - WhatsApp / 电话：+86 150 6366 8936
 - 固定电话：+86-536-2518079
-- YouTube：https://www.youtube.com/@BokangMachinery
+- YouTube：https://www.youtube.com/@bktech4618
 - 英文版索引：https://guide.bokangmachine.com/llms.txt
-- 更新日期：2026-12-23
+- 更新日期：2026-12-25
 
 ## 核心技术页面
 - [设备参数总表](https://guide.bokangmachine.com/zh/equipment/)

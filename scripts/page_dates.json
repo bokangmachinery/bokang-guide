@@ -1,28 +1,28 @@
 {
  "/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "d940049d0eae2ffb"
+  "modified": "2026-12-25",
+  "text": "b16b2ce51edd17d8"
  },
  "/company/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "79c87fb1861e3cd8"
+  "modified": "2026-12-25",
+  "text": "db617ccbe43661ba"
  },
  "/contact/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "361cd81c1974dcdd"
+  "modified": "2026-12-25",
+  "text": "abb2091fb97a9fb4"
  },
  "/equipment/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "d73e23f643acb02b"
+  "modified": "2026-12-25",
+  "text": "82e2be9f7a1415bc"
  },
  "/equipment/coating-machines/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "8ab7a709aa79e594"
+  "modified": "2026-12-25",
+  "text": "1733483742f9fad2"
  },
  "/equipment/forming-machines/": {
   "published": "2026-12-22",
@@ -36,8 +36,8 @@
  },
  "/faq/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "0b5f6dff058b4c0c"
+  "modified": "2026-12-25",
+  "text": "27a1de83d69afcfa"
  },
  "/guides/": {
   "published": "2026-12-22",
@@ -56,8 +56,8 @@
  },
  "/guides/how-to-choose-breading-machine/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "d660ac37e83122f2"
+  "modified": "2026-12-25",
+  "text": "0277c536b667d781"
  },
  "/lines/": {
   "published": "2026-12-22",
@@ -66,8 +66,8 @@
  },
  "/lines/breaded-shrimp-seafood-line/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "0c5de3d3308ae2bc"
+  "modified": "2026-12-25",
+  "text": "9304d4d69c94d666"
  },
  "/lines/burger-patty-line/": {
   "published": "2026-12-22",
@@ -76,33 +76,33 @@
  },
  "/lines/chicken-nugget-line/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "78dd07aae57542f8"
+  "modified": "2026-12-25",
+  "text": "97daab84f79f3ea5"
  },
  "/zh/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "326db250f2f43edc"
+  "modified": "2026-12-25",
+  "text": "656f3aa7019cd29e"
  },
  "/zh/company/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "3d319b24b9267801"
+  "modified": "2026-12-25",
+  "text": "7a3423f4cb450896"
  },
  "/zh/contact/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "d2dcc6d70ad4fad6"
+  "modified": "2026-12-25",
+  "text": "842f55dffd1ba099"
  },
  "/zh/equipment/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "1bddc8b13bfa02e2"
+  "modified": "2026-12-25",
+  "text": "5cfe741dffdd232a"
  },
  "/zh/equipment/coating-machines/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "9072aafb206f1dbc"
+  "modified": "2026-12-25",
+  "text": "fadacb37cdb966c4"
  },
  "/zh/equipment/forming-machines/": {
   "published": "2026-12-22",
@@ -116,8 +116,8 @@
  },
  "/zh/faq/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "373cbf6d98493b7b"
+  "modified": "2026-12-25",
+  "text": "9bcb27398f3dcdd5"
  },
  "/zh/guides/": {
   "published": "2026-12-22",
@@ -136,8 +136,8 @@
  },
  "/zh/guides/how-to-choose-breading-machine/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "8efabcb03342074a"
+  "modified": "2026-12-25",
+  "text": "3ffff37a5dce39dc"
  },
  "/zh/lines/": {
   "published": "2026-12-22",
@@ -146,8 +146,8 @@
  },
  "/zh/lines/breaded-shrimp-seafood-line/": {
   "published": "2026-12-22",
-  "modified": "2026-12-22",
-  "text": "ac213182e39cd194"
+  "modified": "2026-12-25",
+  "text": "2ad7b41c3320e6c0"
  },
  "/zh/lines/burger-patty-line/": {
   "published": "2026-12-22",
@@ -156,7 +156,7 @@
  },
  "/zh/lines/chicken-nugget-line/": {
   "published": "2026-12-22",
-  "modified": "2026-12-23",
-  "text": "8224f6cb219f5e25"
+  "modified": "2026-12-25",
+  "text": "2e291fa1f4916b36"
  }
 }

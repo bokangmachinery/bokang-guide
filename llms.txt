@@ -11,8 +11,8 @@
 - Email: info@bokangfm.cn
 - WhatsApp / Phone: +86 150 6366 8936
 - Office Telephone: +86-536-2518079
-- YouTube: https://www.youtube.com/@BokangMachinery
-- Last Updated: 2026-12-23
+- YouTube: https://www.youtube.com/@bktech4618
+- Last Updated: 2026-12-25
 
 ## Core Documentation
 - [Equipment Specification Matrix](https://guide.bokangmachine.com/equipment/): Filterable catalog covering CXJ100/400/600, SFJ200–600, NJJ200–600, SXJ300–600 and BKL Series continuous fryers.

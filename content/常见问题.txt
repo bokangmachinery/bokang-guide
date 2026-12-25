@@ -46,9 +46,9 @@ Q: What foods can BKT forming and coating lines process?
 A: Common applications include chicken nuggets, burger patties, plant-based patties, fish fillets, breaded butterfly shrimp, squid rings, onion rings, hash browns and other coated convenience foods.
 
 问：SXJ 上糠机能否兼顾细粉与日式面包糠？
-答：干型自由流面包粉与干型日式 Panko 均可适配（须合理设定回料速度防碎）；如为高水分鲜糠，请提前向工程团队确认专用防结块结构。
+答：细粉和其他流动性好的干面包糠用 SXJ。日式面包糠（Panko）质脆易碎，建议选 XXJ 皮带裹粉机：网带输送对糠的破坏更小，干糠、湿糠都能处理。如为高水分鲜糠，请在订货前先试机。
 Q: Can SXJ breading machines handle both fine crumbs and Japanese Panko?
-A: Yes for dry free-flowing crumbs and dry Panko, provided hopper flow and recycling speed are matched to flake fragility. For high-moisture fresh moist crumbs, request an engineering check for anti-clumping agitation before ordering.
+A: Use the SXJ for fine crumbs and other free-flowing dry crumbs. Japanese Panko breaks easily, so we recommend the XXJ belt type breading machine for it: a belt carries the crumbs with less breakage, and the machine handles both dry and wet crumbs. For high-moisture fresh crumbs, run a trial before ordering.
 
 问：BKL 连续油炸机支持哪些加热方式？
 答：有电加热和导热油加热两种，按厂房条件选择。

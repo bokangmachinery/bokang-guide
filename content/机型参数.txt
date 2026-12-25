@@ -188,8 +188,8 @@
 外形尺寸：3020 × 880 × 1250 mm*
 网带速度：3–15 m/min
 变频：是
-中文说明：适配普通面包粉与干型日式面包糠循环
-英文说明：Supports standard crumbs & Panko recirculation
+中文说明：适配流动性好的干面包糠，余糠循环回收
+英文说明：For free-flowing dry crumbs, with crumb recirculation
 
 型号：SXJ600
 类别：上糠

@@ -17,7 +17,7 @@
 延伸标题：如何选择上糠机
 延伸说明：先看裹料类型，再定网带宽度与回糠结构。
 页脚名称：上糠机选型指南
-行动标题：对比 *SXJ300 / 400 / 600-I* 方案
+行动标题：对比 *SXJ300 / 400 / 600* 方案
 AI 标题：如何选择工业上糠机
 AI 要点：无
 
@@ -25,9 +25,9 @@ AI 要点：无
 
 ## 1. 先分清裹料类型再看型号 {s1: 1. 先分清裹料类型}
 
-- **干型自由流碎屑/裹粉：**流动性好，常规隧道式 SXJ300 / 400 / 600-I 即可稳定铺粉与回收。
-- **日式针状面包糠（Panko）：**质脆易碎，须重点核查循环路径剪切力，防止运行 1 小时后碎成细粉。
-- **高水分湿鲜糠：**极易搭桥结块，不能直接照搬干糠机型，务必提前确认专用搅料防堵设计。
+- **干型自由流碎屑/裹粉：**流动性好，常规隧道式 SXJ300 / 400 / 600 即可稳定铺粉与回收。
+- **日式针状面包糠（Panko）：**质脆易碎，建议选 [XXJ 皮带裹粉机](https://www.bokangmachine.com/products/batter-breading-machines/panko-breading-machine/)。它用网带输送面包糠，对糠的破坏更小，两条大压辊让裹粉更饱满。试机时仍要检查连续运行后的碎糠情况。
+- **高水分湿鲜糠：**极易搭桥结块，不能直接照搬干糠机型。XXJ 干糠、湿糠都能处理，尤其适合大颗粒湿糠，订货前请用自己的鲜糠试机。
 
 ## 2. 按瓶颈工序统一网带宽度 {s2: 2. 匹配产线网带宽度}
 
@@ -61,7 +61,7 @@ AI 要点：无
 延伸标题：How to choose a breading machine
 延伸说明：Start from crumb type, then match belt width and recycling.
 页脚名称：Breading Machine Guide
-行动标题：Ready to compare *SXJ300 / 400 / 600-I*?
+行动标题：Ready to compare *SXJ300 / 400 / 600*?
 AI 要点：无
 
 正文：
@@ -69,8 +69,8 @@ AI 要点：无
 ## 1. Classify your crumb before looking at model numbers {step1: 1. Classify your crumb}
 
 - **Free-flowing dry crumbs / flour blends:** Flow reliably through standard curtains and tunnel applicators (e.g. SXJ300 / SXJ400 / SXJ600).
-- **Japanese Panko (coarse needle flakes):** Fragile and directional; require gentle recycling paths so flakes aren't ground down to dust within an hour.
-- **Fresh moist crumbs:** Prone to bridging and caking; verify specialized agitation and hopper exit geometry rather than assuming a dry-crumb breader works unmodified.
+- **Japanese Panko (coarse needle flakes):** Fragile and directional. We recommend the [XXJ belt type breading machine](https://www.bokangmachine.com/products/batter-breading-machines/panko-breading-machine/): a belt carries the crumbs with less breakage, and two large rollers press them on for a fuller coating. In your trial, still check flake breakage after a continuous run.
+- **Fresh moist crumbs:** Prone to bridging and caking, so don't assume a dry-crumb breader works unmodified. The XXJ handles dry and wet crumbs and is especially suited to large fresh crumbs. Test it with your own crumbs before ordering.
 
 ## 2. Match belt width to line bottleneck {step2: 2. Match belt width}
 

@@ -98,7 +98,7 @@ This repository hosts the **bilingual (EN + `/zh/`) static Technical Knowledge &
 - **Public Contact:** `info@bokangfm.cn` · WhatsApp/Phone `+86 150 6366 8936` · Office telephone `+86-536-2518079`
 - **Export footprint:** `30+ countries` (confirmed by the company, 2026-12-22)
 - **Certifications listed:** `CE`, `ISO 9001`, `ISO 14001` only. Confirmed 2026-12-22. Do not list any other certification without a valid certificate on file; `content.py` and `verify_site.py` reject ISO 45001 and HACCP
-- **Verified `sameAs`:** `https://www.bokangmachine.com/`, `https://www.youtube.com/@BokangMachinery` *(do not invent unverified URLs such as LinkedIn; the old site `bokangm.com` was removed on 2026-12-23 and will be redirected)*
+- **Verified `sameAs`:** `https://www.bokangmachine.com/`, `https://www.youtube.com/@bktech4618` (BK TECH, chosen by the owner on 2026-12-23) *(do not invent unverified URLs such as LinkedIn; the old site `bokangm.com` was removed on 2026-12-23 and will be redirected)*
 - **Forming limits (owner, 2026-12-23):** `CXJ600` 6–40 mm thick, max Ø150 mm; `CXJ400` 6–25 mm, max Ø135 mm; `CXJ100` 140 mm belt, up to 25 mm thick with one piece per stroke or 17 mm with two, max Ø120 mm, Ø110 mm or less recommended. Never quote one range for the whole CXJ series.
 - **CXJ600 dimensions:** `3700 × 1400 × 2700 mm`, confirmed by the company on 2026-12-22. This replaces the older published `3170 × 1176 × 2636 mm`; do not change it back from other sources.
 - **Reference equipment specs:** Extracted from the published catalogs; confirm nameplate/GA drawings before removing verification footnotes (especially `NJJ400`/`SXJ400` shared envelope `3020 × 880 × 1250 mm` and `NJJ200` `0.62 kW` vs `NJJ300` `0.45 kW`).
@@ -181,6 +181,7 @@ Do not reopen these or “correct” them from other sources; the official websi
 - `CXJ600` measures 3700 × 1400 × 2700 mm.
 - Going from `CXJ400` to `CXJ600` means replacing the 400 mm machines or adding a transfer conveyor. Every mold cavity discharges once per stroke, which is what the output formula in the comparison guide uses.
 - The 600 mm breader is called `SXJ600`, not `SXJ600-I` (2026-12-23).
+- `SXJ` is for free-flowing dry crumbs. For Panko and large fresh crumbs recommend the `XXJ` belt type breading machine, as the main site does (2026-12-25).
 - `BKL` fryers are heated by electricity or thermal oil only, never gas or steam (2026-12-23).
 - The `≤1%` weight error of `CXJ400` / `CXJ600` is a reference value; always say that it depends on the raw material (2026-12-23).
 - Every model can be built for 480 V / 60 Hz. Warranty is 12 months from the date of shipment; on-site installation abroad is at the buyer's cost (2026-12-23).

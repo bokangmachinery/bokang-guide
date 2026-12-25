@@ -361,7 +361,7 @@ write_zh(
     <div class="grid-4">
       <a class="card" href="/zh/equipment/forming-machines/" data-reveal><div class="card-index"><span>01 / 成型</span><span class="card-tag">CXJ</span></div><h3 class="card-title">自动成型机</h3><p>用于鸡块、汉堡肉饼、薯饼与海鲜造型，支持模具定制，CXJ600 克重误差参考值 ≤[[CXJ600.克重误差上限]]（受原料影响）。</p><div class="card-foot"><span>140–600 mm</span><span class="go">→</span></div></a>
       <a class="card" href="/zh/equipment/coating-machines/#preduster" data-reveal data-delay="70"><div class="card-index"><span>02 / 预粉</span><span class="card-tag">SFJ</span></div><h3 class="card-title">预粉机</h3><p>双面均匀裹覆底粉并吹除多余粉尘，有效锁住表层水分、提升后续上浆附着牢度。</p><div class="card-foot"><span>200–600 mm</span><span class="go">→</span></div></a>
-      <a class="card" href="/zh/equipment/coating-machines/#batter" data-reveal data-delay="140"><div class="card-index"><span>03 / 裹涂</span><span class="card-tag">NJJ · SXJ</span></div><h3 class="card-title">上浆与裹粉上糠</h3><p>浸泡/幕帘式湿浆设备联动隧道式上糠机，兼顾细粉、自由流碎屑与日式针状面包糠循环。</p><div class="card-foot"><span>200–600 mm</span><span class="go">→</span></div></a>
+      <a class="card" href="/zh/equipment/coating-machines/#batter" data-reveal data-delay="140"><div class="card-index"><span>03 / 裹涂</span><span class="card-tag">NJJ · SXJ</span></div><h3 class="card-title">上浆与裹粉上糠</h3><p>浸泡/幕帘式湿浆设备联动 SXJ 隧道式上糠机，适配流动性好的干面包糠；日式面包糠建议选 XXJ 皮带裹粉机。</p><div class="card-foot"><span>200–600 mm</span><span class="go">→</span></div></a>
       <a class="card" href="/zh/equipment/frying-cooking/" data-reveal data-delay="210"><div class="card-index"><span>04 / 熟制</span><span class="card-tag">BKL</span></div><h3 class="card-title">连续油炸机</h3><p>采用油水分离除渣与自动刮渣结构，变频控时 [[BKL.最短停留秒数]] 秒–[[BKL.最长停留分钟]] 分钟，支持电加热或导热油加热。</p><div class="card-foot"><span>按项目定制</span><span class="go">→</span></div></a>
     </div>
   </div>
@@ -463,7 +463,7 @@ write_zh(
       <li><strong>自动成型（CXJ 系列）：</strong>低温鸡肉糜经螺旋（CXJ400）或四螺杆（CXJ600）送入定制模具，CXJ400 厚度 [[CXJ400.厚度]]、CXJ600 厚度 [[CXJ600.厚度]] 可调。</li>
       <li><strong>底粉预粉（SFJ 系列）：</strong>吸附表层水分并形成打底粉层，防止进入湿浆后局部脱浆露肉。</li>
       <li><strong>液体上浆（NJJ 系列）：</strong>按配方采用浸泡或幕帘上浆，并配合气刀控制多余挂浆以稳定裹涂率。</li>
-      <li><strong>裹粉上糠（SXJ 系列）：</strong>均匀涂覆细粉、自由流碎屑或干型 Panko，并自动回收余糠降低损耗。</li>
+      <li><strong>裹粉上糠（SXJ 系列）：</strong>均匀涂覆细粉和其他流动性好的干面包糠，并自动回收余糠降低损耗。使用 Panko 时，建议改用 XXJ 皮带裹粉机。</li>
       <li><strong>预炸/熟炸（BKL 系列）：</strong>冷冻 IQF 鸡块通常预炸 15–90 秒定型上色（全熟工艺可达 [[BKL.最长停留分钟]] 分钟），配油水分离除渣与自动刮渣。</li>
     </ol>
     <h2 id="tiers">400 mm 与 600 mm 产线配置对比</h2>
@@ -529,22 +529,22 @@ write_zh(
     "针对蝴蝶虾、天妇罗虾、鱿鱼圈与鱼排的工业裹涂生产线方案，重点关注防碎输送与日式面包糠循环。",
     f'''<section class="page-hero"><div class="container">{render_bc(sea_bc)}<span class="eyebrow">产线指南 03</span><h1>裹粉虾与<em>海鲜调理线。</em></h1><p class="lead">海鲜裹涂对皮带过渡落差、风刀风压与粗糠防碎循环的要求远高于常规肉块，核心是保住虾尾造型与蓬松外观。</p><div class="page-meta"><span>更新：{seo_parts.PAGE_DATE}</span><span>适配天妇罗与日式面包糠</span><span>SUS304 易清洗</span></div></div></section>
 <section class="section"><div class="container"><div class="prose" style="margin-inline:auto;">
-  <div class="answer-lead"><strong>直接结论：</strong>典型的裹粉虾或鱼排线跳过成型工序，直接采用 <strong>SFJ 预粉 → NJJ 上浆（浸泡或幕帘）→ SXJ 上糠 → 可选 BKL 预炸定型</strong>。网带宽度（200–600 mm）应结合人工摆料工位或前端分切通道数选定。</div>
+  <div class="answer-lead"><strong>直接结论：</strong>典型的裹粉虾或鱼排线跳过成型工序，直接采用 <strong>SFJ 预粉 → NJJ 上浆（浸泡或幕帘）→ SXJ 上糠（Panko 用 XXJ）→ 可选 BKL 预炸定型</strong>。网带宽度（200–600 mm）应结合人工摆料工位或前端分切通道数选定。</div>
   <h2>海鲜线与鸡块线的 4 个关键差异</h2>
   <ul>
     <li><strong>表面水分更高：</strong>解冻虾仁和鱼排易滑浆，务必先经过均匀的 SFJ 预粉锁水。</li>
     <li><strong>虾尾与环状边角易碎：</strong>输送段需控制衔接落差并精细调节风刀角度与风压。</li>
-    <li><strong>日式粗糠防粉碎：</strong>强力螺旋回糠会把针状 Panko 打碎成细粉，拉高损耗并削弱酥脆感。</li>
+    <li><strong>日式粗糠防粉碎：</strong>强力螺旋回糠会把针状 Panko 打碎成细粉，拉高损耗并削弱酥脆感。XXJ 皮带裹粉机用网带输送，对糠的破坏更小。</li>
     <li><strong>过敏原与耐盐清洗：</strong>全 SUS304 食品级不锈钢及便于排水拆洗的结构尤为关键。</li>
   </ul>
   <h2>常见海鲜成品推荐工序</h2>
-  <div class="table-wrap"><table class="spec-table"><thead><tr><th>海鲜品类</th><th>预粉（SFJ）</th><th>上浆（NJJ）</th><th>上糠（SXJ）</th><th>熟制工序</th></tr></thead><tbody>
-    <tr><td class="model-cell">裹粉蝴蝶虾</td><td>轻度打底粉</td><td>粘合浆/天妇罗浆</td><td>粗型日式面包糠</td><td>生冻 IQF 或 BKL 短时定型</td></tr>
+  <div class="table-wrap"><table class="spec-table"><thead><tr><th>海鲜品类</th><th>预粉（SFJ）</th><th>上浆（NJJ）</th><th>上糠（SXJ / XXJ）</th><th>熟制工序</th></tr></thead><tbody>
+    <tr><td class="model-cell">裹粉蝴蝶虾</td><td>轻度打底粉</td><td>粘合浆/天妇罗浆</td><td>粗型日式面包糠（XXJ）</td><td>生冻 IQF 或 BKL 短时定型</td></tr>
     <tr><td class="model-cell">天妇罗虾 / 鱿鱼圈</td><td>可选淀粉预粉</td><td>冷藏高粘天妇罗浆</td><td>无需干糠</td><td>直接进入 BKL 连续油炸</td></tr>
-    <tr><td class="model-cell">鱼排 / 鱼柳条</td><td>需要</td><td>标准面浆</td><td>细/中号面包粉</td><td>BKL 预炸 + 速冻</td></tr>
-    <tr><td class="model-cell">香酥裹涂鱼块</td><td>需要</td><td>可选双道上浆</td><td>粗型面包糠</td><td>BKL 预炸 + 蒸烤线</td></tr>
+    <tr><td class="model-cell">鱼排 / 鱼柳条</td><td>需要</td><td>标准面浆</td><td>细/中号面包粉（SXJ）</td><td>BKL 预炸 + 速冻</td></tr>
+    <tr><td class="model-cell">香酥裹涂鱼块</td><td>需要</td><td>可选双道上浆</td><td>流动性好的粗糠（SXJ）或 Panko（XXJ）</td><td>BKL 预炸 + 蒸烤线</td></tr>
   </tbody></table></div>
-  <p class="caveat-note"><strong>湿鲜面包糠提醒：</strong>如配方使用高水分鲜面包糠而非干型面包糠/Panko，请在订购前与工程师确认专用防结块搅料机构。</p>
+  <p class="caveat-note"><strong>湿鲜面包糠提醒：</strong>如配方使用高水分鲜面包糠而非流动性好的干面包糠，建议选 XXJ，干糠、湿糠都能处理。订购前请用自己的面包糠试机。</p>
 </div></div></section>{cta("预约蝴蝶虾或鱼排试机打样", "试机打样")}''',
     [breadcrumb_ld(sea_bc), {"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "zh-Hans", "headline": "裹粉虾与海鲜调理涂覆生产线指南", "author": {"@id": f"{MAIN_SITE}/#organization"}, "publisher": {"@id": f"{MAIN_SITE}/#organization"}}],
 )
@@ -624,14 +624,14 @@ write_zh(
   </tbody></table></div>
 
   <h2 id="breading" style="margin-top:3.5rem;">03 · SXJ 系列隧道式裹粉/上糠机</h2>
-  <p class="lead" style="margin-bottom:1.4rem;">均匀包裹细面包粉、自由流碎屑或干型日式面包糠并循环回收余糠。</p>
+  <p class="lead" style="margin-bottom:1.4rem;">均匀包裹细面包粉和其他流动性好的干面包糠，并循环回收余糠。日式面包糠（Panko）和大颗粒鲜糠，建议选 <a class="inline-link" href="https://www.bokangmachine.com/products/batter-breading-machines/panko-breading-machine/" rel="noopener">XXJ 皮带裹粉机</a>（英文页）。</p>
   <div class="table-wrap" data-reveal><table class="spec-table spec-table--wide"><thead><tr><th>型号</th><th>设备名称</th><th>网带</th><th>功率</th><th>速度</th><th>参考尺寸</th><th>说明</th></tr></thead><tbody>{rows_zh(["breading"])}</tbody></table></div>
 
   <h3 style="margin-top:2rem;">面包糠类型兼容性对比</h3>
-  <div class="table-wrap"><table class="spec-table"><thead><tr><th>裹料类型</th><th>颗粒特性</th><th>关键机械要求</th></tr></thead><tbody>
-    <tr><td class="model-cell">细粉 / 自由流碎屑</td><td>干燥易流动（&lt;2 mm）</td><td>常规帘式下粉与底床回收，配合气刀修整</td></tr>
-    <tr><td class="model-cell">干型日式面包糠（Panko）</td><td>针状片形、质脆易碎</td><td>低剪切循环回料与柔和筛分，减少被打成粉</td></tr>
-    <tr><td class="model-cell">高水分湿鲜糠</td><td>含水高、易结块架桥</td><td>需专用搅料防堵机构（订货前须与工程确认）</td></tr>
+  <div class="table-wrap"><table class="spec-table"><thead><tr><th>裹料类型</th><th>颗粒特性</th><th>推荐机型</th></tr></thead><tbody>
+    <tr><td class="model-cell">细粉 / 自由流碎屑</td><td>干燥易流动（&lt;2 mm）</td><td>SXJ：常规帘式下粉与底床回收，配合气刀修整</td></tr>
+    <tr><td class="model-cell">干型日式面包糠（Panko）</td><td>针状片形、质脆易碎</td><td>XXJ：网带输送，对糠的破坏更小；两条大压辊，裹粉更饱满</td></tr>
+    <tr><td class="model-cell">高水分湿鲜糠</td><td>含水高、易结块架桥</td><td>XXJ：可处理湿糠，尤其适合大颗粒湿糠（订货前先试机）</td></tr>
   </tbody></table></div>
 </div></section>{cta("不确定哪种上糠机适配你的配方？", "上糠机")}''',
     [breadcrumb_ld(ct_bc), {"@context": "https://schema.org", "@type": "Product", "name": "BKT SFJ / NJJ / SXJ 裹涂系列设备", "brand": {"@type": "Brand", "name": "BKT"}, "manufacturer": {"@id": f"{MAIN_SITE}/#organization"}, "category": "工业上浆裹粉上糠设备", "material": "SUS304 stainless steel", "description": "SFJ 预粉机、NJJ 上浆机与 SXJ 隧道式上糠机，网带宽度 200、300、400、600 mm，可按产线组合。"}],

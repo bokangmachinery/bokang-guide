@@ -431,7 +431,7 @@ home_body = f'''<section class="hero">
       <a class="card" href="/equipment/coating-machines/#batter" data-reveal data-delay="140">
         <div class="card-index"><span>03 / COAT</span><span class="card-tag">NJJ · SXJ</span></div>
         <h3 class="card-title">Battering &amp; Breading</h3>
-        <p>Wet dipping/curtain battering paired with tunnel breaders built for fine crumbs, free-flowing coatings and coarse Panko recirculation.</p>
+        <p>Wet dipping/curtain battering paired with SXJ tunnel breaders for free-flowing dry crumbs. For Panko, we recommend the XXJ belt type breader.</p>
         <div class="card-foot"><span>200–600 mm</span><span class="go">→</span></div>
       </a>
       <a class="card" href="/equipment/frying-cooking/" data-reveal data-delay="210">
@@ -735,7 +735,7 @@ nugget_body = f'''<section class="page-hero">
           <li><strong>Forming (CXJ Series):</strong> Chilled minced poultry is fed via spiral (CXJ400) or 4-screw (CXJ600) system into interchangeable mold plates (round, oval, dinosaur or custom). Thickness adjusts between [[CXJ400.厚度]] on CXJ400 and [[CXJ600.厚度]] on CXJ600.</li>
           <li><strong>Predusting (SFJ Series):</strong> Applies a light dry flour or starch layer to dry surface moisture and prevent bare spots when the piece enters wet batter.</li>
           <li><strong>Battering (NJJ Series):</strong> Wet-coats formed nuggets in standard or tempura batter via dipping bath or curtain flow. Integrated air blow-off controls excess dripping and target pick-up rate.</li>
-          <li><strong>Breading (SXJ Series):</strong> Coats battered nuggets evenly with fine breading, free-flowing crumbs or Panko while recycling excess crumbs back to the hopper to reduce breakage and scrap.</li>
+          <li><strong>Breading (SXJ Series):</strong> Coats battered nuggets evenly with fine breading or other free-flowing dry crumbs while recycling excess crumbs back to the hopper to reduce breakage and scrap. For Panko, we recommend the XXJ belt type breading machine instead.</li>
           <li><strong>Pre-frying / Full Frying (BKL Series):</strong> Locks the coating onto the nugget (typically 15–90 seconds for par-fried IQF retail nuggets, up to [[BKL.最长停留分钟]] min adjustable for fully cooked profiles) using oil-water separation and automatic slag scraping.</li>
         </ol>
         <p class="small">Upstream equipment (meat grinder, vacuum tumbler, mixer) and downstream equipment (spiral IQF freezer, metal detector, multi-head weigher) are integrated to complete the plant flow.</p>
@@ -778,7 +778,7 @@ nugget_body = f'''<section class="page-hero">
             <h3>Requires Alternate Setup</h3>
             <ul>
               <li>Whole bone-in poultry parts (bypass forming; adapt belt clearance &amp; tumbler)</li>
-              <li>High-moisture fresh Japanese crumbs (confirm specialized crumb feeder vs standard SXJ)</li>
+              <li>High-moisture fresh Japanese crumbs (XXJ belt type breader instead of the standard SXJ; run a trial first)</li>
               <li>Fully cooked food safety validation without downstream oven/freezer thermal check</li>
             </ul>
           </div>
@@ -910,14 +910,14 @@ seafood_body = f'''<section class="page-hero">
   <div class="container">
     <div class="prose" style="margin-inline:auto;">
       <div class="answer-lead">
-        <strong>Direct answer:</strong> A typical breaded shrimp or fish-fillet line skips mechanical forming and runs <strong>SFJ Preduster → NJJ Battering (submerging or curtain) → SXJ Crumb Breader → optional BKL Pre-Fryer</strong>. Match belt width (200–600 mm) to hand-feed crew width or upstream portioner lane count rather than maximum conveyor speed alone.
+        <strong>Direct answer:</strong> A typical breaded shrimp or fish-fillet line skips mechanical forming and runs <strong>SFJ Preduster → NJJ Battering (submerging or curtain) → SXJ Crumb Breader (XXJ for Panko) → optional BKL Pre-Fryer</strong>. Match belt width (200–600 mm) to hand-feed crew width or upstream portioner lane count rather than maximum conveyor speed alone.
       </div>
 
       <h2>Why seafood needs different settings than chicken nuggets</h2>
       <ul>
         <li><strong>Higher surface moisture:</strong> Thawed shrimp and fish fillets carry surface water that slides batter off unless predust flour is applied evenly first.</li>
         <li><strong>Fragile edges &amp; exposed tails:</strong> Butterfly shrimp and squid rings require short transfer gaps between belts and carefully tuned blow-off knives.</li>
-        <li><strong>Coarse Panko flake preservation:</strong> Aggressive auger recirculation shatters Japanese-style needle crumbs into fine powder, lowering visual crunch and raising pick-up cost.</li>
+        <li><strong>Coarse Panko flake preservation:</strong> Aggressive auger recirculation shatters Japanese-style needle crumbs into fine powder, lowering visual crunch and raising pick-up cost. The XXJ carries crumbs on a belt, which breaks fewer flakes.</li>
         <li><strong>Washdown hygiene:</strong> Seafood allergens and high salt content make SUS304 stainless steel, tool-less drainage and accessible belt cleaning essential.</li>
       </ul>
 
@@ -925,17 +925,17 @@ seafood_body = f'''<section class="page-hero">
       <div class="table-wrap">
         <table class="spec-table">
           <thead>
-            <tr><th>Seafood Product</th><th>Predust (SFJ)</th><th>Batter (NJJ)</th><th>Breading (SXJ)</th><th>Thermal Step</th></tr>
+            <tr><th>Seafood Product</th><th>Predust (SFJ)</th><th>Batter (NJJ)</th><th>Breading (SXJ / XXJ)</th><th>Thermal Step</th></tr>
           </thead>
           <tbody>
-            <tr><td class="model-cell">Breaded Butterfly Shrimp</td><td>Light base flour</td><td>Adhesion or tempura batter</td><td>Coarse Panko crumbs</td><td>Raw IQF or short BKL set-fry</td></tr>
+            <tr><td class="model-cell">Breaded Butterfly Shrimp</td><td>Light base flour</td><td>Adhesion or tempura batter</td><td>Coarse Panko crumbs (XXJ)</td><td>Raw IQF or short BKL set-fry</td></tr>
             <tr><td class="model-cell">Tempura Shrimp / Squid Rings</td><td>Optional starch dust</td><td>Cold high-viscosity tempura</td><td>None (wet-only)</td><td>Immediate BKL continuous fry</td></tr>
-            <tr><td class="model-cell">Fish Fingers / Formed Fillets</td><td>Yes (post-CXJ or cut)</td><td>Standard batter</td><td>Fine or medium crumbs</td><td>BKL par-fry + IQF freeze</td></tr>
-            <tr><td class="model-cell">Crispy Fish Portions</td><td>Yes</td><td>Double-pass option</td><td>Coarse crumbs</td><td>BKL par-fry + steam/oven line</td></tr>
+            <tr><td class="model-cell">Fish Fingers / Formed Fillets</td><td>Yes (post-CXJ or cut)</td><td>Standard batter</td><td>Fine or medium crumbs (SXJ)</td><td>BKL par-fry + IQF freeze</td></tr>
+            <tr><td class="model-cell">Crispy Fish Portions</td><td>Yes</td><td>Double-pass option</td><td>Coarse free-flowing crumbs (SXJ) or Panko (XXJ)</td><td>BKL par-fry + steam/oven line</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="caveat-note"><strong>Note on fresh moist crumbs:</strong> If your recipe uses high-moisture fresh bread crumbs rather than dry free-flowing crumbs or dry Panko, confirm specialized hopper agitation and anti-clumping configuration with BKT engineering before ordering.</p>
+      <p class="caveat-note"><strong>Note on fresh moist crumbs:</strong> If your recipe uses high-moisture fresh bread crumbs rather than dry free-flowing crumbs, we recommend the XXJ, which handles both dry and wet crumbs. Run a trial with your own crumbs before ordering.</p>
     </div>
   </div>
 </section>
@@ -1154,7 +1154,7 @@ coat_body = f'''<section class="page-hero">
     </div>
 
     <h2 id="breading" style="margin-top:3.5rem;">03 · SXJ Series tunnel crumb breaders</h2>
-    <p class="lead" style="margin-bottom:1.5rem;">Coats battered items with fine crumbs, medium breading or coarse Japanese Panko while recycling excess product.</p>
+    <p class="lead" style="margin-bottom:1.5rem;">Coats battered items with fine crumbs and other free-flowing dry crumbs while recycling excess product. For Panko and large fresh crumbs, we recommend the <a class="inline-link" href="https://www.bokangmachine.com/products/batter-breading-machines/panko-breading-machine/" rel="noopener">XXJ belt type breading machine</a>.</p>
     <div class="table-wrap" data-reveal>
       <table class="spec-table spec-table--wide">
         <thead><tr><th>Model</th><th>Type</th><th>Belt</th><th>Power</th><th>Speed</th><th>Dimensions</th><th>Notes</th></tr></thead>
@@ -1165,11 +1165,11 @@ coat_body = f'''<section class="page-hero">
     <h3 style="margin-top:2rem;">Crumb compatibility matrix</h3>
     <div class="table-wrap">
       <table class="spec-table">
-        <thead><tr><th>Crumb Category</th><th>Typical Particle Character</th><th>Key Machine Requirement</th></tr></thead>
+        <thead><tr><th>Crumb Category</th><th>Typical Particle Character</th><th>Recommended Machine</th></tr></thead>
         <tbody>
-          <tr><td class="model-cell">Fine / Free-Flowing</td><td>Dry, powdery to granular (&lt; 2 mm)</td><td>Standard curtain &amp; bottom-bed recycling with air-knife trim</td></tr>
-          <tr><td class="model-cell">Dry Japanese Panko</td><td>Flaky, needle-like, brittle</td><td>Low-shear recirculation &amp; gentle screen return to prevent dusting</td></tr>
-          <tr><td class="model-cell">Fresh Moist Crumbs</td><td>High moisture, cohesive, clumps easily</td><td>Specialized hopper agitation &amp; larger discharge openings (confirm engineering)</td></tr>
+          <tr><td class="model-cell">Fine / Free-Flowing</td><td>Dry, powdery to granular (&lt; 2 mm)</td><td>SXJ: standard curtain &amp; bottom-bed recycling with air-knife trim</td></tr>
+          <tr><td class="model-cell">Dry Japanese Panko</td><td>Flaky, needle-like, brittle</td><td>XXJ: belt conveying breaks fewer crumbs; two large press rollers give a fuller coating</td></tr>
+          <tr><td class="model-cell">Fresh Moist Crumbs</td><td>High moisture, cohesive, clumps easily</td><td>XXJ: handles wet crumbs, especially large ones (run a trial before ordering)</td></tr>
         </tbody>
       </table>
     </div>

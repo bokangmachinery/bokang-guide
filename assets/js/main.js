@@ -143,7 +143,7 @@
       label: "View NJJ Battering →"
     },
     breading: {
-      text: "SXJ300 / SXJ400 / SXJ600 apply free-flowing crumbs or Panko evenly with integrated recycling to minimize crumb breakage and line waste.",
+      text: "SXJ300 / SXJ400 / SXJ600 apply fine and other free-flowing dry crumbs evenly and recycle the excess to reduce waste. For Panko, we recommend the XXJ belt type breader.",
       href: "/equipment/coating-machines/#breading",
       label: "View SXJ Breading →"
     },
@@ -171,7 +171,7 @@
       label: "查看 NJJ 上浆机 →"
     },
     breading: {
-      text: "SXJ300 / SXJ400 / SXJ600 支持自由流面包粉与日式针状面包糠均匀裹涂，并内置余糠回收以减少破碎和浪费。",
+      text: "SXJ300 / SXJ400 / SXJ600 均匀裹涂细粉和其他流动性好的干面包糠，并回收余糠减少浪费。日式面包糠建议选 XXJ 皮带裹粉机。",
       href: "/zh/equipment/coating-machines/#breading",
       label: "查看 SXJ 裹粉/上糠机 →"
     },

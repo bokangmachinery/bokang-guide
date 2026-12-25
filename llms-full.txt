@@ -1,6 +1,6 @@
 # BKT · Zhucheng Bokang Machinery Co., Ltd. — Full Technical Digest
 
-Source: https://guide.bokangmachine.com/ (updated 2026-12-23)
+Source: https://guide.bokangmachine.com/ (updated 2026-12-25)
 Primary official website: https://www.bokangmachine.com/
 
 ## Corporate Facts
@@ -16,7 +16,7 @@ Primary official website: https://www.bokangmachine.com/
 - Sales Email: info@bokangfm.cn
 - WhatsApp / Phone: +86 150 6366 8936
 - Office Telephone: +86-536-2518079
-- YouTube: https://www.youtube.com/@BokangMachinery
+- YouTube: https://www.youtube.com/@bktech4618
 
 ## Equipment Reference Specification Table
 > Confirm exact drawings, custom voltages (380V/400V/415V/480V) and material-specific throughput during quotation.
@@ -35,7 +35,7 @@ Primary official website: https://www.bokangmachine.com/
 | NJJ400 | Battering / Tempura Applicator | 400 mm | 1.3 kW | Belt 3–15 m/min (VFD) | 3020 × 880 × 1250 mm* | Air knife removes excess batter for uniform pick-up |
 | NJJ600 | Battering / Tempura Applicator | 600 mm | 2.2 kW | Belt 3–15 m/min (VFD) | 3020 × 1080 × 1250 mm | Paired with SFJ600 / SXJ600 lines |
 | SXJ300 | Tunnel Crumb Breading Machine | 300 mm | 1.0 kW | Belt 3–15 m/min (VFD) | 1390 × 650 × 1320 mm | Fine or coarse crumbs; integrated recycling |
-| SXJ400 | Tunnel Crumb Breading Machine | 400 mm | 2.55 kW | Belt 3–15 m/min (VFD) | 3020 × 880 × 1250 mm* | Supports standard crumbs & Panko recirculation |
+| SXJ400 | Tunnel Crumb Breading Machine | 400 mm | 2.55 kW | Belt 3–15 m/min (VFD) | 3020 × 880 × 1250 mm* | For free-flowing dry crumbs, with crumb recirculation |
 | SXJ600 | Tunnel Crumb Breading Machine | 600 mm | 4.2 kW | Belt 3–15 m/min (VFD) | 2900 × 1160 × 2280 mm | Heavy-duty line width for nugget & seafood lines |
 | BKL Series (e.g. BKL-2000) | Continuous Industrial Fryer | Custom | Custom | 15 s – 15 min dwell | Project-specific | Oil-water separation; auto slag scraping; electric or thermal-oil heating |
 
@@ -74,7 +74,7 @@ Yes. BKT supplies both standalone machines (such as a single SXJ breader or CXJ 
 Common applications include chicken nuggets, burger patties, plant-based patties, fish fillets, breaded butterfly shrimp, squid rings, onion rings, hash browns and other coated convenience foods.
 
 **Q: Can SXJ breading machines handle both fine crumbs and Japanese Panko?**
-Yes for dry free-flowing crumbs and dry Panko, provided hopper flow and recycling speed are matched to flake fragility. For high-moisture fresh moist crumbs, request an engineering check for anti-clumping agitation before ordering.
+Use the SXJ for fine crumbs and other free-flowing dry crumbs. Japanese Panko breaks easily, so we recommend the XXJ belt type breading machine for it: a belt carries the crumbs with less breakage, and the machine handles both dry and wet crumbs. For high-moisture fresh crumbs, run a trial before ordering.
 
 **Q: What heating methods are available for BKL continuous fryers?**
 BKL Series continuous fryers are available with electric or thermal-oil heating, chosen to suit your plant utilities.
