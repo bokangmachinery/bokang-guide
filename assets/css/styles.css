@@ -424,6 +424,7 @@ p, li, dd, .fact-label, .index-row-desc { text-wrap: pretty; }
 .nav-links a {
   font-size: 0.875rem;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--ink-secondary);
   padding-block: 0.25rem;
   position: relative;
@@ -529,6 +530,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  white-space: nowrap;
   transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease);
 }
 
@@ -2061,8 +2063,13 @@ html[lang="zh-Hans"] .brand-logo-alt-hide {
   .nav-links, html[lang="zh-Hans"] .nav-links { gap: 1.15rem; }
 }
 
+/* The six nav items stay on one line. The main-site button gives way first; the footer links there too. */
+@media (max-width: 1000px) {
+  .header-actions .nav-ext { display: none; }
+}
+
 @media (max-width: 860px) {
-  .nav-links, .header-actions .nav-ext { display: none; }
+  .nav-links { display: none; }
   .menu-toggle { display: inline-flex; }
 
   /* Touch-sized controls */
