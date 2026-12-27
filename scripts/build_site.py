@@ -127,7 +127,7 @@ def render_header(active_path, dark=False):
       <ul class="nav-links">{"".join(links_html)}</ul>
     </nav>
     <div class="header-actions">
-      <a class="lang-switch" href="{zh_path}" hreflang="zh-Hans" aria-label="切换至中文版" title="切换至中文版">中文</a>
+      <a class="lang-switch" href="{zh_path}" aria-label="切换至中文版" title="切换至中文版">中文</a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
@@ -140,7 +140,7 @@ def render_header(active_path, dark=False):
   </div>
 </header>
 <nav class="mobile-nav" aria-label="Mobile navigation">
-  <ul>{"".join(mobile_html)}<li><a href="{zh_path}" hreflang="zh-Hans"><span>中文版</span><span class="mono">中</span></a></li></ul>
+  <ul>{"".join(mobile_html)}<li><a href="{zh_path}"><span>中文版</span><span class="mono">中</span></a></li></ul>
   <a class="btn btn--primary" href="{MAIN_SITE}/" rel="noopener">Visit bokangmachine.com <span class="arrow">↗</span></a>
 </nav>'''
 
@@ -229,10 +229,7 @@ def write_page(rel_path, title, description, body_html, json_lds, dark_header=Fa
         og_url = ""
     else:
         index_tags = f'''<meta name="robots" content="index, follow">
-  <link rel="canonical" href="{canonical}">
-  <link rel="alternate" hreflang="en" href="{canonical}">
-  <link rel="alternate" hreflang="zh-Hans" href="{SITE_URL}/zh{rel_path}">
-  <link rel="alternate" hreflang="x-default" href="{canonical}">'''
+  <link rel="canonical" href="{canonical}">'''
         og_url = f'\n  <meta property="og:url" content="{canonical}">'
         dates = seo_parts.page_dates(rel_path, body_html, content.TODAY)
         json_lds = seo_parts.complete_ld(json_lds, canonical, "en", description, dates, SITE_URL, ORG_JSONLD)

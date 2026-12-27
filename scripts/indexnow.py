@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Submit changed pages to IndexNow (Bing, Yandex, Naver, Seznam and others share submissions).
 
-  python3 scripts/indexnow.py --dry-run          list every page, send nothing
+  python3 scripts/indexnow.py --dry-run          list all Chinese pages, send nothing
   python3 scripts/indexnow.py --since <commit>   pages whose text changed since that commit
 """
 import argparse
@@ -35,7 +35,9 @@ def changed_pages(since):
     if since:
         old = subprocess.run(["git", "show", f"{since}:{DATES}"], cwd=ROOT, capture_output=True, text=True)
         before = json.loads(old.stdout) if old.returncode == 0 else {}
-    return [path for path, page in now.items() if before.get(path, {}).get("text") != page["text"]]
+    # The English paths now redirect to the main website.
+    return [path for path, page in now.items()
+            if path.startswith("/zh/") and before.get(path, {}).get("text") != page["text"]]
 
 
 def is_live(path):
@@ -51,7 +53,7 @@ def is_live(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--since", default="", help="commit to compare with; empty means every page")
+    parser.add_argument("--since", default="", help="commit to compare with; empty means all Chinese pages")
     parser.add_argument("--wait", type=int, default=600, help="seconds to wait for the new version to go live")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the native Chinese (/zh/) pages and the bilingual sitemap.xml."""
+"""Generate the native Chinese (/zh/) pages and their sitemap.xml."""
 
 import html
 import json
@@ -104,7 +104,7 @@ def render_header(en_path):
       <ul class="nav-links">{"".join(links)}</ul>
     </nav>
     <div class="header-actions">
-      <a class="lang-switch" href="{en_path}" hreflang="en" aria-label="Switch to English" title="Switch to English">EN</a>
+      <a class="lang-switch" href="{en_path}" aria-label="Switch to English" title="Switch to English">EN</a>
       <button class="theme-toggle" type="button" aria-label="切换为深色模式" aria-pressed="false" title="切换为深色模式">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
@@ -117,7 +117,7 @@ def render_header(en_path):
   </div>
 </header>
 <nav class="mobile-nav" aria-label="移动端导航">
-  <ul>{"".join(mob)}<li><a href="{en_path}" hreflang="en"><span>English Version</span><span class="mono">EN</span></a></li></ul>
+  <ul>{"".join(mob)}<li><a href="{en_path}"><span>English Version</span><span class="mono">EN</span></a></li></ul>
   <a class="btn btn--primary" href="{MAIN_SITE}/" rel="noopener">访问主官网 bokangmachine.com <span class="arrow">↗</span></a>
 </nav>'''
 
@@ -201,7 +201,6 @@ def write_zh(en_path, title, description, body_html, json_lds):
     title, description, body_html, json_lds = content.fill([title, description, body_html, json_lds], "zh")
     zh_path = "/zh" + en_path
     canonical = SITE_URL + zh_path
-    en_url = SITE_URL + en_path
     dates = seo_parts.page_dates(zh_path, body_html, content.TODAY)
     json_lds = seo_parts.complete_ld(json_lds, canonical, "zh", description, dates, SITE_URL, ORG_LD)
     body_html = page_parts.with_toc(seo_parts.enrich(body_html, en_path, "zh", dates), "本页目录")
@@ -217,9 +216,6 @@ def write_zh(en_path, title, description, body_html, json_lds):
   <meta name="description" content="{description}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{canonical}">
-  <link rel="alternate" hreflang="en" href="{en_url}">
-  <link rel="alternate" hreflang="zh-Hans" href="{canonical}">
-  <link rel="alternate" hreflang="x-default" href="{en_url}">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -809,7 +805,7 @@ write_zh(
     [breadcrumb_ld(cn_bc)],
 )
 
-# Bilingual sitemap.xml with xhtml:link hreflang alternates
+# Only the Chinese pages are served here. English requests redirect to the main site.
 ALL_PATHS = [
     ("/", "1.0"),
     ("/lines/", "0.9"),
@@ -829,24 +825,18 @@ ALL_PATHS = [
 
 sm_lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-    '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
 ]
 for p, prio in ALL_PATHS:
-    en_u = SITE_URL + p
-    zh_u = SITE_URL + "/zh" + p
-    for u in (en_u, zh_u):
-        sm_lines += [
-            "  <url>",
-            f"    <loc>{u}</loc>",
-            f'    <xhtml:link rel="alternate" hreflang="en" href="{en_u}"/>',
-            f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{zh_u}"/>',
-            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{en_u}"/>',
-            f"    <lastmod>{seo_parts.modified(u.removeprefix(SITE_URL))}</lastmod>",
-            f"    <priority>{prio}</priority>",
-            "  </url>",
-        ]
+    path = "/zh" + p
+    sm_lines += [
+        "  <url>",
+        f"    <loc>{SITE_URL}{path}</loc>",
+        f"    <lastmod>{seo_parts.modified(path)}</lastmod>",
+        f"    <priority>{prio}</priority>",
+        "  </url>",
+    ]
 sm_lines.append("</urlset>\n")
 (OUT / "sitemap.xml").write_text("\n".join(sm_lines), encoding="utf-8")
 
-print(f"Generated the Chinese pages and sitemap.xml ({len(ALL_PATHS) * 2} URLs).")
+print(f"Generated the Chinese pages and sitemap.xml ({len(ALL_PATHS)} URLs).")

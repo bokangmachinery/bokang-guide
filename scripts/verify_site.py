@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify all static HTML pages, hreflang parity, JSON-LD, sitemap.xml, robots.txt, README, links, and meta lengths."""
+"""Verify all static HTML pages, canonical URLs, JSON-LD, sitemap.xml, robots.txt, README, links, and meta lengths."""
 
 import json
 import re
@@ -37,9 +37,9 @@ def check_seo(rel, txt, errors, titles, descs, canonicals):
     descs[d] = rel
     canonicals.add(c)
 
-    for hl in ("en", "zh-Hans", "x-default"):
-        if f'hreflang="{hl}"' not in txt:
-            errors.append(f"{rel}: missing hreflang={hl}")
+    expected = "https://guide.bokangmachine.com/" + rel.removesuffix("index.html")
+    if c != expected:
+        errors.append(f"{rel}: expected canonical {expected}")
 
     ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S)
     if not ld_blocks:
@@ -59,7 +59,11 @@ def main() -> int:
     sm_urls = {loc.text.strip() for loc in sm.findall(".//sm:loc", ns)}
 
     errors = []
-    error_page = ROOT / "404.html"  # noindex, so exempt from canonical/hreflang/JSON-LD/sitemap rules
+    if len(sm_urls) != len(sm.findall("sm:url", ns)):
+        errors.append("sitemap.xml: duplicate or missing URL")
+    if any("hreflang" in e.attrib or e.get("rel") == "alternate" for e in sm.iter()):
+        errors.append("sitemap.xml: unexpected language alternatives")
+    error_page = ROOT / "404.html"  # noindex, so exempt from canonical/JSON-LD/sitemap rules
     titles, descs, canonicals = {}, {}, set()
 
     for required in (".nojekyll", "404.html", "CNAME", "robots.txt", "sitemap.xml", "README.md"):
@@ -84,6 +88,8 @@ def main() -> int:
     for f in htmls:
         txt = f.read_text(encoding="utf-8")
         rel = str(f.relative_to(ROOT))
+        if re.search(r"<(?:link|a)\b[^>]*\bhreflang\s*=", txt, re.I):
+            errors.append(f"{rel}: language alternatives have been retired")
         levels = [int(n) for n in re.findall(r"<h([1-6])\b", txt)]
         if levels.count(1) != 1 or any(b > a + 1 for a, b in zip(levels, levels[1:])):
             errors.append(f"{rel}: heading levels must start from one h1 and not skip: {levels}")
@@ -140,7 +146,7 @@ def main() -> int:
         path = urlparse(url).path
         page = (ROOT / path.strip("/") / "index.html").read_text(encoding="utf-8")
         modified = dates.get(path, {}).get("modified")
-        if not modified or lastmod.get(url) != modified:
+        if not modified or (path.startswith("/zh/") and lastmod.get(url) != modified):
             errors.append(f"{path}: sitemap lastmod {lastmod.get(url)} differs from page_dates.json {modified}")
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
             data = json.loads(block)
@@ -156,12 +162,13 @@ def main() -> int:
     if len(keys) != 1 or keys[0].read_text(encoding="utf-8").strip() != keys[0].stem:
         errors.append("IndexNow key file is missing or does not match its name")
 
-    lost = {path for path in dates if f"https://guide.bokangmachine.com{path}" not in sm_urls}
+    lost = {path for path in dates if f"https://guide.bokangmachine.com{path}" not in canonicals}
     if lost:
-        errors.append(f"published pages would disappear (GitHub Pages cannot redirect them): {sorted(lost)}")
+        errors.append(f"missing source pages: {sorted(lost)}")
 
-    if canonicals != sm_urls:
-        errors.append(f"sitemap.xml mismatch vs canonicals: {canonicals ^ sm_urls}")
+    zh_urls = {url for url in canonicals if urlparse(url).path.startswith("/zh/")}
+    if not zh_urls or zh_urls != sm_urls:
+        errors.append(f"sitemap.xml mismatch vs Chinese canonicals: {zh_urls ^ sm_urls}")
 
     print(f"HTML pages: {len(canonicals)} + 404 | Sitemap URLs: {len(sm_urls)} | Errors: {len(errors)}")
     for err in errors:
