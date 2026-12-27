@@ -1,0 +1,11 @@
+# guide.bokangmachine.com: technical guide of Zhucheng Bokang Machinery Co., Ltd. (BKT)
+# Every crawler may read every page.
+# Only the files this site is built from are left out; the pages hold the same information.
+
+User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /content/
+Disallow: /README.md
+
+Sitemap: https://guide.bokangmachine.com/sitemap.xml

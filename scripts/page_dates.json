@@ -1,0 +1,162 @@
+{
+ "/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-25",
+  "text": "b16b2ce51edd17d8"
+ },
+ "/company/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "30951c07f12d718f"
+ },
+ "/contact/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-25",
+  "text": "abb2091fb97a9fb4"
+ },
+ "/equipment/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "9d2415c87f7c6550"
+ },
+ "/equipment/coating-machines/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "1a0e016c186841db"
+ },
+ "/equipment/forming-machines/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "7cb256573c1ee46c"
+ },
+ "/equipment/frying-cooking/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "8b3d4d6efbacb43c"
+ },
+ "/faq/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "70186177ad948856"
+ },
+ "/guides/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "2d6a3773725742d1"
+ },
+ "/guides/coating-pickup-rate-control/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "f9dfff7c9bd1f3ce"
+ },
+ "/guides/cxj400-vs-cxj600/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "ddea5c6057c160f9"
+ },
+ "/guides/how-to-choose-breading-machine/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-25",
+  "text": "0277c536b667d781"
+ },
+ "/lines/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-23",
+  "text": "0be51ae91c0da974"
+ },
+ "/lines/breaded-shrimp-seafood-line/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "f5e8a2a492d51dd3"
+ },
+ "/lines/burger-patty-line/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "bd75c124bd50b0ce"
+ },
+ "/lines/chicken-nugget-line/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "801fb6e316eb08a7"
+ },
+ "/zh/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-25",
+  "text": "656f3aa7019cd29e"
+ },
+ "/zh/company/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-25",
+  "text": "7a3423f4cb450896"
+ },
+ "/zh/contact/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-25",
+  "text": "842f55dffd1ba099"
+ },
+ "/zh/equipment/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "ff21c078fdfd2e3c"
+ },
+ "/zh/equipment/coating-machines/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "a0ba500aaeab9415"
+ },
+ "/zh/equipment/forming-machines/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "90eaa3677873b40a"
+ },
+ "/zh/equipment/frying-cooking/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "5da96a88dded2d84"
+ },
+ "/zh/faq/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "ef93750768fa8c2c"
+ },
+ "/zh/guides/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "bcf8c4e911e0a3e1"
+ },
+ "/zh/guides/coating-pickup-rate-control/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "20798ff7dfa21048"
+ },
+ "/zh/guides/cxj400-vs-cxj600/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "cdfa4367455dd9fe"
+ },
+ "/zh/guides/how-to-choose-breading-machine/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-25",
+  "text": "3ffff37a5dce39dc"
+ },
+ "/zh/lines/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-23",
+  "text": "aa7be6ae1a430795"
+ },
+ "/zh/lines/breaded-shrimp-seafood-line/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "e6e797b5d279b63b"
+ },
+ "/zh/lines/burger-patty-line/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "b7134019b18cd509"
+ },
+ "/zh/lines/chicken-nugget-line/": {
+  "published": "2026-12-22",
+  "modified": "2026-12-27",
+  "text": "4d9645488a200ef1"
+ }
+}

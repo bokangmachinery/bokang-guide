@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
+  <script>(function(){try{var t=localStorage.getItem('bkt-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <title>裹涂率怎么算？公式、算例与排障 — BKT 博康机械</title>
+  <meta name="description" content="裹涂率的计算公式和算例，成品产量换算成型产量的方法，以及脱粉、挂浆变稠、糠床结块、碎糠过多的诊断表和试机称重流程。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/">
+  <link rel="alternate" hreflang="en" href="https://guide.bokangmachine.com/guides/coating-pickup-rate-control/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/">
+  <link rel="alternate" hreflang="x-default" href="https://guide.bokangmachine.com/guides/coating-pickup-rate-control/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="BKT · 博康机械技术选型百科">
+  <meta property="og:title" content="裹涂率怎么算？公式、算例与排障 — BKT 博康机械">
+  <meta property="og:description" content="裹涂率的计算公式和算例，成品产量换算成型产量的方法，以及脱粉、挂浆变稠、糠床结块、碎糠过多的诊断表和试机称重流程。">
+  <meta property="og:url" content="https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/">
+  <meta property="og:image" content="https://guide.bokangmachine.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="裹涂率怎么算？公式、算例与排障 — BKT 博康机械">
+  <meta name="twitter:description" content="裹涂率的计算公式和算例，成品产量换算成型产量的方法，以及脱粉、挂浆变稠、糠床结块、碎糠过多的诊断表和试机称重流程。">
+  <meta name="twitter:image" content="https://guide.bokangmachine.com/assets/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&amp;display=swap&amp;text=./048ENVabceghiklmnors%E2%86%92%E2%86%97%E3%80%82%E4%B8%8E%E4%B8%9A%E4%B8%BB%E4%B9%88%E4%BA%A7%E4%BC%81%E4%BC%B8%E4%BD%A0%E4%BF%A1%E5%87%86%E5%88%B0%E5%8C%96%E5%8D%97%E5%8F%82%E5%90%8E%E5%9C%A8%E5%9D%AF%E5%9E%8B%E5%9F%8E%E5%A4%87%E5%A4%9A%E5%A4%A7%E5%AE%98%E5%AE%9E%E5%AE%A4%E5%AF%B9%E5%B8%B8%E5%BB%B6%E5%BC%82%E6%80%8E%E6%81%AF%E6%88%90%E6%8C%87%E6%8C%89%E6%8E%92%E6%8E%A8%E6%95%B0%E6%96%B9%E6%98%AF%E6%9C%AC%E6%9C%BA%E6%9F%A5%E6%A0%87%E6%A1%88%E6%AD%A5%E6%B3%95%E6%B5%8B%E6%B6%82%E7%85%A7%E7%8E%87%E7%94%B1%E7%9A%84%E7%A7%B0%E7%AD%94%E7%AE%97%E7%B3%BB%E7%BA%BF%E7%BD%91%E8%81%94%E8%A1%A8%E8%A3%B8%E8%A3%B9%E8%A6%81%E8%A7%81%E8%AE%A1%E8%AE%BE%E8%AE%BF%E8%AF%95%E8%AF%B8%E8%AF%BB%E8%BE%BE%E8%BF%98%E9%80%89%E9%87%8D%E9%87%8F%E9%97%AE%E9%98%85%E9%99%8D%E9%9A%9C%E9%9C%80%E9%A2%98%E9%AA%8C%EF%BC%8C%EF%BC%9F" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&amp;display=swap&amp;text=./048ENVabceghiklmnors%E2%86%92%E2%86%97%E3%80%82%E4%B8%8E%E4%B8%9A%E4%B8%BB%E4%B9%88%E4%BA%A7%E4%BC%81%E4%BC%B8%E4%BD%A0%E4%BF%A1%E5%87%86%E5%88%B0%E5%8C%96%E5%8D%97%E5%8F%82%E5%90%8E%E5%9C%A8%E5%9D%AF%E5%9E%8B%E5%9F%8E%E5%A4%87%E5%A4%9A%E5%A4%A7%E5%AE%98%E5%AE%9E%E5%AE%A4%E5%AF%B9%E5%B8%B8%E5%BB%B6%E5%BC%82%E6%80%8E%E6%81%AF%E6%88%90%E6%8C%87%E6%8C%89%E6%8E%92%E6%8E%A8%E6%95%B0%E6%96%B9%E6%98%AF%E6%9C%AC%E6%9C%BA%E6%9F%A5%E6%A0%87%E6%A1%88%E6%AD%A5%E6%B3%95%E6%B5%8B%E6%B6%82%E7%85%A7%E7%8E%87%E7%94%B1%E7%9A%84%E7%A7%B0%E7%AD%94%E7%AE%97%E7%B3%BB%E7%BA%BF%E7%BD%91%E8%81%94%E8%A1%A8%E8%A3%B8%E8%A3%B9%E8%A6%81%E8%A7%81%E8%AE%A1%E8%AE%BE%E8%AE%BF%E8%AF%95%E8%AF%B8%E8%AF%BB%E8%BE%BE%E8%BF%98%E9%80%89%E9%87%8D%E9%87%8F%E9%97%AE%E9%98%85%E9%99%8D%E9%9A%9C%E9%9C%80%E9%A2%98%E9%AA%8C%EF%BC%8C%EF%BC%9F"></noscript>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=a4720788">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://guide.bokangmachine.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "选型指南", "item": "https://guide.bokangmachine.com/zh/guides/"}, {"@type": "ListItem", "position": 3, "name": "裹涂率控制指南", "item": "https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "裹涂率控制与降本排障指南", "author": {"@type": "Organization", "@id": "https://www.bokangmachine.com/#organization", "name": "Zhucheng Bokang Machinery Co., Ltd.", "url": "https://www.bokangmachine.com"}, "publisher": {"@type": "Organization", "@id": "https://www.bokangmachine.com/#organization", "name": "Zhucheng Bokang Machinery Co., Ltd.", "url": "https://www.bokangmachine.com"}, "image": {"@type": "ImageObject", "url": "https://guide.bokangmachine.com/assets/og-card.png", "width": 1200, "height": 630}, "description": "裹涂率的计算公式和算例，成品产量换算成型产量的方法，以及脱粉、挂浆变稠、糠床结块、碎糠过多的诊断表和试机称重流程。", "inLanguage": "zh-Hans", "datePublished": "2026-12-22", "dateModified": "2026-12-27", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/"}, "url": "https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "裹涂率怎么计算？", "acceptedAnswer": {"@type": "Answer", "text": "用裹涂后重量减去裸坯重量，再除以裹涂后重量。裸坯 20 g、上糠后 26 g 的产品，裹涂率是 23.1%。"}}, {"@type": "Question", "name": "裹涂率按裸坯重还是裹涂后重计算？", "acceptedAnswer": {"@type": "Answer", "text": "两种算法都有人用，比较前要先说明按哪种。本指南按裹涂后重计算。同样是 20 g 裹到 26 g，按裹涂后重是 23.1%，按裸坯重是 30%。"}}, {"@type": "Question", "name": "裹涂后要达到 800 kg/h，成型机需要多大产量？", "acceptedAnswer": {"@type": "Answer", "text": "裹涂率 23.1% 时约需 615 kg/h，计算方法是 800 ×（1 − 23.1%）。裹涂率越高，需要的成型产量越低，请用自己产品的实测值计算。"}}], "inLanguage": "zh-Hans", "url": "https://guide.bokangmachine.com/zh/guides/coating-pickup-rate-control/", "dateModified": "2026-12-27"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/zh/">
+      <span class="brand-logo-wrap"><img class="brand-logo" src="/assets/bkt-mark.png" alt="BKT 标志" width="42" height="30"></span>
+      <span class="brand-text">
+        <span class="brand-title">博康机械 BKT</span>
+        <span class="brand-sub">技术参数与选型百科</span>
+      </span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links"><li><a href="/zh/lines/">产线方案</a></li><li><a href="/zh/equipment/">设备参数</a></li><li><a href="/zh/guides/" aria-current="page">选型指南</a></li><li><a href="/zh/faq/">常见问答</a></li><li><a href="/zh/company/">企业信息</a></li><li><a href="/zh/contact/">联系试机</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/guides/coating-pickup-rate-control/" hreflang="en" aria-label="Switch to English" title="Switch to English">EN</a>
+      <button class="theme-toggle" type="button" aria-label="切换为深色模式" aria-pressed="false" title="切换为深色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      </button>
+      <a class="nav-ext" href="https://www.bokangmachine.com/" rel="noopener">英文主官网 ↗</a>
+      <button class="menu-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" aria-label="移动端导航">
+  <ul><li><a href="/zh/lines/"><span>产线方案</span><span class="mono">→</span></a></li><li><a href="/zh/equipment/"><span>设备参数</span><span class="mono">→</span></a></li><li><a href="/zh/guides/" aria-current="page"><span>选型指南</span><span class="mono">→</span></a></li><li><a href="/zh/faq/"><span>常见问答</span><span class="mono">→</span></a></li><li><a href="/zh/company/"><span>企业信息</span><span class="mono">→</span></a></li><li><a href="/zh/contact/"><span>联系试机</span><span class="mono">→</span></a></li><li><a href="/guides/coating-pickup-rate-control/" hreflang="en"><span>English Version</span><span class="mono">EN</span></a></li></ul>
+  <a class="btn btn--primary" href="https://www.bokangmachine.com/" rel="noopener">访问主官网 bokangmachine.com <span class="arrow">↗</span></a>
+</nav>
+<main id="main">
+<section class="page-hero"><div class="container"><nav aria-label="面包屑导航"><ol class="breadcrumbs"><li><a href="/zh/">首页</a></li><li><a href="/zh/guides/">选型指南</a></li><li aria-current="page">裹涂率控制指南</li></ol></nav><span class="eyebrow">工艺指南 02</span><h1>裹涂率计算与<em>降本排障。</em></h1><p class="lead">连续线上一两个百分点的裹涂率波动就会显著侵蚀利润，核心是把原料温度、预粉、浆温与风刀当作联动系统管理。</p><div class="page-meta"><span>更新：2026-12-27</span><span>阅读约 5 分钟</span></div></div></section>
+<section class="section"><div class="container"><div class="split-layout"><aside class="sticky-col"><div class="toc-box"><p class="toc-title">本页目录</p><ul class="toc-list"><li><a href="#section-1">裹涂率怎么算</a></li><li><a href="#section-2">由裹涂后产量推算成型产量</a></li><li><a href="#section-3">常见异常排查对照表</a></li><li><a href="#section-4">标准化试机称重 4 步法</a></li><li><a href="#section-5">常见问题</a></li></ul></div></aside><article class="prose"><div class="answer-lead"><strong>直接结论：</strong>裹涂率计算公式为 <strong>（裹涂后重 − 裸坯重）÷ 裹涂后重 × 100%</strong>。稳定收率需同步锁死四个变量：<strong>原料核心温度、预粉覆盖均匀度、恒温浆液粘度以及进<a class="inline-link" href="/zh/equipment/coating-machines/#breading">上糠机</a>前的气刀吹力</strong>。</div><h2 id="section-1">裹涂率怎么算</h2><p>同一批产品，在裹涂前后各称一次。下面以裸坯 20 g、上糠后 26 g 为例：</p><div class="table-wrap"><table class="spec-table"><thead><tr><th>称重点</th><th>单片重量</th><th>占裹涂后重量</th></tr></thead><tbody><tr><td class="model-cell">裸坯</td><td>20.0 g</td><td>–</td></tr><tr><td class="model-cell">预粉后</td><td>20.8 g</td><td>3.1%</td></tr><tr><td class="model-cell">上浆后</td><td>23.5 g</td><td>10.4%</td></tr><tr><td class="model-cell">上糠后</td><td>26.0 g</td><td>9.6%</td></tr><tr><td class="model-cell">合计增重</td><td>6.0 g</td><td>23.1%</td></tr></tbody></table></div><p class="small">以上是演示算法的示例数字，不是某种产品的目标值。</p><h2 id="section-2">由裹涂后产量推算成型产量</h2><p><strong>成型产量（kg/h）= 裹涂后产量（kg/h）×（1 − 裹涂率）</strong></p><p>裹涂后要达到 800 kg/h，裹涂率 23.1%，成型机每小时约需做 615 kg。这已经超过 <a class="inline-link" href="/zh/equipment/forming-machines/">CXJ400</a> 的参考上限 600 kg/h，应选 CXJ600。</p><p>计算前先确认裹涂率按哪种重量算。有些配方按裸坯重计算，同一片产品就是 6 ÷ 20 = 30%。把 30% 直接代入上面的公式，会得到 560 kg/h，少算约 55 kg/h，可能因此选小了成型机。</p><h2 id="section-3">常见异常排查对照表</h2><div class="table-wrap"><table class="spec-table"><thead><tr><th>产线现象</th><th>常见根因</th><th>优先调整项</th></tr></thead><tbody><tr><td class="model-cell">油炸后脱皮/掉壳</td><td>表层水分过高或蒸汽顶破浆层</td><td>复查 SFJ 预粉均匀度并控制原料沥水</td></tr><tr><td class="model-cell">生产后半段挂浆变厚</td><td>浆液升温吸水导致粘度上升</td><td>稳定冷藏浆温并定时用粘度杯复测</td></tr><tr><td class="model-cell">糠床迅速结块成团</td><td>多余湿浆被带入 SXJ 糠槽</td><td>提高 NJJ 气刀吹压与沥浆距离</td></tr><tr><td class="model-cell">Panko 粗糠变碎变粉</td><td>回料搅龙剪切过强或物料受潮</td><td>降低循环速度并核对筛网目数</td></tr></tbody></table></div><h2 id="section-4">标准化试机称重 4 步法</h2><ol><li>取 20–30 枚裸坯称重并记录核心温度。</li><li>记录网带速度（m/min）、浆温与粘度杯秒数。</li><li>在<a class="inline-link" href="/zh/equipment/coating-machines/#preduster">预粉</a>后、<a class="inline-link" href="/zh/equipment/coating-machines/#batter">上浆</a>后、上糠后与<a class="inline-link" href="/zh/equipment/frying-cooking/">预炸</a>后分别称重计算增重比。</li><li>拍照记录底部覆盖率并切开观察截面贴合度。</li></ol><p>油炸时产品会失水并吸油，所以裹涂率要用油炸前的重量计算，预炸后的重量单独记录。</p><h2 id="section-5">常见问题</h2><h3>裹涂率怎么计算？</h3><p>用裹涂后重量减去裸坯重量，再除以裹涂后重量。裸坯 20 g、上糠后 26 g 的产品，裹涂率是 23.1%。</p><h3>裹涂率按裸坯重还是裹涂后重计算？</h3><p>两种算法都有人用，比较前要先说明按哪种。本指南按裹涂后重计算。同样是 20 g 裹到 26 g，按裹涂后重是 23.1%，按裸坯重是 30%。</p><h3>裹涂后要达到 800 kg/h，成型机需要多大产量？</h3><p>裹涂率 23.1% 时约需 615 kg/h，计算方法是 800 ×（1 − 23.1%）。裹涂率越高，需要的成型产量越低，请用自己产品的实测值计算。</p></article></div></div></section><section class="section section--related"><div class="container"><h2 class="related-head">延伸阅读</h2><ul class="related-list"><li><a href="/zh/equipment/coating-machines/"><span class="related-title">预粉、上浆与裹粉上糠设备</span><span class="related-desc">SFJ、NJJ、SXJ 参数表与面包糠兼容性对照。</span></a></li><li><a href="/zh/guides/how-to-choose-breading-machine/"><span class="related-title">如何选择上糠机</span><span class="related-desc">先看裹料类型，再定网带宽度与回糠结构。</span></a></li><li><a href="/zh/lines/chicken-nugget-line/"><span class="related-title">鸡块成套生产线</span><span class="related-desc">每小时片数、整线功率、油炸段长度和水电气清单。</span></a></li></ul></div></section>
+<section class="section section--cta">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <span class="eyebrow">免费试机与工程对接</span>
+        <h2>在诸城实验室实测<wbr><em>你的裹涂率</em></h2>
+        <p>发送原料说明、目标时产（kg/h）及工厂电压制式，即可申请布局草图或预约诸城实验室免费视频试机。</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/zh/contact/">联系与试机流程 <span class="arrow">→</span></a>
+        <a class="btn btn--ghost" href="https://www.bokangmachine.com/" rel="noopener">访问英文主官网 <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/">
+          <span class="brand-logo-wrap"><img class="brand-logo" src="/assets/bkt-mark.png" alt="BKT 标志" width="42" height="30"></span>
+          <span class="brand-text">
+            <span class="brand-title">诸城市博康机械有限公司</span>
+            <span class="brand-sub">BKT · 2013 年成立</span>
+          </span>
+        </a>
+        <p>面向海外及华人食品加工企业的技术参数与选型参考站，聚焦成型、预粉、上浆、裹粉上糠及连续油炸设备与成套生产线。</p>
+        <div class="cert-row">
+          <span class="cert-pill">CE</span> <span class="cert-pill">ISO 9001</span> <span class="cert-pill">ISO 14001</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">成套产线</h2>
+        <ul>
+          <li><a href="/zh/lines/">全部产线总览</a></li>
+          <li><a href="/zh/lines/chicken-nugget-line/">鸡块成套生产线</a></li>
+          <li><a href="/zh/lines/burger-patty-line/">汉堡/素肉饼线</a></li>
+          <li><a href="/zh/lines/breaded-shrimp-seafood-line/">裹粉虾/海鲜线</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">设备与指南</h2>
+        <ul>
+          <li><a href="/zh/equipment/">设备参数总表</a></li>
+          <li><a href="/zh/equipment/forming-machines/">CXJ 成型机</a></li>
+          <li><a href="/zh/equipment/coating-machines/">SFJ / NJJ / SXJ 裹涂</a></li>
+          <li><a href="/zh/equipment/frying-cooking/">BKL 连续油炸机</a></li>
+          <li><a href="/zh/guides/how-to-choose-breading-machine/">上糠机选型指南</a></li><li><a href="/zh/guides/cxj400-vs-cxj600/">CXJ400 与 CXJ600 对比</a></li><li><a href="/zh/guides/coating-pickup-rate-control/">裹涂率控制指南</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">官方渠道</h2>
+        <ul>
+          <li><a href="https://www.bokangmachine.com/" rel="noopener">主官网 bokangmachine.com ↗</a></li>
+          <li><a href="https://www.youtube.com/@bktech4618" rel="noopener">YouTube @bktech4618 ↗</a></li>
+          <li><a href="/zh/company/">企业事实与资质</a></li>
+          <li><a href="/zh/faq/">工程常见问答</a></li>
+          <li><a href="mailto:info@bokangfm.cn?subject=%E6%9D%A5%E8%87%AA%E6%8A%80%E6%9C%AF%E6%8C%87%E5%8D%97%E7%9A%84%E5%92%A8%E8%AF%A2%EF%BC%88guide.bokangmachine.com%2Fzh%2Fguides%2Fcoating-pickup-rate-control%2F%EF%BC%89">info@bokangfm.cn</a></li>
+          <li><a href="https://wa.me/8615063668936?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E5%9C%A8%E7%9C%8B%20BKT%20%E6%8A%80%E6%9C%AF%E6%8C%87%E5%8D%97%EF%BC%88guide.bokangmachine.com%2Fzh%2Fguides%2Fcoating-pickup-rate-control%2F%EF%BC%89%EF%BC%8C%E6%83%B3%E5%92%A8%E8%AF%A2%EF%BC%9A" rel="noopener">WhatsApp +86 150 6366 8936</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 诸城市博康机械有限公司（BKT）· 山东省诸城市舜昌路 2666 号</span>
+      <span><a href="/">English</a> · <a href="/sitemap.xml">sitemap.xml</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js?v=c11a03ee" defer></script>
+</body>
+</html>
